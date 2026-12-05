@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crypto winter calibrator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a research note from a central bank: calm, exact, numbers first.
+   IDEA: a stress-test workbench: the result pinned on the left, the calibration sheet scrolling on the right.
+   PICTURE: the reverse stress test (loss against ecosystem size) or the paper's Figure 3 (loss by channel), toggled.
+   COLOUR and TYPE: white and ink, deep teal for "yours", grey for "paper", brick only for "outside range"; channel hues from a validated categorical order; Libre Caslon Text titles, Inter text.
+   LAYOUT: paper title and authors; then two columns, the left sticky (chart, M, summary), the right the dials in ruled groups; notes last. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e6ebed);--ink2:light-dark(#575e65,#9ba8ae);
+--rule:light-dark(#d6dadd,#2a383e);--grid:light-dark(#eceff1,#18242a);--soft:light-dark(#f4f6f6,#111b1f);
+--teal:light-dark(#0b5d63,#5db8b2);--tealw:light-dark(rgba(11,93,99,.15),rgba(93,184,178,.2));
+--grey:light-dark(#8a9299,#7a878d);--warn:light-dark(#a33d1d,#f0916b);--warnw:light-dark(rgba(163,61,29,.15),rgba(240,145,107,.2));
+--c1:light-dark(#257de0,#338ced);--c2:light-dark(#f47230,#e76624);--c3:light-dark(#00b894,#00a888);--c4:light-dark(#f2a600,#d28e05);--c5:light-dark(#9aa1a8,#6f7c82);
+--t1:light-dark(#ffffff,#0d1416);
+--r:10px;--serif:"Libre Caslon Text",Georgia,serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
+a{color:var(--teal);text-underline-offset:3px}a:hover{text-decoration-thickness:2px}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.1;text-wrap:balance;margin:0}
+h2{font-size:22px}h3{font-size:20px}
+.wrap{max-width:1440px;margin:0 auto;padding:0 max(3vw,16px)}
+.head{padding-top:14px;padding-bottom:10px;border-bottom:1px solid var(--rule)}
+.head>.wrap>h1,.head .by{display:inline}
+.head h1{font-size:clamp(21px,1.9vw,25px);margin-right:14px}
+.head h1 a{color:var(--ink);text-decoration:none}.head h1 a:hover{text-decoration:underline;text-decoration-thickness:2px}
+.by{margin:0;font-size:15px;color:var(--ink2);white-space:nowrap}
+.lede{margin:6px 0 0;font-size:14px;line-height:1.45;color:var(--ink2)}
+#t-M{height:62px}.track>.ml{position:absolute;top:40px;transform:translateX(-50%);font-size:12px;line-height:14px;color:var(--ink2);white-space:nowrap;pointer-events:none}
+.disc{margin:2px 0 0;font-size:12px;color:var(--ink2)}
+.app{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:0 clamp(20px,2.5vw,40px);align-items:start}
+.viz{position:sticky;top:0;height:100vh;height:100dvh;overflow-y:auto;display:flex;flex-direction:column;padding:10px 0 8px;background:var(--bg)}
+.cal{padding:14px 0 40px clamp(18px,2.4vw,36px);border-left:1px solid var(--rule)}
+.vhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px}
+.seg{display:inline-flex;border:1.5px solid var(--teal);border-radius:10px;padding:3px;gap:3px;background:var(--bg)}
+.seg button{min-height:40px;padding:6px 18px;border:0;border-radius:7px;background:transparent;font-size:16px;font-weight:600;color:var(--teal)}
+.seg button:hover{background:var(--tealw)}
+.seg button[aria-pressed=true]{background:var(--teal);color:var(--t1)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--ink2);margin:0;padding:0;list-style:none}
+.legend li{display:flex;align-items:center;gap:6px}
+.key{display:inline-block;width:18px;height:0;border-top:2.5px solid var(--teal);border-radius:2px}
+.key.p{border-color:var(--grey);border-top-width:2px}.key.t{border-color:var(--ink2);border-top-width:1px}
+.sw{display:inline-block;width:11px;height:11px;border-radius:2px}
+.fig{position:relative;flex:none;height:max(300px,calc(100vh - 462px));height:max(300px,calc(100dvh - 462px));margin-top:4px;touch-action:pan-y}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.gl{stroke:var(--grid);stroke-width:1}.ax{stroke:var(--rule);stroke-width:1}
+.yt,.xt,.tl,.rl{fill:var(--ink2);font-size:13px}.yt{text-anchor:end}.xt{text-anchor:middle}.rl{text-anchor:end;fill:var(--ink)}
+.rl.y{font-weight:600}
+.tier{stroke:var(--ink2);stroke-width:1}
+.cp,.cy{fill:none;stroke-linejoin:round;stroke-linecap:round}.cp{stroke:var(--grey);stroke-width:2}.cy{stroke:var(--teal);stroke-width:2.5}
+.cd,.dy{fill:var(--teal);stroke:var(--bg);stroke-width:2}.dp{fill:var(--grey);stroke:var(--bg);stroke-width:2}
+.cl{fill:var(--ink);font-size:13px;font-weight:600}.sel{stroke:var(--teal);stroke-width:1;stroke-opacity:.55}
+.hit{fill:transparent;cursor:crosshair}
+.seg1{fill:var(--c1)}.seg2{fill:var(--c2)}.seg3{fill:var(--c3)}.seg4{fill:var(--c4)}.seg5{fill:var(--c5)}
+.sl{font-size:12px;font-weight:600;text-anchor:middle;fill:#14161a;pointer-events:none}.sl.w{fill:var(--t1)}
+.tot{font-size:13px;fill:var(--ink);font-weight:600}
+.segr:hover{opacity:.85}
+.tip{position:absolute;pointer-events:none;background:var(--bg);border:1px solid var(--rule);border-radius:6px;padding:8px 10px;font-size:13px;line-height:1.45;box-shadow:0 4px 14px rgba(0,0,0,.12);white-space:nowrap;z-index:3}
+.tip b{font-weight:600}.tip .k{display:inline-block;width:12px;border-top:2.5px solid var(--teal);margin-right:6px;vertical-align:middle}.tip .k.p{border-color:var(--grey)}
+.xlab{font-size:13px;color:var(--ink2);margin:2px 0 0}
+.res{display:flex;margin:10px 0 8px;padding:10px 0;border-top:2px solid var(--ink);border-bottom:1px solid var(--rule)}
+.res>div{flex:1 1 auto;padding:0 14px;border-left:1px solid var(--rule)}.res>div:first-child{padding-left:0;border-left:0}
+.res .val{font-size:clamp(19px,1.7vw,24px)}.res .hero .val{font-size:clamp(24px,2.3vw,31px);line-height:1.05}
+.res .s2{font-size:13px;color:var(--ink2)}
+.lab{display:block;font-size:13px;color:var(--ink2)}
+.val{display:block;font-size:26px;font-weight:600;line-height:1.15;margin-top:2px}
+.val.big{font-size:clamp(28px,2.6vw,36px)}
+.mini{display:none;margin:6px 0 0;font-size:14px;line-height:1.4}.mini b{font-weight:600}
+.s2{display:block;font-size:14px;line-height:1.4}.s2.g{color:var(--ink2);font-size:13px}
+.tierb{display:inline-block;margin-top:6px;font-size:13px;font-weight:500;padding:2px 9px;border:1px solid var(--teal);border-radius:999px}
+table{border-collapse:collapse;width:100%}
+.xt2 th,.xt2 td{padding:3px 0;text-align:right;font-size:14px;border-bottom:1px solid var(--grid)}
+.xt2 th:first-child,.xt2 td:first-child{text-align:left}.xt2 thead th{font-size:12px;font-weight:500;color:var(--ink2)}
+.xt2 td small{color:var(--ink2);font-size:12px;margin-left:4px}
+.decw{margin-top:10px}
+.dec{display:grid;grid-template-columns:auto minmax(40px,1fr) auto auto minmax(40px,1fr) auto;gap:2px 10px;align-items:center;font-size:13px;margin-top:4px}
+.dec .bar{position:relative;height:10px}.dec .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--teal);border-radius:0 4px 4px 0}
+.dec .bar b{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--grey)}
+.dec .v{text-align:right;white-space:nowrap}.dec .t{font-weight:600}
+.small{font-size:13px;color:var(--ink2);margin:6px 0 0}
+button{font:inherit;color:inherit;cursor:pointer}
+.calhead{padding-bottom:12px;border-bottom:2px solid var(--ink)}
+.calhead h2{margin-bottom:10px}
+.prow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pbtn{min-height:34px;padding:4px 10px;border:1px solid var(--rule);background:var(--bg);border-radius:6px;font-size:13px}
+.pbtn:hover{border-color:var(--teal)}.pbtn.on{border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal)}
+.pbtn.q{background:transparent;border-color:transparent;text-decoration:underline;text-underline-offset:3px;padding:6px 6px}
+.status{margin:10px 0 0;font-size:14px}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.grp{padding:18px 0 4px}
+.grp h3{padding-bottom:4px;border-bottom:1px solid var(--ink)}
+.ctl{padding:12px 0 10px;border-bottom:1px solid var(--rule)}
+.ctop{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.ctop label{font-size:15px;line-height:1.35}
+.sym{font-family:var(--serif);font-size:17px;margin-right:3px}
+.inp{display:flex;align-items:center;gap:4px;flex:none}
+.num{width:5.8em;font:inherit;font-size:16px;text-align:right;padding:7px 8px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink)}
+.unit{font-size:14px;color:var(--ink2);min-width:1.2em}
+.rst{min-height:40px;padding:0 6px;background:none;border:0;color:var(--ink2);font-size:13px;text-decoration:underline;text-underline-offset:3px}
+.track{position:relative;height:44px;margin-top:2px}
+.track>i{position:absolute;display:block;pointer-events:none}
+.rail{left:var(--r);right:var(--r);top:21px;height:2px;background:var(--rule)}
+.bnd{top:15px;height:14px;background:var(--tealw);border-radius:3px}
+.bt{top:11px;width:2px;height:22px;background:var(--ink);transform:translateX(-1px)}
+.mk{top:31px;width:1px;height:7px;background:var(--ink2)}
+input[type=range]{-webkit-appearance:none;appearance:none;position:absolute;inset:0;width:100%;height:44px;margin:0;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:44px;background:transparent}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:12px;border-radius:50%;background:var(--teal);border:2px solid var(--bg);box-shadow:0 1px 3px rgba(0,0,0,.35)}
+input[type=range]::-moz-range-track{height:44px;background:transparent}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--teal);border:2px solid var(--bg);box-shadow:0 1px 3px rgba(0,0,0,.35)}
+input[type=range]:focus-visible{outline:none}
+input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--teal)}
+input[type=range]:disabled{cursor:not-allowed;opacity:.45}
+.ctl.out .bnd{background:var(--warnw)}
+.ctl.out input[type=range]::-webkit-slider-thumb{background:var(--warn)}
+.ctl.out input[type=range]::-moz-range-thumb{background:var(--warn)}
+.cfoot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;font-size:13px;color:var(--ink2)}
+.flag{display:none;color:var(--warn);font-weight:600}.ctl.out .flag{display:inline}
+.ctl.off .rst{color:var(--teal)}
+.note{margin:3px 0 0;font-size:13px;color:var(--ink2)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{min-height:32px;padding:3px 10px;border:1px solid var(--rule);background:var(--bg);border-radius:999px;font-size:13px;color:var(--ink2)}
+.chip:hover{border-color:var(--teal);color:var(--ink)}
+.own{margin-top:10px;padding:10px 12px;background:var(--soft);border-radius:6px}
+.chk{display:flex;align-items:center;gap:8px;font-size:14px;min-height:36px;cursor:pointer}
+.chk input{width:18px;height:18px;accent-color:var(--teal)}
+.mrow{margin-top:4px;padding:6px 0 4px;border-bottom:0}
+.notes{border-top:1px solid var(--rule);padding-top:clamp(24px,3vw,44px);padding-bottom:clamp(24px,3vw,44px)}
+.ncols{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,64px)}
+.notes h2{margin-bottom:8px}.notes p,.notes li{max-width:72ch}.notes ul{padding-left:20px}
+.fx td{padding:5px 0;border-bottom:1px solid var(--grid);font-size:14px}.fx td:last-child{text-align:right;white-space:nowrap;padding-left:12px}
+details{margin-top:18px}summary{cursor:pointer;font-weight:500;min-height:32px}
+.scroll{overflow-x:auto}
+.tv th,.tv td{padding:5px 10px;text-align:right;font-size:14px;border-bottom:1px solid var(--grid);white-space:nowrap}.tv thead th{color:var(--ink2);font-weight:500}
+pre{white-space:pre-wrap;font-size:13px;background:var(--soft);padding:12px;border-radius:6px}
+@media (max-width:1300px){.res>div{padding:0 9px}.res .lab,.res .s2{font-size:12px}.legend{gap:4px 10px;font-size:12px}}
+@media (max-width:900px){
+ .app{grid-template-columns:minmax(0,1fr)}
+ .viz{height:auto;max-height:64vh;max-height:64dvh;z-index:5;border-bottom:1px solid var(--rule);padding-top:8px;box-shadow:0 6px 12px -10px rgba(0,0,0,.35)}
+ .viz{max-height:none}
+ .fig{flex:none;height:26vh;min-height:170px}
+ .decw,#chips-M,.xlab,.legend,.res,.long{display:none}
+ .mini{display:block}
+ .mrow .track{height:36px}
+ .cal{border-left:0;padding-left:0}
+ .ncols{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:600px){.head .by{white-space:normal;display:block;margin-top:4px}.pbtn{min-height:40px}.num{width:5em}.seg button{padding:6px 10px;font-size:14px}}
+@media (prefers-reduced-motion:no-preference){.dec .bar i{transition:width .15s ease-out}}
+</style>
+</head>
+<body>
+<header class="head"><div class="wrap">
+ <h1><a href="https://drive.google.com/file/d/1ZNSzbz6vh37FuteVG_s_y07t_lC5OxU8/view?usp=drive_link" target="_blank" rel="noopener">The Macroeconomic Effects of a Crypto Winter</a></h1>
+ <p class="by">Francesco Bianchi, Guillermo Ordoñez and David E. Rappoport</p>
+ <p class="lede">An interactive companion to <a href="https://drive.google.com/file/d/1ZNSzbz6vh37FuteVG_s_y07t_lC5OxU8/view?usp=drive_link" target="_blank" rel="noopener">the paper</a>. Set its parameters in the Calibration panel and the size of the crypto ecosystem under the chart, and read off the annual cost to US output. Every slider marks the paper's baseline with a tick and its range with a band; you can go past the range.</p>
+ <p class="disc">The views expressed are the authors' and do not necessarily represent those of the Federal Reserve Board or the Federal Reserve System. Preliminary draft; not for citation.</p>
+</div></header>
+
+<div class="wrap app">
+ <section class="viz" aria-label="Results">
+  <div class="vhead">
+   <div class="seg" role="group" aria-label="Chart view"><button type="button" data-v="chan" aria-pressed="true">Loss by channel</button><button type="button" data-v="size" aria-pressed="false">Loss by ecosystem size</button></div>
+  </div>
+  <div class="res">
+   <div><span class="lab">Scenario</span><span class="val" id="sScen"></span><span class="s2" id="sScen2"></span></div>
+   <div class="hero"><span class="lab">Output loss</span><span class="val" id="lossB"></span><span class="s2" id="lossPct"></span></div>
+   <div><span class="lab" id="cxL1"></span><span class="val" id="cx1"></span><span class="s2" id="cxP1"></span></div>
+   <div><span class="lab" id="cxL2"></span><span class="val" id="cx2"></span><span class="s2" id="cxP2"></span></div>
+  </div>
+  <ul class="legend" id="legend"></ul>
+  <div class="fig" id="fig"><svg id="svg" role="img"></svg><div class="tip" id="tip" hidden></div></div>
+  <p class="xlab" id="xlab"></p>
+  <div class="ctl mrow" id="c-M">
+   <div class="ctop"><label for="r-M"><span class="sym">M</span> Ecosystem size<span class="long">, total crypto market cap at the peak</span></label>
+    <span class="inp"><span class="unit">$</span><input class="num" id="n-M" type="number" step="any" min="0" aria-label="Ecosystem size in trillions of dollars"><span class="unit">T</span><button type="button" class="rst" id="rst-M">Reset</button></span></div>
+   <div class="track" id="t-M"><i class="rail"></i><input type="range" id="r-M" min="0" max="1000" step="1"></div>
+  </div>
+  <p class="mini" id="mini" aria-live="polite"></p>
+  <div class="decw" id="decw"><span class="lab" id="decLab"></span><div class="dec" id="dec"></div></div>
+ </section>
+
+ <section class="cal" aria-label="Calibration">
+  <div class="calhead">
+   <h2>Calibration</h2>
+   <div class="prow" id="presets"></div>
+   <p class="status" id="status"></p>
+   <div class="prow"><button type="button" class="pbtn q" id="copy">Copy settings and results</button><span class="small" id="copymsg" role="status"></span></div>
+   <div id="copyout" hidden><pre></pre></div>
+  </div>
+  <div id="controls"></div>
+ </section>
+</div>
+
+<section class="notes"><div class="wrap">
+ <div class="ncols">
+  <div>
+   <h2>How to read the page</h2>
+   <ul>
+    <li><b>Loss by ecosystem size</b> is the paper's reverse stress test. For every ecosystem size it shows the annual output loss from a fall in crypto prices of δ, with all other parameters at the values on the right. The grey curve keeps them at the paper's baseline.</li>
+    <li>Under the size chart, the bars split the loss at the chosen size into the four impulses before the multiplier and what the multiplier adds; grey ticks mark the paper's baseline.</li>
+    <li><b>Loss by channel</b> follows the paper's Figure 3. At the chosen size it splits the loss into the four direct impulses and what the multiplier adds, for your calibration and for the paper's Low, Baseline and High.</li>
+    <li>On each slider the dark tick is the paper's baseline and the shaded band its range. Values past the band are allowed and flagged. Chips under a slider jump to values the paper uses.</li>
+    <li>All low and All high move every parameter with a range to its end together, as in the paper's Table 4; the MPC, β<sub>K</sub> and δ stay at baseline. Fed support sets φ = 0. Heterogeneous MPC and Mass diffusion derive the MPC from who owns crypto, as in the paper's reverse stress test table.</li>
+   </ul>
+   <h2 style="margin-top:22px">The model</h2>
+   <p>Output loss = μ (ΔC<sub>1</sub> + ΔI<sub>1</sub> + ΔC<sub>2</sub> + ΔI<sub>2</sub>). Households cut consumption by ΔC<sub>1</sub> = MPC × s<sub>US</sub> × (M − SC) × δ, where SC is the stablecoin part of the ecosystem. ΔI<sub>1</sub> projects the 2021–22 declines in venture funding and in crypto-holding firms' capital spending to an ecosystem of size M and a fall of δ. Bank capital falls by (1 − τ)[a<sup>direct</sup>δ + a<sup>lending</sup>ΔEL + φ a<sup>deposits</sup>Δr](M/M<sub>25</sub>)<sup>β<sub>K</sub></sup>; credit contracts m times as much, and ε<sub>C,L</sub> and ε<sub>I,L</sub> turn the household and business shares of that contraction into ΔC<sub>2</sub> and ΔI<sub>2</sub>.</p>
+   <details><summary>The curves as a table</summary><div class="scroll"><table class="tv"><thead><tr><th>Ecosystem</th><th>Yours, $B</th><th>Yours, % GDP</th><th>Paper, $B</th><th>Paper, % GDP</th></tr></thead><tbody id="tv"></tbody></table></div></details>
+  </div>
+  <div>
+   <h2>Inputs held fixed</h2>
+   <table class="fx"><tbody id="fx"></tbody></table>
+   <p class="small" style="margin-top:18px">Francesco Bianchi (Johns Hopkins University), Guillermo Ordoñez (University of Pennsylvania) and David E. Rappoport (Federal Reserve Board). <a href="https://drive.google.com/file/d/1ZNSzbz6vh37FuteVG_s_y07t_lC5OxU8/view?usp=drive_link" target="_blank" rel="noopener">Read the paper</a>. Model vintage <span id="vint"></span>.</p>
+  </div>
+ </div>
+</div></section>
+
+<script id="spec" type="application/json">{"vintage":"2026-12-05","fixed":{"M0":4.312,"sc_factor":0.9325139146567718,"gdp_T":30.861,"tau":0.21,"s_hh":0.3422,"s_biz":0.4362,"delta_22":0.773,"M22":3.029,"M18":0.831,"hc_to_25":0.9786821705426356,"t1_pct":1.0,"t2_pct":2.0,"mpc_bins":[0.233,0.068,0.037,0.0275],"share_bins":[0.0542,0.0594,0.0482,0.8382],"lambda":0.06,"u25":0.4512008431195423},"controls":[{"key":"delta","group":"scenario","sym":"δ","label":"Crypto price decline","note":"Drawdowns of past winters","base":0.7,"lo":null,"hi":null,"min":0.1,"max":0.99,"step":0.01,"fmt":{"scale":100,"pre":"","suf":"%","dec":0},"marks":[{"v":0.5,"label":"Table F.1"},{"v":0.773,"label":"2021-22 drawdown"},{"v":0.841,"label":"2017-18 drawdown"},{"v":0.9,"label":"Table F.1"}]},{"key":"mpc","group":"consumption","sym":"MPC","label":"MPC out of crypto wealth","note":"Estimates in the literature","base":0.032,"lo":0.02,"hi":0.12,"min":0.0,"max":0.25,"step":0.001,"fmt":{"scale":100,"pre":"","suf":"¢","dec":1},"marks":[{"v":0.04150170000000001,"label":"Het. MPC"},{"v":0.0707685414091471,"label":"Mass diffusion"}]},{"key":"s_us","group":"consumption","sym":"s<sub>US<\/sub>","label":"US household share of crypto","note":"Industry estimates of US holdings","base":0.35,"lo":0.25,"hi":0.45,"min":0.05,"max":0.8,"step":0.01,"fmt":{"scale":100,"pre":"","suf":"%","dec":0},"marks":[]},{"key":"di_vc22","group":"investment","sym":"ΔI<sub>VC,22<\/sub>","label":"US share of global VC decline ($B)","note":"Global VC fall, 2021–22, scaled to US firms net of mining","base":7.425392422381209,"lo":3.7126962111906043,"hi":8.66295782611141,"min":0.0,"max":20.0,"step":0.01,"fmt":{"scale":1,"pre":"$","suf":"B","dec":2},"marks":[]},{"key":"beta_vc","group":"investment","sym":"β<sub>VC<\/sub>","label":"Venture-funding elasticity","note":"Regression of venture funding on market cap and VC funding decline in last two winters","base":0.8,"lo":0.68,"hi":1.2,"min":0.2,"max":2.0,"step":0.01,"fmt":{"scale":1,"pre":"","suf":"","dec":2},"marks":[]},{"key":"di_hc22","group":"investment","sym":"ΔI<sub>HC,22<\/sub>","label":"Holding-firm decline ($B)","note":"Miners' 10-K capital spending, scaled to the US industry","base":1.781,"lo":1.6,"hi":2.0,"min":0.0,"max":5.0,"step":0.01,"fmt":{"scale":1,"pre":"$","suf":"B","dec":2},"marks":[]},{"key":"beta_hc","group":"investment","sym":"β<sub>HC<\/sub>","label":"Holding-firm elasticity","note":"Miners' capex decline in last two winters and Regression of miners' capex on market cap","base":1.15,"lo":1.0,"hi":1.3,"min":0.2,"max":2.0,"step":0.01,"fmt":{"scale":1,"pre":"","suf":"","dec":2},"marks":[]},{"key":"a_direct","group":"banks","sym":"a<sup>direct<\/sup>","label":"Direct bank crypto exposure","note":"Bank filings and Basel Committee data","base":5.0,"lo":1.0,"hi":15.0,"min":0.0,"max":40.0,"step":0.1,"fmt":{"scale":1,"pre":"$","suf":"B","dec":1},"marks":[]},{"key":"a_lending","group":"banks","sym":"a<sup>lending<\/sup>","label":"Crypto-exposed bank lending","note":"Bank filings and Basel Committee data","base":5.0,"lo":1.0,"hi":12.0,"min":0.0,"max":40.0,"step":0.1,"fmt":{"scale":1,"pre":"$","suf":"B","dec":1},"marks":[]},{"key":"a_deposits","group":"banks","sym":"a<sup>deposits<\/sup>","label":"Crypto-firm bank deposits","note":"Bank disclosures, 2021, scaled to 2025","base":62.5,"lo":45.0,"hi":80.0,"min":0.0,"max":200.0,"step":0.5,"fmt":{"scale":1,"pre":"$","suf":"B","dec":1},"marks":[]},{"key":"el","group":"banks","sym":"ΔEL","label":"Expected-loss rise","note":"Loss rates on oil loans, 2014–16","base":0.1,"lo":0.05,"hi":0.2,"min":0.0,"max":0.5,"step":0.005,"fmt":{"scale":100,"pre":"","suf":"%","dec":1},"marks":[]},{"key":"dr","group":"banks","sym":"Δr","label":"Replacement funding spread","note":"Market funding rates","base":0.0385,"lo":0.0325,"hi":0.044,"min":0.0,"max":0.08,"step":0.0005,"fmt":{"scale":100,"pre":"","suf":"%","dec":2},"marks":[]},{"key":"phi","group":"banks","sym":"φ","label":"Deposit-loss passthrough","note":"Deposit outflows of 2022","base":0.5,"lo":0.3,"hi":0.7,"min":0.0,"max":1.0,"step":0.01,"fmt":{"scale":1,"pre":"","suf":"","dec":2},"marks":[{"v":0.0,"label":"Fed support"}]},{"key":"m","group":"credit","sym":"m","label":"Bank lending multiplier","note":"Reciprocal of bank capital ratio","base":7.5,"lo":6.0,"hi":9.0,"min":1.0,"max":20.0,"step":0.1,"fmt":{"scale":1,"pre":"","suf":"×","dec":1},"marks":[]},{"key":"eps_il","group":"credit","sym":"ε<sub>I,L<\/sub>","label":"Marginal propensity to invest out of bank loans","note":"Estimates in the literature","base":0.38221358397355765,"lo":0.21000000000000002,"hi":0.5047114566410578,"min":0.0,"max":1.0,"step":0.01,"fmt":{"scale":1,"pre":"","suf":"","dec":2},"marks":[]},{"key":"eps_cl","group":"credit","sym":"ε<sub>C,L<\/sub>","label":"Marginal propensity to consume out of bank loans","note":"Estimates in the literature, aggregate bank data and Survey of Consumer Finances, 2022","base":0.2959132023951505,"lo":0.25120024212413117,"hi":0.34293279306792834,"min":0.0,"max":1.0,"step":0.01,"fmt":{"scale":1,"pre":"","suf":"","dec":2},"marks":[]},{"key":"beta_k","group":"credit","sym":"β<sub>K<\/sub>","label":"Exposure elasticity to M","note":"Estimated on exposure panels","base":1.2,"lo":1.0,"hi":1.6,"min":0.5,"max":2.5,"step":0.01,"fmt":{"scale":1,"pre":"","suf":"","dec":2},"marks":[]},{"key":"mu","group":"multiplier","sym":"μ","label":"Multiplier, no policy response","note":"Estimates in the literature","base":1.5,"lo":1.0,"hi":2.0,"min":0.5,"max":3.0,"step":0.01,"fmt":{"scale":1,"pre":"","suf":"","dec":2},"marks":[]}],"M":{"base":4.312,"min":0.5,"max":100.0,"marks":[{"v":0.831,"label":"2017-18 peak"},{"v":3.029,"label":"2021-22 peak"},{"v":4.312,"label":"October 2025 peak"}]},"ownership":{"base":0.8382,"min":0.3,"max":1.0,"step":0.01,"marks":[{"v":0.5,"label":"Mass diffusion"}]},"presets":{"baseline":{"delta":0.7,"mpc":0.032,"s_us":0.35,"di_vc22":7.425392422381209,"beta_vc":0.8,"di_hc22":1.781,"beta_hc":1.15,"a_direct":5.0,"a_lending":5.0,"a_deposits":62.5,"el":0.1,"dr":0.0385,"phi":0.5,"m":7.5,"eps_il":0.38221358397355765,"eps_cl":0.2959132023951505,"beta_k":1.2,"mu":1.5},"low":{"delta":0.7,"mpc":0.032,"s_us":0.25,"di_vc22":3.7126962111906043,"beta_vc":0.68,"di_hc22":1.6,"beta_hc":1.0,"a_direct":1.0,"a_lending":1.0,"a_deposits":45.0,"el":0.05,"dr":0.0325,"phi":0.3,"m":6.0,"eps_il":0.21000000000000002,"eps_cl":0.25120024212413117,"beta_k":1.2,"mu":1.0},"high":{"delta":0.7,"mpc":0.032,"s_us":0.45,"di_vc22":8.66295782611141,"beta_vc":1.2,"di_hc22":2.0,"beta_hc":1.3,"a_direct":15.0,"a_lending":12.0,"a_deposits":80.0,"el":0.2,"dr":0.044,"phi":0.7,"m":9.0,"eps_il":0.5047114566410578,"eps_cl":0.34293279306792834,"beta_k":1.2,"mu":2.0},"fed":{"phi":0.0},"het":{"mpc":0.04150170000000001},"mass":{"mpc":0.0707685414091471}},"paper":{"base":{"market_cap_T":4.312,"wealth_base_T":4.021,"scale":1.0,"phi":0.5,"scenario":"baseline","mpc":0.032,"m":7.5,"S_M":1.0,"wealth_loss_T":0.9851449999999998,"dc1_b":31.524639999999998,"dc_direct_b":31.524639999999998,"di1_b":11.164284713049954,"di1_vc_b":8.767620326953177,"di1_hc_b":2.396664386096777,"vc_loss_b":11.164284713049954,"gdp_c1_b":47.28695999999999,"gdp_ch1_b":47.28695999999999,"gdp_i1_b":16.74642706957493,"bank_cap_loss_b":4.11046875,"cap_direct_b":2.765,"cap_lending_b":0.395,"cap_funding_b":0.9504687500000001,"credit_contraction_b":30.828515624999998,"dc2_b":3.1217416689762145,"di2_b":5.139778381777729,"gdp_c2_b":4.682612503464322,"gdp_i2_b":7.709667572666594,"gdp_ch2a_b":12.392280076130916,"direct_shock_b":50.950444763803894,"gdp_ch3_wedge_b":25.47522238190195,"gdp_total_b":76.42566714570584,"gdp_total_pct":0.24764481755518564,"us_gdp_b":30861.0,"t1":false,"t2":false},"low":{"gdp_total_b":29.69117090514465,"gdp_total_pct":0.09620936102247059},"high":{"gdp_total_b":184.86997649278717,"gdp_total_pct":0.5990407844619007},"fed":{"gdp_total_b":73.56018496593984,"gdp_total_pct":0.23835969335387652},"crossings":{"baseline":[17.058357501029967,33.44664766788482],"fed":[17.91114661693573,35.31688349246978],"het":[14.503306174278258,28.556660199165336],"mass":[9.899868655204775,19.629931759834285]},"crossing_cols":[{"id":"baseline","label":"Baseline","phi":0.5,"mpc":0.032},{"id":"fed","label":"Fed Supp.","phi":0.0,"mpc":0.032},{"id":"het","label":"Het. MPC","phi":0.5,"mpc":0.04150170000000001},{"id":"mass","label":"Mass Diff.","phi":0.5,"mpc":0.0707685414091471}]}}</script>
+<script>// Preliminary and Confidential — For co-author discussion only — Not for citation
+//
+// model.js — the crypto-winter assembly for the calibration dashboard.
+//
+// A term-by-term mirror of programs/gdp_assembly.py:compute_impact (equation eq:gdp,
+// Channels 1a, 1b and 2 and the multiplier), with the helpers it calls in
+// programs/utils.py: severity_ratio (the bracket of eq:invest-scaled, with its
+// beta == 0 limit), invest_scaled, hc_invest (the s_HC,25 / s_HC,22 conversion of the
+// holding-firm term), bank_capital_loss_components (the three terms of eq:capital,
+// a^direct taking the delta passed, as compute_impact does since 2026-12-05) and
+// interconnectedness_factor_beta (S(M) = (M/M_0)^beta_K, 0 if M <= 0). It also mirrors
+// the bisection of programs/curvature_calibration.py:crossing and, for the ownership
+// control, utils.diffuse_shares and utils.aggregate_mpc.
+//
+// No number lives here. The controls (p) and the fixed constants (fx) come from
+// dashboard/build/spec.json, which dashboard/make_dashboard.py builds from PARAMS;
+// dashboard/check_dashboard.py checks this file against compute_impact.
+//
+// A plain script, no modules: it defines the global CWModel in a browser and in
+// macOS JavaScriptCore (jsc).
+//
+// Units are those of compute_impact: M and wealth_loss_T in $T, every *_b in $B,
+// gdp_total_pct in percent of GDP, shares and rates as fractions.
+
+var CWModel = (function () {
+  "use strict";
+
+  // Controls, as in spec.controls. di_vc22 is the US share of the 2021-22 global VC
+  // decline net of mining, u_25 (1 - lambda) Delta G_22, $B (the calsum Delta I_VC,22);
+  // di_hc22 is the 2021-22 US holding-firm capex decline Delta I_HC,22, $B.
+  var KEYS = ["delta", "s_us", "mpc", "di_vc22", "beta_vc", "di_hc22", "beta_hc",
+              "a_direct", "a_lending", "el", "a_deposits", "dr", "phi",
+              "m", "eps_il", "eps_cl", "beta_k", "mu"];
+
+  // Fixed constants, as in spec.fixed (the ones compute needs).
+  var FIXED = ["M0", "sc_factor", "gdp_T", "tau", "s_hh", "s_biz", "delta_22",
+               "M22", "hc_to_25", "t1_pct", "t2_pct"];
+
+  function need(obj, keys, what) {
+    for (var i = 0; i < keys.length; i++) {
+      var v = obj[keys[i]];
+      if (typeof v !== "number" || !isFinite(v)) {
+        throw new Error("CWModel: " + what + "." + keys[i] + " missing or not a number");
+      }
+    }
+  }
+
+  // utils.severity_ratio: [1 - (1-delta)^beta] / [1 - (1-delta_w)^beta]; at beta = 0
+  // its limit, ln(1-delta) / ln(1-delta_w).
+  function severityRatio(beta, d, dw) {
+    if (beta === 0) {
+      return Math.log(1.0 - d) / Math.log(1.0 - dw);
+    }
+    return (1.0 - Math.pow(1.0 - d, beta)) / (1.0 - Math.pow(1.0 - dw, beta));
+  }
+
+  // utils.invest_scaled, eq:invest-scaled:
+  //   Delta I_j = Delta I_w,j sev(delta, delta_w, beta_j) (M / M_w)^beta_j.
+  function investScaled(declineWB, beta, M, capWT, d, dw) {
+    return declineWB * severityRatio(beta, d, dw) * Math.pow(M / capWT, beta);
+  }
+
+  // utils.interconnectedness_factor_beta: S(M) = (M / M_0)^beta_K, 0 if M <= 0.
+  function interconnect(M, betaK, M0) {
+    if (M <= 0 || M0 <= 0) {
+      return 0.0;
+    }
+    return Math.pow(M / M0, betaK);
+  }
+
+  // compute_impact(market_cap_T = M, ...) with every input explicit.
+  // opts (optional) is for the parity check only: opts.deltaDirect replaces delta in
+  // the bank direct-holdings term a^direct delta (the pre-2026-12-05 model held it at
+  // PARAMS["price_decline_pct"]). The dashboard never passes it.
+  function compute(p, M, fx, opts) {
+    need(p, KEYS, "p");
+    need(fx, FIXED, "fx");
+    if (typeof M !== "number" || !isFinite(M)) {
+      throw new Error("CWModel: M missing or not a number");
+    }
+    var M0 = fx.M0;
+    var scale = M / M0;
+    var gdpB = fx.gdp_T * 1000;
+    var delta = p.delta;
+    var sUs = p.s_us;
+    var mpc = p.mpc;
+    var mu = p.mu;
+    var m = p.m;
+    var phi = p.phi;
+
+    // Channel 1a: Delta_W_US = s_US (1 - SC share) M delta; Delta_C1 = MPC Delta_W_US.
+    var wealthBaseT = M * fx.sc_factor;
+    var wealthLossT = wealthBaseT * delta * sUs;
+    var wealthLossB = wealthLossT * 1000;
+    var dc1 = mpc * wealthLossB;
+
+    // Channel 1b, eq:invest-direct: both terms by eq:invest-scaled from the 2021-22
+    // winter (delta_22, M_22). VC: the US, net-of-mining share of the global decline.
+    // HC: the US decline taken to global at s_HC,22 and back to the US at s_HC,25.
+    var di1Vc = investScaled(p.di_vc22, p.beta_vc, M, fx.M22, delta, fx.delta_22);
+    var di1Hc = investScaled(p.di_hc22, p.beta_hc, M, fx.M22, delta, fx.delta_22)
+                * fx.hc_to_25;
+    var di1 = di1Vc + di1Hc;
+
+    // Channel 2: eq:capital, after tax, scaled by S(M); phi on the deposit term only.
+    var sM = interconnect(M, p.beta_k, M0);
+    var tax = 1.0 - fx.tau;
+    var deltaDirect = (opts && typeof opts.deltaDirect === "number")
+                      ? opts.deltaDirect : delta;
+    var dPre = p.a_direct * deltaDirect;
+    var lPre = p.a_lending * p.el;
+    var fPre = p.a_deposits * p.dr;
+    var capDirect = tax * dPre * sM;
+    var capLending = tax * lPre * sM;
+    var capFunding = tax * fPre * phi * sM;
+    var totalCapLoss = capDirect + capLending + capFunding;
+
+    // eq:credit: Delta_L = m Delta_K, split by the H.8 loan shares.
+    var totalCredit = m * totalCapLoss;
+    var dc2 = p.eps_cl * fx.s_hh * totalCredit;
+    var di2 = p.eps_il * fx.s_biz * totalCredit;
+
+    // Channel 3, eq:gdp: mu on all four impulses.
+    var gdpC1 = mu * dc1;
+    var gdpI1 = mu * di1;
+    var gdpC2 = mu * dc2;
+    var gdpI2 = mu * di2;
+    var gdpTotal = gdpC1 + gdpI1 + gdpC2 + gdpI2;
+    var gdpTotalPct = gdpTotal / gdpB * 100;
+
+    var directShock = dc1 + di1 + dc2 + di2;
+    var wedge = gdpTotal - directShock;
+
+    return {
+      market_cap_T: M, wealth_base_T: wealthBaseT, scale: scale, S_M: sM,
+      wealth_loss_T: wealthLossT,
+      dc1_b: dc1,
+      di1_b: di1, di1_vc_b: di1Vc, di1_hc_b: di1Hc,
+      gdp_c1_b: gdpC1, gdp_i1_b: gdpI1,
+      bank_cap_loss_b: totalCapLoss,
+      cap_direct_b: capDirect, cap_lending_b: capLending, cap_funding_b: capFunding,
+      credit_contraction_b: totalCredit,
+      dc2_b: dc2, di2_b: di2,
+      gdp_c2_b: gdpC2, gdp_i2_b: gdpI2,
+      direct_shock_b: directShock,
+      gdp_ch3_wedge_b: wedge,
+      gdp_total_b: gdpTotal,
+      gdp_total_pct: gdpTotalPct,
+      us_gdp_b: gdpB,
+      t1: gdpTotalPct >= fx.t1_pct,
+      t2: gdpTotalPct >= fx.t2_pct
+    };
+  }
+
+  // curvature_calibration.crossing: the ecosystem size ($T) at which the output loss
+  // first reaches thrPct (percent of GDP), by bisection on [0.05, hi]; null when the
+  // loss at hi is below the threshold. opts as in compute.
+  function crossing(p, thrPct, fx, hi, opts) {
+    if (hi === undefined || hi === null) {
+      hi = 100.0;
+    }
+    function f(M) {
+      return compute(p, M, fx, opts).gdp_total_pct;
+    }
+    var lo = 0.05;
+    if (f(hi) < thrPct) {
+      return null;
+    }
+    for (var i = 0; i < 300; i++) {
+      var mid = 0.5 * (lo + hi);
+      if (f(mid) >= thrPct) {
+        hi = mid;
+      } else {
+        lo = mid;
+      }
+      if (hi - lo < 1e-6) {
+        break;
+      }
+    }
+    return 0.5 * (lo + hi);
+  }
+
+  // Python's built-in sum() of floats, which since CPython 3.12 is Neumaier's
+  // compensated summation; utils.diffuse_shares and utils.aggregate_mpc use it, so a
+  // plain loop would differ from them in the last bit.
+  function pySum(xs) {
+    var f = 0.0;
+    var c = 0.0;
+    for (var i = 0; i < xs.length; i++) {
+      var x = xs[i];
+      var t = f + x;
+      if (Math.abs(f) >= Math.abs(x)) {
+        c += (f - t) + x;
+      } else {
+        c += (x - t) + f;
+      }
+      f = t;
+    }
+    if (c !== 0 && isFinite(c)) {
+      f += c;
+    }
+    return f;
+  }
+
+  // utils.diffuse_shares then utils.aggregate_mpc: the aggregate MPC when the top
+  // financial-wealth bin holds topShare of US household crypto wealth, the lower bins
+  // rescaled in proportion to their measured shares; bin MPCs fx.mpc_bins.
+  function aggregateMpc(topShare, fx) {
+    var shares = fx.share_bins;
+    var bins = fx.mpc_bins;
+    var n = shares.length;
+    var lower = shares.slice(0, n - 1);
+    var k = (1.0 - topShare) / pySum(lower);
+    var diffused = [];
+    for (var j = 0; j < n - 1; j++) {
+      diffused.push(lower[j] * k);
+    }
+    diffused.push(topShare);
+    var terms = [];
+    for (var q = 0; q < n; q++) {
+      terms.push(diffused[q] * bins[q]);
+    }
+    return pySum(terms);
+  }
+
+  return {
+    keys: KEYS.slice(),
+    compute: compute,
+    crossing: crossing,
+    aggregateMpc: aggregateMpc
+  };
+})();
+</script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const spec=JSON.parse($('#spec').textContent);
+const fx=spec.fixed,C=spec.controls,MS=spec.M,OW=spec.ownership||null,PR=spec.presets||{},PAPER=spec.paper||{};
+const TIER=[fx.t1_pct,fx.t2_pct].map(t=>t<0.5?t*100:t);
+const K=Object.fromEntries(C.map(c=>[c.key,c]));
+const BASE=Object.fromEntries(C.map(c=>[c.key,c.base]));
+const esc=s=>String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const symH=s=>esc(s).replace(/&lt;(\/?)(sub|sup)&gt;/g,'<$1$2>');
+const plain=s=>String(s).replace(/<[^>]*>/g,'');
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const fv=(c,v,u=true)=>{const f=c.fmt||{},x=v*(f.scale??1),d=f.dec??2;return u?(f.pre||'')+x.toFixed(d)+(f.suf||''):x.toFixed(d)};
+const fB=v=>'$'+(Math.abs(v)>=100?Math.round(v).toLocaleString('en-US'):v.toFixed(1))+'B';
+const fT=v=>v==null?'beyond $'+MS.max+'T':'$'+v.toFixed(2)+'T';
+const fP=v=>v.toFixed(2)+'%';
+const fM=v=>'$'+(v>=10?v.toFixed(1):v.toFixed(2))+'T';
+const GT={scenario:'Crypto winter scenario',consumption:'Direct consumption effects',investment:'Direct investment effects',banks:'Financial spillovers: bank exposures and losses',credit:'Financial spillovers: credit and scaling',multiplier:'Macroeconomic multiplier'};
+const CH=[['Household consumption','ΔC₁','dc1_b'],['Firm investment','ΔI₁','di1_b'],['Credit-driven consumption','ΔC₂','dc2_b'],['Credit-driven investment','ΔI₂','di2_b'],['Added by the multiplier','μ','gdp_ch3_wedge_b']];
+const DS=['Wealth → consumption','Wealth → investment','Credit → consumption','Credit → investment','Multiplier'];
+const lmin=Math.log(MS.min),lmax=Math.log(MS.max);
+const toT=M=>Math.round(1000*(Math.log(M)-lmin)/(lmax-lmin)),fromT=t=>Math.exp(lmin+t/1000*(lmax-lmin));
+const at=p=>`calc(var(--r) + (100% - 2*var(--r))*${p.toFixed(4)})`;
+const pos=(c,v)=>clamp((v-c.min)/(c.max-c.min),0,1);
+
+let st={p:{...BASE},M:MS.base,own:false,top:OW?OW.base:0,view:'chan'};
+try{const s=JSON.parse(localStorage.getItem('cw-dash')||'null');if(s&&s.v===spec.vintage&&s.p){for(const k in s.p)if(k in K)st.p[k]=s.p[k];st.M=clamp(+s.M||MS.base,MS.min,MS.max);st.own=!!s.own&&!!OW;if(OW&&s.top!=null)st.top=clamp(+s.top,OW.min,OW.max)}}catch(e){}
+
+// Marks named on the track rather than as buttons (2026-12-05, David).
+const LBL=new Set(['delta','mpc','top','phi']);
+// Table marks (Table F.1's 50% and 90% for delta) are labelled with their value.
+const TBL=(c,m)=>LBL.has(c.key)&&/^Table/.test(m.label);
+// Labels come in groups (values, then named marks), each group on its own row(s).
+// Within a group, each label is centred under its tick, else left- or right-aligned
+// to it; if it still collides, the label before it is right-aligned; else it takes
+// the next row. The track grows to fit the rows used.
+function layML(t){
+ const L=[...t.querySelectorAll('.ml')],W=t.clientWidth;if(!L.length||!W)return;
+ L.forEach(s=>{s.style.transform='none'});
+ const all=L.map(s=>({s,x:s.offsetLeft,w:s.offsetWidth,g:+(s.dataset.g||0)})),G=8;
+ const put=(o,r,dx)=>{o.s.style.transform=`translateX(${dx}px)`;o.s.style.top=(40+r*15)+'px'};
+ const fit=(o,end)=>[-o.w/2,-2,2-o.w].find(dx=>{const l=o.x+dx;return l>=0&&l+o.w<=W&&l>=end+G});
+ let base=0;
+ for(const g of [...new Set(all.map(o=>o.g))].sort()){
+  const it=all.filter(o=>o.g===g).sort((a,b)=>a.x-b.x),row=[0,1].map(()=>({end:-1e9,last:null}));let rows=1;
+  for(const o of it){let ok=false;
+   for(let r=0;r<2&&!ok;r++){const R=row[r];let dx=fit(o,R.end);
+    if(dx==null&&R.last){const p=R.last,pl=p.x+2-p.w;
+     if(pl>=0&&pl>=p.before+G){const d2=fit(o,p.x+2);if(d2!=null){put(p,base+r,2-p.w);R.end=p.x+2;dx=d2}}}
+    if(dx!=null){o.before=R.end;put(o,base+r,dx);R.end=o.x+dx+o.w;R.last=o;rows=Math.max(rows,r+1);ok=true}}
+   if(!ok){o.s.style.transform='translateX(-50%)';o.s.style.top=(40+(base+1)*15)+'px';rows=2}}
+  base+=rows}
+ t.style.height=(44+base*15+3)+'px';
+}
+function track(c){
+ const hasR=c.lo!=null&&c.hi!=null;
+ const band=hasR?`<i class="bnd" style="left:${at(pos(c,c.lo))};width:calc((100% - 2*var(--r))*${(pos(c,c.hi)-pos(c,c.lo)).toFixed(4)})"></i>`:'';
+ const mks=(c.marks||[]).map(m=>`<i class="mk" style="left:${at(pos(c,m.v))}"></i>`+(LBL.has(c.key)?`<span class="ml" data-g="${TBL(c,m)?0:1}" style="left:${at(pos(c,m.v))}">${esc(TBL(c,m)?fv(c,m.v):m.label.replace(/(\d{4})-(\d{2})/,'$1–$2').replace(/ drawdown$/,''))}</span>`:'')).join('');
+ return `<div class="track"><i class="rail"></i>${band}${mks}<i class="bt" style="left:${at(pos(c,c.base))}"></i><input type="range" id="r-${c.key}" min="${c.min}" max="${c.max}" step="${c.step}"></div>`;
+}
+const chips=c=>(c.marks||[]).length&&!LBL.has(c.key)?`<div class="chips">${c.marks.map((m,i)=>`<button type="button" class="chip" data-k="${c.key}" data-i="${i}">${esc(m.label)}: ${esc(fv(c,m.v))}</button>`).join('')}</div>`:'';
+const numBox=(c,lab)=>{const f=c.fmt||{};return `<span class="inp">${f.pre?`<span class="unit">${esc(f.pre)}</span>`:''}<input class="num" id="n-${c.key}" type="number" step="any" aria-label="${esc(lab)}">${f.suf?`<span class="unit">${esc(f.suf)}</span>`:''}<button type="button" class="rst" data-k="${c.key}" aria-label="Reset ${esc(lab)} to the paper's baseline">Reset</button></span>`};
+const TOP=OW?{key:'top',min:OW.min,max:OW.max,step:OW.step||0.01,base:OW.base,lo:null,hi:null,marks:OW.marks||[],fmt:{scale:100,suf:'%',dec:1}}:null;
+function ctl(c){
+ const hasR=c.lo!=null&&c.hi!=null;
+ const paper=`Paper: ${fv(c,c.base)}`+(hasR?`; range ${fv(c,c.lo)} to ${fv(c,c.hi)}`:', no range');
+ const own=c.key==='mpc'&&TOP?`<div class="own"><label class="chk"><input type="checkbox" id="own"> Derive the MPC from who owns crypto</label><div id="ownb" hidden>
+  <div class="ctop"><label for="r-top">Share of US household crypto held by the wealthiest 10 percent</label>${numBox(TOP,'Share held by the wealthiest 10 percent')}</div>${track(TOP)}
+  <div class="cfoot"><span>Paper: ${fv(TOP,TOP.base)}, Survey of Consumer Finances 2022</span></div>${chips(TOP)}</div></div>`:'';
+ return `<div class="ctl" id="c-${c.key}"><div class="ctop"><label for="r-${c.key}"><span class="sym">${symH(c.sym)}</span> ${esc(c.label)}</label>${numBox(c,plain(c.label))}</div>
+ ${track(c)}<div class="cfoot"><span>${esc(paper)}</span><span class="flag">Outside the paper's range</span></div>${c.note?`<p class="note">${esc(c.note)}</p>`:''}${chips(c)}${own}</div>`;
+}
+const groups=[...new Set(C.map(c=>c.group))];
+$('#controls').innerHTML=groups.map(g=>`<section class="grp"><h3>${esc(GT[g]||g)}</h3>${C.filter(c=>c.group===g).map(ctl).join('')}</section>`).join('');
+const tro=new ResizeObserver(es=>es.forEach(e=>requestAnimationFrame(()=>layML(e.target))));
+document.querySelectorAll('#controls .track').forEach(t=>{if(t.querySelector('.ml'))tro.observe(t)});
+
+const PRESETS=[['baseline','Paper baseline'],['low','All low'],['high','All high'],['fed','Fed support'],['het','Heterogeneous MPC'],['mass','Mass diffusion']].filter(([k])=>k==='baseline'||PR[k]);
+$('#presets').innerHTML=PRESETS.map(([k,l])=>`<button type="button" class="pbtn" data-p="${k}">${esc(l)}</button>`).join('')+`<button type="button" class="pbtn q" id="resetAll">Reset everything</button>`;
+function preset(k){
+ st.own=false;st.p={...BASE,...(k==='baseline'?{}:PR[k])};
+ if(TOP&&(k==='het'||k==='mass')){st.own=true;const mm=(TOP.marks.find(m=>/mass/i.test(m.label))||{v:.5}).v;st.top=k==='het'?TOP.base:mm}
+ st.preset=k;go();
+}
+function setV(k,v){
+ if(k==='top'){st.top=clamp(v,TOP.min,TOP.max)}else{const c=K[k];st.p[k]=clamp(v,c.min,c.max)}
+ st.preset=null;go();
+}
+const ctlEl=$('#controls');
+ctlEl.addEventListener('input',e=>{const t=e.target;if(t.type==='range')setV(t.id.slice(2),+t.value)});
+ctlEl.addEventListener('change',e=>{const t=e.target;
+ if(t.id==='own'){st.own=t.checked;st.preset=null;go();return}
+ if(t.classList.contains('num')){const k=t.id.slice(2),c=k==='top'?TOP:K[k],x=parseFloat(t.value);if(isFinite(x))setV(k,x/((c.fmt||{}).scale??1));else go()}});
+ctlEl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;const c=k==='top'?TOP:K[k];if(!c)return;
+ if(b.classList.contains('rst'))setV(k,c.base);else if(b.classList.contains('chip'))setV(k,c.marks[+b.dataset.i].v)});
+$('#presets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='resetAll'){st.M=MS.base;preset('baseline')}else if(b.dataset.p)preset(b.dataset.p)});
+document.querySelector('.seg').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.v){st.view=b.dataset.v;go()}});
+
+const mr=$('#r-M'),mn=$('#n-M'),mc={key:'M',min:lmin,max:lmax};
+const WM=(MS.marks||[]).filter(m=>Math.abs(m.v-MS.base)>1e-6);
+$('#t-M').insertAdjacentHTML('afterbegin',WM.map(m=>`<i class="mk" style="left:${at(pos(mc,Math.log(m.v)))}"></i><span class="ml" style="left:${at(pos(mc,Math.log(m.v)))}" title="${esc(m.label)}: ${esc(fM(m.v))}">${esc(m.label.replace(/(\d{4})-(\d{2})/,'$1–$2'))}</span>`).join('')+`<i class="bt" style="left:${at(pos(mc,Math.log(MS.base)))}"></i>`);
+tro.observe($('#t-M'));
+mr.addEventListener('input',()=>{st.M=fromT(+mr.value);go()});
+mn.addEventListener('change',()=>{const v=parseFloat(mn.value);if(isFinite(v)&&v>0)st.M=clamp(v,MS.min,MS.max);go()});
+$('#rst-M').addEventListener('click',()=>{st.M=MS.base;go()});
+
+const svg=$('#svg'),tip=$('#tip');
+let L={p:BASE,r:null,rb:null,cr:[null,null],CY:[],CP:[]},geo=null,raf=0,drag=false;
+const go=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;render()})};
+const curve=p=>{const a=[];for(let i=0;i<=160;i++){const M=Math.exp(lmin+(lmax-lmin)*i/160);a.push([M,CWModel.compute(p,M,fx).gdp_total_pct])}return a};
+const niceStep=x=>{const e=Math.pow(10,Math.floor(Math.log10(x))),f=x/e;return (f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*e};
+
+function render(){
+ const p={...st.p};if(st.own&&TOP)p.mpc=CWModel.aggregateMpc(st.top,fx);st.p.mpc=p.mpc;
+ const r=CWModel.compute(p,st.M,fx),rb=CWModel.compute(BASE,st.M,fx);
+ const cr=TIER.map(t=>CWModel.crossing(p,t,fx,MS.max));
+ const crP=(PAPER.crossings&&PAPER.crossings.baseline)||TIER.map(t=>CWModel.crossing(BASE,t,fx,MS.max));
+ L={p,r,rb,cr,CY:curve(p),CP:L.CP.length?L.CP:curve(BASE)};
+ const atM0=Math.abs(st.M-fx.M0)<0.005;
+ $('#sScen').textContent=`${+(p.delta*100).toFixed(1)}% fall`;
+ $('#sScen2').textContent=`in crypto prices, at ${fM(st.M)}`;
+ $('#mini').innerHTML=`${esc(+(p.delta*100).toFixed(1)+'% fall at '+fM(st.M))}: <b>${esc(fB(r.gdp_total_b))}</b> a year, ${esc(fP(r.gdp_total_pct))} of GDP. T1 at ${esc(fT(cr[0]))}, T2 at ${esc(fT(cr[1]))}.`;
+ $('#lossB').textContent=fB(r.gdp_total_b);
+ $('#lossPct').textContent=`a year, ${fP(r.gdp_total_pct)} of US GDP`;
+ TIER.forEach((t,i)=>{$('#cxL'+(i+1)).textContent=`Reaches ${t}% of GDP at`;$('#cx'+(i+1)).textContent=fT(cr[i]);$('#cxP'+(i+1)).textContent=`Paper: ${fT(crP[i])}`});
+ $('#decLab').textContent=`Where the loss comes from at ${fM(st.M)}, $B a year`;
+ const vals=CH.map(d=>[r[d[2]],rb[d[2]]]),mx=Math.max(...vals.flat(),1e-9);
+ $('#dec').innerHTML=CH.map((d,i)=>`<span title="${esc(d[0])}"><span class="sym">${d[1]}</span> ${DS[i]}</span><span class="bar" title="Yours ${esc(fB(vals[i][0]))}; paper ${esc(fB(vals[i][1]))}"><i style="width:${(100*Math.max(0,vals[i][0])/mx).toFixed(2)}%"></i><b style="left:${(100*Math.max(0,vals[i][1])/mx).toFixed(2)}%"></b></span><span class="v">${esc(fB(vals[i][0]))}</span>`).join('')+`<span class="t">Total</span><span></span><span class="v t">${esc(fB(r.gdp_total_b))}</span>`;
+ const size=st.view==='size';
+ document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===st.view)));
+ $('#decw').hidden=!size;
+ $('#legend').innerHTML=size?'<li><span class="key"></span>Your calibration</li><li><span class="key p"></span>Paper baseline</li><li><span class="key t"></span>Tiers, 1% and 2% of GDP</li>'
+  :CH.map((d,i)=>`<li title="${esc(d[0])}"><span class="sw" style="background:var(--c${i+1})"></span>${DS[i]}</li>`).join('');
+ $('#xlab').textContent=size?'Total crypto market cap at the peak, before the fall ($ trillions, log scale). Drag on the chart to move M.':'Annual loss at the ecosystem size set below. Paper rows as in Table 4: Low and High move every parameter with a range to its end together; the MPC, βK and δ stay at baseline.';
+ svg.setAttribute('aria-label',size?'Annual output loss as a share of GDP against total crypto market capitalization, for your calibration and the paper\'s baseline':'Annual output loss by channel for your calibration and the paper\'s Low, Baseline and High scenarios');
+ sync();draw();table();
+ try{localStorage.setItem('cw-dash',JSON.stringify({v:spec.vintage,p:st.p,M:st.M,own:st.own,top:st.top,view:st.view}))}catch(e){}
+}
+
+function sync(){
+ let off=0,out=0;
+ const one=(c,v)=>{const r=$('#r-'+c.key),n=$('#n-'+c.key),el=$('#c-'+c.key);r.value=v;if(document.activeElement!==n)n.value=fv(c,v,false);
+  const isOff=Math.abs(v-c.base)>1e-9*Math.max(1,Math.abs(c.base)),isOut=c.lo!=null&&c.hi!=null&&(v<c.lo-1e-12||v>c.hi+1e-12)&&!(c.marks||[]).some(m=>Math.abs(m.v-v)<1e-9);
+  if(el){el.classList.toggle('off',isOff);el.classList.toggle('out',isOut)}return [isOff,isOut]};
+ C.forEach(c=>{const [a,b]=one(c,st.p[c.key]);off+=a;out+=b});
+ if(TOP){one(TOP,st.top);$('#own').checked=st.own;$('#ownb').hidden=!st.own;$('#r-mpc').disabled=st.own;$('#n-mpc').disabled=st.own}
+ mr.value=toT(st.M);if(document.activeElement!==mn)mn.value=st.M>=10?st.M.toFixed(1):st.M.toFixed(2);
+ $('#c-M').classList.toggle('off',Math.abs(st.M-MS.base)>1e-6);
+ document.querySelectorAll('[data-p]').forEach(b=>b.classList.toggle('on',b.dataset.p===st.preset));
+ $('#status').textContent=(off?`${off} of ${C.length} parameters differ from the paper's baseline${out?`; ${out} ${out>1?'are':'is'} outside the paper's range`:''}.`:`All ${C.length} parameters are at the paper's baseline.`)+(Math.abs(st.M-fx.M0)>0.005?` Ecosystem size set to ${fM(st.M)}; the paper's headline is at ${fM(fx.M0)}.`:'');
+}
+
+function draw(){const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H||!L.r)return;(st.view==='size'?drawSize:drawChan)(W,H)}
+function drawSize(W,H){
+ const nar=W<520,m={l:nar?38:48,r:14,t:10,b:28},X=M=>m.l+(Math.log(M)-lmin)/(lmax-lmin)*(W-m.l-m.r);
+ const top=Math.max(TIER[1]*1.75,1.25*Math.max(L.r.gdp_total_pct,L.rb.gdp_total_pct));
+ const step=niceStep(top/5),ymax=Math.ceil(top/step)*step;
+ const Y=v=>H-m.b-(v/ymax)*(H-m.t-m.b),dg=step<1?(step<.1?2:1):0;
+ let s=`<defs><clipPath id="pc"><rect x="${m.l}" y="${m.t-3}" width="${W-m.l-m.r}" height="${H-m.t-m.b+6}"/></clipPath></defs>`;
+ for(let i=0;i*step<=ymax+1e-9;i++){const v=i*step;s+=`<line class="gl" x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}"/><text class="yt" x="${m.l-6}" y="${Y(v)+4}">${v.toFixed(dg)}%</text>`}
+ s+=`<line class="ax" x1="${m.l}" x2="${W-m.r}" y1="${H-m.b}" y2="${H-m.b}"/>`;
+ (nar?[1,10,100]:[0.5,1,2,5,10,20,50,100]).filter(v=>v>=MS.min&&v<=MS.max).forEach(v=>{s+=`<line class="ax" x1="${X(v)}" x2="${X(v)}" y1="${H-m.b}" y2="${H-m.b+4}"/><text class="xt" x="${X(v)}" y="${H-m.b+19}"${X(v)>W-m.r-14?' style="text-anchor:end"':''}>$${v}T</text>`});
+ TIER.forEach((t,i)=>{s+=`<line class="tier" x1="${m.l}" x2="${W-m.r}" y1="${Y(t)}" y2="${Y(t)}"/><text class="tl" x="${m.l+6}" y="${Y(t)-6}">T${i+1}, ${t}% of GDP</text>`});
+ s+=`<text class="tl" x="${m.l+6}" y="${m.t+14}">Annual output loss, % of US GDP</text>`;
+ const path=a=>a.map((d,i)=>(i?'L':'M')+X(d[0]).toFixed(1)+','+Y(Math.min(d[1],ymax*3)).toFixed(1)).join('');
+ s+=`<g clip-path="url(#pc)"><path class="cp" d="${path(L.CP)}"/><path class="cy" d="${path(L.CY)}"/></g>`;
+ L.cr.forEach((c,i)=>{if(c!=null){const x=X(c),y=Y(TIER[i]),rt=x>W-90;s+=`<circle class="cd" cx="${x}" cy="${y}" r="4.5"/><text class="cl" x="${rt?x-8:x+8}" y="${rt?y-8:y+17}" text-anchor="${rt?'end':'start'}">$${c.toFixed(2)}T</text>`}});
+ const xm=X(st.M);
+ s+=`<line class="sel" x1="${xm}" x2="${xm}" y1="${m.t}" y2="${H-m.b}"/><circle class="dp" cx="${xm}" cy="${Y(Math.min(L.rb.gdp_total_pct,ymax))}" r="4"/><circle class="dy" cx="${xm}" cy="${Y(Math.min(L.r.gdp_total_pct,ymax))}" r="5.5"/>`;
+ s+=`<rect class="hit" x="${m.l}" y="${m.t}" width="${W-m.l-m.r}" height="${H-m.t-m.b}"/>`;
+ svg.innerHTML=s;geo={view:'size',m,W,H};
+}
+let BARS=[];
+function drawChan(W,H){
+ const nar=W<520;
+ const rows=[[nar?'Yours':'Your calibration',L.r,1]];
+ [['high','High'],['baseline','Baseline'],['low','Low']].forEach(([k,lab])=>{const p=k==='baseline'?BASE:(PR[k]?{...BASE,...PR[k]}:null);if(p)rows.push([nar?lab:'Paper, '+lab,CWModel.compute(p,st.M,fx),0])});
+ const m={l:nar?72:124,r:nar?70:96,t:8,b:28};
+ const tot=rows.map(r=>CH.reduce((a,d)=>a+Math.max(0,r[1][d[2]]),0));
+ const step=niceStep(Math.max(...tot)*1.05/5),xmax=Math.ceil(Math.max(...tot)*1.05/step)*step;
+ const X=v=>m.l+v/xmax*(W-m.l-m.r);
+ const gapY=14,band=(H-m.t-m.b-gapY)/rows.length,bh=Math.min(24,band*.55);
+ const yc=i=>m.t+band*(i+.5)+(i>0?gapY:0);
+ let s='';
+ for(let v=0;v<=xmax+1e-9;v+=step){s+=`<line class="gl" x1="${X(v)}" x2="${X(v)}" y1="${m.t}" y2="${H-m.b}"/><text class="xt" x="${X(v)}" y="${H-m.b+19}">${fB(v).replace('.0B','B')}</text>`}
+ s+=`<line class="ax" x1="${m.l}" x2="${m.l}" y1="${m.t}" y2="${H-m.b}"/>`;
+ TIER.forEach((t,i)=>{const v=t/100*fx.gdp_T*1000;if(v<=xmax){s+=`<line class="tier" x1="${X(v)}" x2="${X(v)}" y1="${m.t}" y2="${H-m.b}"/><text class="tl" x="${X(v)-4}" y="${m.t+12}" text-anchor="end">T${i+1}</text>`}});
+ BARS=[];
+ rows.forEach((row,i)=>{
+  const y=yc(i)-bh/2;let x0=0;
+  s+=`<text class="rl${row[2]?' y':''}" x="${m.l-10}" y="${yc(i)+4}">${esc(row[0])}</text>`;
+  CH.forEach((d,j)=>{const v=Math.max(0,row[1][d[2]]);if(v<=0)return;const xa=X(x0),xb=X(x0+v),w=Math.max(0,xb-xa-2);const last=j===CH.length-1||CH.slice(j+1).every(e=>row[1][e[2]]<=0);
+   s+=last?`<path class="segr seg${j+1}" d="M${xa},${y}h${Math.max(0,w-4)}a4,4 0 0 1 4,4v${bh-8}a4,4 0 0 1 -4,4h${-Math.max(0,w-4)}z"/>`:`<rect class="segr seg${j+1}" x="${xa}" y="${y}" width="${w}" height="${bh}"/>`;
+   if(w>40)s+=`<text class="sl${j===0?' w':''}" x="${xa+w/2}" y="${y+bh/2+4}">${Math.round(v)}</text>`;
+   BARS.push({x:xa,w:xb-xa,y,h:bh,row:row[0],ch:d[0],v,t:tot[i]});x0+=v});
+  s+=`<text class="tot" x="${X(tot[i])+6}" y="${yc(i)+4}">${esc(fB(row[1].gdp_total_b))}</text><text class="tl" x="${X(tot[i])+6}" y="${yc(i)+19}">${fP(row[1].gdp_total_pct)}</text>`;
+ });
+ svg.innerHTML=s;geo={view:'chan',m,W,H};
+}
+const mAt=x=>Math.exp(lmin+clamp((x-geo.m.l)/(geo.W-geo.m.l-geo.m.r),0,1)*(lmax-lmin));
+const trow=(k,t,v)=>{const d=document.createElement('div');if(k){const s=document.createElement('span');s.className='k'+(k==='p'?' p':'');d.append(s)}const bb=document.createElement('b');bb.textContent=v;d.append(bb,document.createTextNode(' '+t));return d};
+function tipAt(e){
+ if(!geo)return;const bx=svg.getBoundingClientRect(),x=e.clientX-bx.left,y=e.clientY-bx.top;
+ if(geo.view==='size'){
+  if(x<geo.m.l||x>geo.W-geo.m.r){tip.hidden=true;return}
+  const M=mAt(x),a=CWModel.compute(L.p,M,fx),b=CWModel.compute(BASE,M,fx);
+  tip.replaceChildren(trow('','ecosystem',fM(M)),trow('y','yours',`${fB(a.gdp_total_b)}, ${fP(a.gdp_total_pct)}`),trow('p','paper',`${fB(b.gdp_total_b)}, ${fP(b.gdp_total_pct)}`));
+ }else{
+  const h=BARS.find(b=>x>=b.x&&x<=b.x+b.w&&y>=b.y-4&&y<=b.y+b.h+4);if(!h){tip.hidden=true;return}
+  tip.replaceChildren(trow('',h.row,''),trow('',`${h.ch}, ${(100*h.v/h.t).toFixed(0)}% of the total`,fB(h.v)));
+ }
+ tip.hidden=false;const tw=tip.offsetWidth;tip.style.left=(x+14+tw>geo.W?x-14-tw:x+14)+'px';tip.style.top=Math.max(0,y-60)+'px';
+}
+svg.addEventListener('pointerdown',e=>{if(!geo||geo.view!=='size')return;drag=true;svg.setPointerCapture(e.pointerId);st.M=mAt(e.clientX-svg.getBoundingClientRect().left);go()});
+svg.addEventListener('pointermove',e=>{tipAt(e);if(drag){st.M=mAt(e.clientX-svg.getBoundingClientRect().left);go()}});
+svg.addEventListener('pointerup',()=>{drag=false});
+svg.addEventListener('pointerleave',()=>{tip.hidden=true});
+
+function table(){
+ const G=[0.5,1,2,3,MS.base,5,10,15,20,30,40,50,75,100].filter(v=>v>=MS.min&&v<=MS.max);
+ $('#tv').innerHTML=G.map(M=>{const a=CWModel.compute(L.p,M,fx),b=CWModel.compute(BASE,M,fx);return `<tr><td>${esc(fM(M))}</td><td>${esc(fB(a.gdp_total_b))}</td><td>${esc(fP(a.gdp_total_pct))}</td><td>${esc(fB(b.gdp_total_b))}</td><td>${esc(fP(b.gdp_total_pct))}</td></tr>`}).join('');
+}
+
+const FXR=[['US GDP, 2025','gdp_T',v=>'$'+v.toFixed(2)+'T'],['Crypto market cap at the October 2025 peak, M<sub>25</sub>','M0',v=>'$'+v.toFixed(2)+'T'],['Stablecoin share of the peak, excluded from the wealth loss','sc_factor',v=>((1-v)*100).toFixed(1)+'%'],['Corporate tax rate, τ','tau',v=>(v*100).toFixed(0)+'%'],['Household share of bank loans, s<sub>HH</sub>','s_hh',v=>v.toFixed(2)],['Business share of bank loans, s<sub>BIZ</sub>','s_biz',v=>v.toFixed(2)],['Mining share of venture funding, λ','lambda',v=>(v*100).toFixed(0)+'%'],['Bitcoin drawdown of the 2021–22 winter, δ<sub>22</sub>','delta_22',v=>(v*100).toFixed(1)+'%'],['Ecosystem peak of the 2021–22 winter, M<sub>22</sub>','M22',v=>'$'+v.toFixed(2)+'T']].filter(r=>fx[r[1]]!=null);
+$('#fx').innerHTML=FXR.map(r=>`<tr><td>${r[0]}</td><td>${esc(r[2](fx[r[1]]))}</td></tr>`).join('');
+$('#vint').textContent=spec.vintage||'';
+
+$('#copy').addEventListener('click',async()=>{
+ const p=L.p,r=L.r;
+ const t=[`Crypto winter calibrator, model vintage ${spec.vintage}`,`Ecosystem size M: ${fM(st.M)}`,...C.map(c=>`${plain(c.sym)}, ${c.label}: ${fv(c,p[c.key])} (paper ${fv(c,c.base)})`),st.own&&TOP?`MPC derived from ownership: wealthiest 10 percent hold ${fv(TOP,st.top)}`:'',`Output loss: ${fB(r.gdp_total_b)} a year, ${fP(r.gdp_total_pct)} of GDP`,...TIER.map((x,i)=>`T${i+1} (${x}% of GDP) reached at: ${fT(L.cr[i])}`)].filter(Boolean).join('\n');
+ const msg=$('#copymsg');
+ try{await navigator.clipboard.writeText(t);msg.textContent='Copied.';$('#copyout').hidden=true}catch(e){$('#copyout pre').textContent=t;$('#copyout').hidden=false;msg.textContent='Copying was blocked; the text is below.'}
+});
+
+const ro=new ResizeObserver(()=>draw());ro.observe(svg);
+render();
+}
+</script>
+</body>
+</html>
