@@ -4,6 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Crypto winter calibrator</title>
+<meta name="description" content="A 70% fall in crypto prices from the October 2025 peak would cost US output $76bn per year, 0.25% of GDP. The loss reaches 1% of GDP if the ecosystem grows to about $17T, 4x the peak, and 2% at about $33T. Try your own assumptions.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://derappoport.github.io/crypto-winter/">
+<meta property="og:title" content="The Macroeconomic Effects of a Crypto Winter">
+<meta property="og:description" content="A 70% fall in crypto prices from the October 2025 peak would cost US output $76bn per year, 0.25% of GDP. The loss reaches 1% of GDP if the ecosystem grows to about $17T, 4x the peak, and 2% at about $33T. Try your own assumptions.">
+<meta property="og:image" content="https://derappoport.github.io/crypto-winter/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Macroeconomic Effects of a Crypto Winter, by Francesco Bianchi, Guillermo Ordoñez and David E. Rappoport. A 70% fall in crypto prices from the October 2025 peak costs US output $76bn per year, 0.25% of GDP. A chart of the loss against the size of the crypto ecosystem shows it reaching 1% of GDP at about $17T and 2% at about $33T.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Macroeconomic Effects of a Crypto Winter">
+<meta name="twitter:description" content="A 70% fall in crypto prices from the October 2025 peak would cost US output $76bn per year, 0.25% of GDP. The loss reaches 1% of GDP if the ecosystem grows to about $17T, 4x the peak, and 2% at about $33T. Try your own assumptions.">
+<meta name="twitter:image" content="https://derappoport.github.io/crypto-winter/og.png">
+<meta name="twitter:image:alt" content="The Macroeconomic Effects of a Crypto Winter, by Francesco Bianchi, Guillermo Ordoñez and David E. Rappoport. A 70% fall in crypto prices from the October 2025 peak costs US output $76bn per year, 0.25% of GDP. A chart of the loss against the size of the crypto ecosystem shows it reaching 1% of GDP at about $17T and 2% at about $33T.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
@@ -49,7 +64,7 @@ h2{font-size:22px}h3{font-size:20px}
 .key{display:inline-block;width:18px;height:0;border-top:2.5px solid var(--teal);border-radius:2px}
 .key.p{border-color:var(--grey);border-top-width:2px}.key.t{border-color:var(--ink2);border-top-width:1px}
 .sw{display:inline-block;width:11px;height:11px;border-radius:2px}
-.fig{position:relative;flex:none;height:max(300px,calc(100vh - 462px));height:max(300px,calc(100dvh - 462px));margin-top:4px;touch-action:pan-y}
+.fig{position:relative;flex:none;height:max(300px,calc(100vh - 483px));height:max(300px,calc(100dvh - 483px));margin-top:4px;touch-action:pan-y}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .gl{stroke:var(--grid);stroke-width:1}.ax{stroke:var(--rule);stroke-width:1}
 .yt,.xt,.tl,.rl{fill:var(--ink2);font-size:13px}.yt{text-anchor:end}.xt{text-anchor:middle}.rl{text-anchor:end;fill:var(--ink)}
@@ -57,7 +72,8 @@ h2{font-size:22px}h3{font-size:20px}
 .tier{stroke:var(--ink2);stroke-width:1}
 .cp,.cy{fill:none;stroke-linejoin:round;stroke-linecap:round}.cp{stroke:var(--grey);stroke-width:2}.cy{stroke:var(--teal);stroke-width:2.5}
 .cd,.dy{fill:var(--teal);stroke:var(--bg);stroke-width:2}.dp{fill:var(--grey);stroke:var(--bg);stroke-width:2}
-.cl{fill:var(--ink);font-size:13px;font-weight:600}.sel{stroke:var(--teal);stroke-width:1;stroke-opacity:.55}
+.cl,.mv{fill:var(--ink);font-size:13px;font-weight:600}
+.tl,.cl,.mv{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
 .hit{fill:transparent;cursor:crosshair}
 .seg1{fill:var(--c1)}.seg2{fill:var(--c2)}.seg3{fill:var(--c3)}.seg4{fill:var(--c4)}.seg5{fill:var(--c5)}
 .sl{font-size:12px;font-weight:600;text-anchor:middle;fill:#14161a;pointer-events:none}.sl.w{fill:var(--t1)}
@@ -67,13 +83,15 @@ h2{font-size:22px}h3{font-size:20px}
 .tip b{font-weight:600}.tip .k{display:inline-block;width:12px;border-top:2.5px solid var(--teal);margin-right:6px;vertical-align:middle}.tip .k.p{border-color:var(--grey)}
 .xlab{font-size:13px;color:var(--ink2);margin:2px 0 0}
 .res{display:flex;margin:10px 0 8px;padding:10px 0;border-top:2px solid var(--ink);border-bottom:1px solid var(--rule)}
-.res>div{flex:1 1 auto;padding:0 14px;border-left:1px solid var(--rule)}.res>div:first-child{padding-left:0;border-left:0}
+.res>div,.rp>div{flex:1 1 auto;padding:0 14px;border-left:1px solid var(--rule)}.res>div:first-child,.rp>div:first-child{padding-left:0;border-left:0}
+.res .rh{display:block;height:18px;margin-bottom:3px;font-size:13px;line-height:17px;color:var(--ink2);text-align:center}
+.res .rg{display:flex;flex-direction:column}.rg>.rh{border-bottom:1px solid var(--rule)}.rp{display:flex;flex:1 1 auto}.rp>div:last-child{padding-right:0}.rp .lab{white-space:nowrap}
 .res .val{font-size:clamp(19px,1.7vw,24px)}.res .hero .val{font-size:clamp(24px,2.3vw,31px);line-height:1.05}
 .res .s2{font-size:13px;color:var(--ink2)}
 .lab{display:block;font-size:13px;color:var(--ink2)}
 .val{display:block;font-size:26px;font-weight:600;line-height:1.15;margin-top:2px}
 .val.big{font-size:clamp(28px,2.6vw,36px)}
-.mini{display:none;margin:6px 0 0;font-size:14px;line-height:1.4}.mini b{font-weight:600}
+.mini{display:none;margin:8px 0 0;font-size:16px;line-height:1.4}.mini b{font-weight:600}
 .s2{display:block;font-size:14px;line-height:1.4}.s2.g{color:var(--ink2);font-size:13px}
 .tierb{display:inline-block;margin-top:6px;font-size:13px;font-weight:500;padding:2px 9px;border:1px solid var(--teal);border-radius:999px}
 table{border-collapse:collapse;width:100%}
@@ -111,6 +129,7 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid
 .bnd{top:15px;height:14px;background:var(--tealw);border-radius:3px}
 .bt{top:11px;width:2px;height:22px;background:var(--ink);transform:translateX(-1px)}
 .mk{top:31px;width:1px;height:7px;background:var(--ink2)}
+.track>.ld{top:38px;width:1px;background:var(--ink2);opacity:.6}
 input[type=range]{-webkit-appearance:none;appearance:none;position:absolute;inset:0;width:100%;height:44px;margin:0;background:transparent;cursor:pointer}
 input[type=range]::-webkit-slider-runnable-track{height:44px;background:transparent}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:12px;border-radius:50%;background:var(--teal);border:2px solid var(--bg);box-shadow:0 1px 3px rgba(0,0,0,.35)}
@@ -141,7 +160,7 @@ details{margin-top:18px}summary{cursor:pointer;font-weight:500;min-height:32px}
 .scroll{overflow-x:auto}
 .tv th,.tv td{padding:5px 10px;text-align:right;font-size:14px;border-bottom:1px solid var(--grid);white-space:nowrap}.tv thead th{color:var(--ink2);font-weight:500}
 pre{white-space:pre-wrap;font-size:13px;background:var(--soft);padding:12px;border-radius:6px}
-@media (max-width:1300px){.res>div{padding:0 9px}.res .lab,.res .s2{font-size:12px}.legend{gap:4px 10px;font-size:12px}}
+@media (max-width:1300px){.res>div,.rp>div{padding:0 9px}.res .lab,.res .s2,.res .rh{font-size:12px}.legend{gap:4px 10px;font-size:12px}}
 @media (max-width:900px){
  .app{grid-template-columns:minmax(0,1fr)}
  .viz{height:auto;max-height:64vh;max-height:64dvh;z-index:5;border-bottom:1px solid var(--rule);padding-top:8px;box-shadow:0 6px 12px -10px rgba(0,0,0,.35)}
@@ -162,7 +181,7 @@ pre{white-space:pre-wrap;font-size:13px;background:var(--soft);padding:12px;bord
  <h1><a href="https://drive.google.com/file/d/1ZNSzbz6vh37FuteVG_s_y07t_lC5OxU8/view?usp=drive_link" target="_blank" rel="noopener">The Macroeconomic Effects of a Crypto Winter</a></h1>
  <p class="by">Francesco Bianchi, Guillermo Ordoñez and David E. Rappoport</p>
  <p class="lede">An interactive companion to <a href="https://drive.google.com/file/d/1ZNSzbz6vh37FuteVG_s_y07t_lC5OxU8/view?usp=drive_link" target="_blank" rel="noopener">the paper</a>. Set its parameters in the Calibration panel and the size of the crypto ecosystem under the chart, and read off the annual cost to US output. Every slider marks the paper's baseline with a tick and its range with a band; you can go past the range.</p>
- <p class="disc">The views expressed are the authors' and do not necessarily represent those of the Federal Reserve Board or the Federal Reserve System.</p>
+ <p class="disc">The views expressed are the authors&#x27; and do not necessarily represent those of the Federal Reserve Board or the Federal Reserve System.</p>
 </div></header>
 
 <div class="wrap app">
@@ -170,11 +189,14 @@ pre{white-space:pre-wrap;font-size:13px;background:var(--soft);padding:12px;bord
   <div class="vhead">
    <div class="seg" role="group" aria-label="Chart view"><button type="button" data-v="chan" aria-pressed="true">Loss by channel</button><button type="button" data-v="size" aria-pressed="false">Loss by ecosystem size</button></div>
   </div>
+  <p class="mini" id="mini" aria-live="polite"></p>
   <div class="res">
-   <div><span class="lab">Scenario</span><span class="val" id="sScen"></span><span class="s2" id="sScen2"></span></div>
-   <div class="hero"><span class="lab">Output loss</span><span class="val" id="lossB"></span><span class="s2" id="lossPct"></span></div>
-   <div><span class="lab" id="cxL1"></span><span class="val" id="cx1"></span><span class="s2" id="cxP1"></span></div>
-   <div><span class="lab" id="cxL2"></span><span class="val" id="cx2"></span><span class="s2" id="cxP2"></span></div>
+   <div><span class="rh"></span><span class="lab">Scenario</span><span class="val" id="sScen"></span><span class="s2" id="sScen2"></span></div>
+   <div class="hero"><span class="rh"></span><span class="lab">Output loss (per year)</span><span class="val" id="lossB"></span><span class="s2" id="lossPct"></span></div>
+   <div class="rg" role="group" aria-labelledby="rch"><span class="rh" id="rch">Reaches</span><div class="rp">
+    <div><span class="lab" id="cxL1"></span><span class="val" id="cx1"></span><span class="s2" id="cxP1"></span></div>
+    <div><span class="lab" id="cxL2"></span><span class="val" id="cx2"></span><span class="s2" id="cxP2"></span></div>
+   </div></div>
   </div>
   <ul class="legend" id="legend"></ul>
   <div class="fig" id="fig"><svg id="svg" role="img"></svg><div class="tip" id="tip" hidden></div></div>
@@ -184,7 +206,6 @@ pre{white-space:pre-wrap;font-size:13px;background:var(--soft);padding:12px;bord
     <span class="inp"><span class="unit">$</span><input class="num" id="n-M" type="number" step="any" min="0" aria-label="Ecosystem size in trillions of dollars"><span class="unit">T</span><button type="button" class="rst" id="rst-M">Reset</button></span></div>
    <div class="track" id="t-M"><i class="rail"></i><input type="range" id="r-M" min="0" max="1000" step="1"></div>
   </div>
-  <p class="mini" id="mini" aria-live="polite"></p>
   <div class="decw" id="decw"><span class="lab" id="decLab"></span><div class="dec" id="dec"></div></div>
  </section>
 
@@ -193,7 +214,7 @@ pre{white-space:pre-wrap;font-size:13px;background:var(--soft);padding:12px;bord
    <h2>Calibration</h2>
    <div class="prow" id="presets"></div>
    <p class="status" id="status"></p>
-   <div class="prow"><button type="button" class="pbtn q" id="copy">Copy settings and results</button><span class="small" id="copymsg" role="status"></span></div>
+   <div class="prow"><button type="button" class="pbtn q" id="copy">Copy settings and results</button><button type="button" class="pbtn q" id="copylink">Copy link to this scenario</button><span class="small" id="copymsg" role="status"></span></div>
    <div id="copyout" hidden><pre></pre></div>
   </div>
   <div id="controls"></div>
@@ -205,7 +226,7 @@ pre{white-space:pre-wrap;font-size:13px;background:var(--soft);padding:12px;bord
   <div>
    <h2>How to read the page</h2>
    <ul>
-    <li><b>Loss by ecosystem size</b> is the paper's reverse stress test. For every ecosystem size it shows the annual output loss from a fall in crypto prices of δ, with all other parameters at the values on the right. The grey curve keeps them at the paper's baseline.</li>
+    <li><b>Loss by ecosystem size</b> is the paper's reverse stress test. For every ecosystem size it shows the annual output loss from a fall in crypto prices of δ, with all other parameters at the values in the Calibration panel. The grey curve keeps them at the paper's baseline.</li>
     <li>Under the size chart, the bars split the loss at the chosen size into the four impulses before the multiplier and what the multiplier adds; grey ticks mark the paper's baseline.</li>
     <li><b>Loss by channel</b> follows the paper's Figure 3. At the chosen size it splits the loss into the four direct impulses and what the multiplier adds, for your calibration and for the paper's Low, Baseline and High.</li>
     <li>On each slider the dark tick is the paper's baseline and the shaded band its range. Values past the band are allowed and flagged. Chips under a slider jump to values the paper uses.</li>
@@ -223,7 +244,7 @@ pre{white-space:pre-wrap;font-size:13px;background:var(--soft);padding:12px;bord
  </div>
 </div></section>
 
-<script id="spec" type="application/json">{"vintage":"2026-12-05","fixed":{"M0":4.312,"sc_factor":0.9325139146567718,"gdp_T":30.861,"tau":0.21,"s_hh":0.3422,"s_biz":0.4362,"delta_22":0.773,"M22":3.029,"M18":0.831,"hc_to_25":0.9786821705426356,"t1_pct":1.0,"t2_pct":2.0,"mpc_bins":[0.233,0.068,0.037,0.0275],"share_bins":[0.0542,0.0594,0.0482,0.8382],"lambda":0.06,"u25":0.4512008431195423},"controls":[{"key":"delta","group":"scenario","sym":"δ","label":"Crypto price decline","note":"Drawdowns of past winters","base":0.7,"lo":null,"hi":null,"min":0.1,"max":0.99,"step":0.01,"fmt":{"scale":100,"pre":"","suf":"%","dec":0},"marks":[{"v":0.5,"label":"Table F.1"},{"v":0.773,"label":"2021-22 drawdown"},{"v":0.841,"label":"2017-18 drawdown"},{"v":0.9,"label":"Table F.1"}]},{"key":"mpc","group":"consumption","sym":"MPC","label":"MPC out of crypto wealth","note":"Estimates in the literature","base":0.032,"lo":0.02,"hi":0.12,"min":0.0,"max":0.25,"step":0.001,"fmt":{"scale":100,"pre":"","suf":"¢","dec":1},"marks":[{"v":0.04150170000000001,"label":"Het. MPC"},{"v":0.0707685414091471,"label":"Mass diffusion"}]},{"key":"s_us","group":"consumption","sym":"s<sub>US<\/sub>","label":"US household share of crypto","note":"Industry estimates of US holdings","base":0.35,"lo":0.25,"hi":0.45,"min":0.05,"max":0.8,"step":0.01,"fmt":{"scale":100,"pre":"","suf":"%","dec":0},"marks":[]},{"key":"di_vc22","group":"investment","sym":"ΔI<sub>VC,22<\/sub>","label":"US share of global VC decline ($B)","note":"Global VC fall, 2021–22, scaled to US firms net of mining","base":7.425392422381209,"lo":3.7126962111906043,"hi":8.66295782611141,"min":0.0,"max":20.0,"step":0.01,"fmt":{"scale":1,"pre":"$","suf":"B","dec":2},"marks":[]},{"key":"beta_vc","group":"investment","sym":"β<sub>VC<\/sub>","label":"Venture-funding elasticity","note":"Regression of venture funding on market cap and VC funding decline in last two winters","base":0.8,"lo":0.68,"hi":1.2,"min":0.2,"max":2.0,"step":0.01,"fmt":{"scale":1,"pre":"","suf":"","dec":2},"marks":[]},{"key":"di_hc22","group":"investment","sym":"ΔI<sub>HC,22<\/sub>","label":"Holding-firm decline ($B)","note":"Miners' 10-K capital spending, scaled to the US industry","base":1.781,"lo":1.6,"hi":2.0,"min":0.0,"max":5.0,"step":0.01,"fmt":{"scale":1,"pre":"$","suf":"B","dec":2},"marks":[]},{"key":"beta_hc","group":"investment","sym":"β<sub>HC<\/sub>","label":"Holding-firm elasticity","note":"Miners' capex decline in last two winters and Regression of miners' capex on market cap","base":1.15,"lo":1.0,"hi":1.3,"min":0.2,"max":2.0,"step":0.01,"fmt":{"scale":1,"pre":"","suf":"","dec":2},"marks":[]},{"key":"a_direct","group":"banks","sym":"a<sup>direct<\/sup>","label":"Direct bank crypto exposure","note":"Bank filings and Basel Committee data","base":5.0,"lo":1.0,"hi":15.0,"min":0.0,"max":40.0,"step":0.1,"fmt":{"scale":1,"pre":"$","suf":"B","dec":1},"marks":[]},{"key":"a_lending","group":"banks","sym":"a<sup>lending<\/sup>","label":"Crypto-exposed bank lending","note":"Bank filings and Basel Committee data","base":5.0,"lo":1.0,"hi":12.0,"min":0.0,"max":40.0,"step":0.1,"fmt":{"scale":1,"pre":"$","suf":"B","dec":1},"marks":[]},{"key":"a_deposits","group":"banks","sym":"a<sup>deposits<\/sup>","label":"Crypto-firm bank deposits","note":"Bank disclosures, 2021, scaled to 2025","base":62.5,"lo":45.0,"hi":80.0,"min":0.0,"max":200.0,"step":0.5,"fmt":{"scale":1,"pre":"$","suf":"B","dec":1},"marks":[]},{"key":"el","group":"banks","sym":"ΔEL","label":"Expected-loss rise","note":"Loss rates on oil loans, 2014–16","base":0.1,"lo":0.05,"hi":0.2,"min":0.0,"max":0.5,"step":0.005,"fmt":{"scale":100,"pre":"","suf":"%","dec":1},"marks":[]},{"key":"dr","group":"banks","sym":"Δr","label":"Replacement funding spread","note":"Market funding rates","base":0.0385,"lo":0.0325,"hi":0.044,"min":0.0,"max":0.08,"step":0.0005,"fmt":{"scale":100,"pre":"","suf":"%","dec":2},"marks":[]},{"key":"phi","group":"banks","sym":"φ","label":"Deposit-loss passthrough","note":"Deposit outflows of 2022","base":0.5,"lo":0.3,"hi":0.7,"min":0.0,"max":1.0,"step":0.01,"fmt":{"scale":1,"pre":"","suf":"","dec":2},"marks":[{"v":0.0,"label":"Fed support"}]},{"key":"m","group":"credit","sym":"m","label":"Bank lending multiplier","note":"Reciprocal of bank capital ratio","base":7.5,"lo":6.0,"hi":9.0,"min":1.0,"max":20.0,"step":0.1,"fmt":{"scale":1,"pre":"","suf":"×","dec":1},"marks":[]},{"key":"eps_il","group":"credit","sym":"ε<sub>I,L<\/sub>","label":"Marginal propensity to invest out of bank loans","note":"Estimates in the literature","base":0.38221358397355765,"lo":0.21000000000000002,"hi":0.5047114566410578,"min":0.0,"max":1.0,"step":0.01,"fmt":{"scale":1,"pre":"","suf":"","dec":2},"marks":[]},{"key":"eps_cl","group":"credit","sym":"ε<sub>C,L<\/sub>","label":"Marginal propensity to consume out of bank loans","note":"Estimates in the literature, aggregate bank data and Survey of Consumer Finances, 2022","base":0.2959132023951505,"lo":0.25120024212413117,"hi":0.34293279306792834,"min":0.0,"max":1.0,"step":0.01,"fmt":{"scale":1,"pre":"","suf":"","dec":2},"marks":[]},{"key":"beta_k","group":"credit","sym":"β<sub>K<\/sub>","label":"Exposure elasticity to M","note":"Estimated on exposure panels","base":1.2,"lo":1.0,"hi":1.6,"min":0.5,"max":2.5,"step":0.01,"fmt":{"scale":1,"pre":"","suf":"","dec":2},"marks":[]},{"key":"mu","group":"multiplier","sym":"μ","label":"Multiplier, no policy response","note":"Estimates in the literature","base":1.5,"lo":1.0,"hi":2.0,"min":0.5,"max":3.0,"step":0.01,"fmt":{"scale":1,"pre":"","suf":"","dec":2},"marks":[]}],"M":{"base":4.312,"min":0.5,"max":100.0,"marks":[{"v":0.831,"label":"2017-18 peak"},{"v":3.029,"label":"2021-22 peak"},{"v":4.312,"label":"October 2025 peak"}]},"ownership":{"base":0.8382,"min":0.3,"max":1.0,"step":0.01,"marks":[{"v":0.5,"label":"Mass diffusion"}]},"presets":{"baseline":{"delta":0.7,"mpc":0.032,"s_us":0.35,"di_vc22":7.425392422381209,"beta_vc":0.8,"di_hc22":1.781,"beta_hc":1.15,"a_direct":5.0,"a_lending":5.0,"a_deposits":62.5,"el":0.1,"dr":0.0385,"phi":0.5,"m":7.5,"eps_il":0.38221358397355765,"eps_cl":0.2959132023951505,"beta_k":1.2,"mu":1.5},"low":{"delta":0.7,"mpc":0.032,"s_us":0.25,"di_vc22":3.7126962111906043,"beta_vc":0.68,"di_hc22":1.6,"beta_hc":1.0,"a_direct":1.0,"a_lending":1.0,"a_deposits":45.0,"el":0.05,"dr":0.0325,"phi":0.3,"m":6.0,"eps_il":0.21000000000000002,"eps_cl":0.25120024212413117,"beta_k":1.2,"mu":1.0},"high":{"delta":0.7,"mpc":0.032,"s_us":0.45,"di_vc22":8.66295782611141,"beta_vc":1.2,"di_hc22":2.0,"beta_hc":1.3,"a_direct":15.0,"a_lending":12.0,"a_deposits":80.0,"el":0.2,"dr":0.044,"phi":0.7,"m":9.0,"eps_il":0.5047114566410578,"eps_cl":0.34293279306792834,"beta_k":1.2,"mu":2.0},"fed":{"phi":0.0},"het":{"mpc":0.04150170000000001},"mass":{"mpc":0.0707685414091471}},"paper":{"base":{"market_cap_T":4.312,"wealth_base_T":4.021,"scale":1.0,"phi":0.5,"scenario":"baseline","mpc":0.032,"m":7.5,"S_M":1.0,"wealth_loss_T":0.9851449999999998,"dc1_b":31.524639999999998,"dc_direct_b":31.524639999999998,"di1_b":11.164284713049954,"di1_vc_b":8.767620326953177,"di1_hc_b":2.396664386096777,"vc_loss_b":11.164284713049954,"gdp_c1_b":47.28695999999999,"gdp_ch1_b":47.28695999999999,"gdp_i1_b":16.74642706957493,"bank_cap_loss_b":4.11046875,"cap_direct_b":2.765,"cap_lending_b":0.395,"cap_funding_b":0.9504687500000001,"credit_contraction_b":30.828515624999998,"dc2_b":3.1217416689762145,"di2_b":5.139778381777729,"gdp_c2_b":4.682612503464322,"gdp_i2_b":7.709667572666594,"gdp_ch2a_b":12.392280076130916,"direct_shock_b":50.950444763803894,"gdp_ch3_wedge_b":25.47522238190195,"gdp_total_b":76.42566714570584,"gdp_total_pct":0.24764481755518564,"us_gdp_b":30861.0,"t1":false,"t2":false},"low":{"gdp_total_b":29.69117090514465,"gdp_total_pct":0.09620936102247059},"high":{"gdp_total_b":184.86997649278717,"gdp_total_pct":0.5990407844619007},"fed":{"gdp_total_b":73.56018496593984,"gdp_total_pct":0.23835969335387652},"crossings":{"baseline":[17.058357501029967,33.44664766788482],"fed":[17.91114661693573,35.31688349246978],"het":[14.503306174278258,28.556660199165336],"mass":[9.899868655204775,19.629931759834285]},"crossing_cols":[{"id":"baseline","label":"Baseline","phi":0.5,"mpc":0.032},{"id":"fed","label":"Fed Supp.","phi":0.0,"mpc":0.032},{"id":"het","label":"Het. MPC","phi":0.5,"mpc":0.04150170000000001},{"id":"mass","label":"Mass Diff.","phi":0.5,"mpc":0.0707685414091471}]}}</script>
+<script id="spec" type="application/json">{"vintage":"2026-12-05","fixed":{"M0":4.312,"sc_factor":0.9325139146567718,"gdp_T":30.861,"tau":0.21,"s_hh":0.3422,"s_biz":0.4362,"delta_22":0.773,"M22":3.029,"M18":0.831,"hc_to_25":0.9786821705426356,"t1_pct":1.0,"t2_pct":2.0,"mpc_bins":[0.233,0.068,0.037,0.0275],"share_bins":[0.0542,0.0594,0.0482,0.8382],"lambda":0.06,"u25":0.4512008431195423},"controls":[{"key":"delta","group":"scenario","sym":"δ","label":"Crypto price decline","note":"Drawdowns of past winters","base":0.7,"lo":null,"hi":null,"min":0.1,"max":0.99,"step":0.01,"fmt":{"scale":100,"pre":"","suf":"%","dec":0},"marks":[{"v":0.5,"label":"Table F.1"},{"v":0.773,"label":"2021-22 drawdown"},{"v":0.841,"label":"2017-18 drawdown"},{"v":0.9,"label":"Table F.1"}]},{"key":"mpc","group":"consumption","sym":"MPC","label":"MPC out of crypto wealth","note":"Estimates in the literature","base":0.032,"lo":0.02,"hi":0.12,"min":0.0,"max":0.25,"step":0.001,"fmt":{"scale":100,"pre":"","suf":"¢","dec":1},"marks":[{"v":0.04150170000000001,"label":"Het. MPC"},{"v":0.0707685414091471,"label":"Mass diffusion"}]},{"key":"s_us","group":"consumption","sym":"s<sub>US<\/sub>","label":"US household share of crypto","note":"Industry estimates of US holdings","base":0.35,"lo":0.25,"hi":0.45,"min":0.05,"max":0.8,"step":0.01,"fmt":{"scale":100,"pre":"","suf":"%","dec":0},"marks":[]},{"key":"di_vc22","group":"investment","sym":"ΔI<sub>VC,22<\/sub>","label":"US share of global VC decline ($B)","note":"Global VC fall, 2021–22, scaled to US firms net of mining","base":7.425392422381209,"lo":3.7126962111906043,"hi":8.66295782611141,"min":0.0,"max":20.0,"step":0.01,"fmt":{"scale":1,"pre":"$","suf":"B","dec":2},"marks":[]},{"key":"beta_vc","group":"investment","sym":"β<sub>VC<\/sub>","label":"Venture-funding elasticity","note":"Regression of venture funding on market cap and VC funding decline in last two winters","base":0.8,"lo":0.68,"hi":1.2,"min":0.2,"max":2.0,"step":0.01,"fmt":{"scale":1,"pre":"","suf":"","dec":2},"marks":[]},{"key":"di_hc22","group":"investment","sym":"ΔI<sub>HC,22<\/sub>","label":"Holding-firm decline ($B)","note":"Miners' 10-K capital spending, scaled to the US industry","base":1.781,"lo":1.6,"hi":2.0,"min":0.0,"max":5.0,"step":0.01,"fmt":{"scale":1,"pre":"$","suf":"B","dec":2},"marks":[]},{"key":"beta_hc","group":"investment","sym":"β<sub>HC<\/sub>","label":"Holding-firm elasticity","note":"Miners' capex decline in last two winters and Regression of miners' capex on market cap","base":1.15,"lo":1.0,"hi":1.3,"min":0.2,"max":2.0,"step":0.01,"fmt":{"scale":1,"pre":"","suf":"","dec":2},"marks":[]},{"key":"a_direct","group":"banks","sym":"a<sup>direct<\/sup>","label":"Direct bank crypto exposure","note":"Bank filings and Basel Committee data","base":5.0,"lo":1.0,"hi":15.0,"min":0.0,"max":40.0,"step":0.1,"fmt":{"scale":1,"pre":"$","suf":"B","dec":1},"marks":[]},{"key":"a_lending","group":"banks","sym":"a<sup>lending<\/sup>","label":"Crypto-exposed bank lending","note":"Bank filings and Basel Committee data","base":5.0,"lo":1.0,"hi":12.0,"min":0.0,"max":40.0,"step":0.1,"fmt":{"scale":1,"pre":"$","suf":"B","dec":1},"marks":[]},{"key":"a_deposits","group":"banks","sym":"a<sup>deposits<\/sup>","label":"Crypto-firm bank deposits","note":"Bank disclosures, 2021, scaled to 2025","base":62.5,"lo":45.0,"hi":80.0,"min":0.0,"max":200.0,"step":0.5,"fmt":{"scale":1,"pre":"$","suf":"B","dec":1},"marks":[]},{"key":"el","group":"banks","sym":"ΔEL","label":"Expected-loss rise","note":"Loss rates on oil loans, 2014–16","base":0.1,"lo":0.05,"hi":0.2,"min":0.0,"max":0.5,"step":0.005,"fmt":{"scale":100,"pre":"","suf":"%","dec":1},"marks":[]},{"key":"dr","group":"banks","sym":"Δr","label":"Replacement funding spread","note":"Market funding rates","base":0.0385,"lo":0.0325,"hi":0.044,"min":0.0,"max":0.08,"step":0.0005,"fmt":{"scale":100,"pre":"","suf":"%","dec":2},"marks":[]},{"key":"phi","group":"banks","sym":"φ","label":"Deposit-loss passthrough","note":"Deposit outflows of 2022","base":0.5,"lo":0.3,"hi":0.7,"min":0.0,"max":1.0,"step":0.01,"fmt":{"scale":1,"pre":"","suf":"","dec":2},"marks":[{"v":0.0,"label":"Fed support"}]},{"key":"m","group":"credit","sym":"m","label":"Bank lending multiplier","note":"Reciprocal of bank capital ratio","base":7.5,"lo":6.0,"hi":9.0,"min":1.0,"max":20.0,"step":0.1,"fmt":{"scale":1,"pre":"","suf":"×","dec":1},"marks":[]},{"key":"eps_il","group":"credit","sym":"ε<sub>I,L<\/sub>","label":"Marginal propensity to invest out of bank loans","note":"Estimates in the literature","base":0.38221358397355765,"lo":0.21000000000000002,"hi":0.5047114566410578,"min":0.0,"max":1.0,"step":0.01,"fmt":{"scale":1,"pre":"","suf":"","dec":2},"marks":[]},{"key":"eps_cl","group":"credit","sym":"ε<sub>C,L<\/sub>","label":"Marginal propensity to consume out of bank loans","note":"Estimates in the literature, aggregate bank data and Survey of Consumer Finances, 2022","base":0.2959132023951505,"lo":0.25120024212413117,"hi":0.34293279306792834,"min":0.0,"max":1.0,"step":0.01,"fmt":{"scale":1,"pre":"","suf":"","dec":2},"marks":[]},{"key":"beta_k","group":"credit","sym":"β<sub>K<\/sub>","label":"Exposure elasticity to M","note":"Estimated on exposure panels","base":1.2,"lo":1.0,"hi":1.6,"min":0.5,"max":2.5,"step":0.01,"fmt":{"scale":1,"pre":"","suf":"","dec":2},"marks":[]},{"key":"mu","group":"multiplier","sym":"μ","label":"Multiplier, no policy response","note":"Estimates in the literature","base":1.5,"lo":1.0,"hi":2.0,"min":0.5,"max":3.0,"step":0.01,"fmt":{"scale":1,"pre":"","suf":"","dec":2},"marks":[]}],"M":{"base":4.312,"min":0.5,"max":100.0,"axis":40.0,"marks":[{"v":0.831,"label":"2017-18 peak"},{"v":3.029,"label":"2021-22 peak"},{"v":4.312,"label":"October 2025 peak"}]},"ownership":{"base":0.8382,"min":0.3,"max":1.0,"step":0.01,"marks":[{"v":0.5,"label":"Mass diffusion"}]},"presets":{"baseline":{"delta":0.7,"mpc":0.032,"s_us":0.35,"di_vc22":7.425392422381209,"beta_vc":0.8,"di_hc22":1.781,"beta_hc":1.15,"a_direct":5.0,"a_lending":5.0,"a_deposits":62.5,"el":0.1,"dr":0.0385,"phi":0.5,"m":7.5,"eps_il":0.38221358397355765,"eps_cl":0.2959132023951505,"beta_k":1.2,"mu":1.5},"low":{"delta":0.7,"mpc":0.032,"s_us":0.25,"di_vc22":3.7126962111906043,"beta_vc":0.68,"di_hc22":1.6,"beta_hc":1.0,"a_direct":1.0,"a_lending":1.0,"a_deposits":45.0,"el":0.05,"dr":0.0325,"phi":0.3,"m":6.0,"eps_il":0.21000000000000002,"eps_cl":0.25120024212413117,"beta_k":1.2,"mu":1.0},"high":{"delta":0.7,"mpc":0.032,"s_us":0.45,"di_vc22":8.66295782611141,"beta_vc":1.2,"di_hc22":2.0,"beta_hc":1.3,"a_direct":15.0,"a_lending":12.0,"a_deposits":80.0,"el":0.2,"dr":0.044,"phi":0.7,"m":9.0,"eps_il":0.5047114566410578,"eps_cl":0.34293279306792834,"beta_k":1.2,"mu":2.0},"fed":{"phi":0.0},"het":{"mpc":0.04150170000000001},"mass":{"mpc":0.0707685414091471}},"paper":{"base":{"market_cap_T":4.312,"wealth_base_T":4.021,"scale":1.0,"phi":0.5,"scenario":"baseline","mpc":0.032,"m":7.5,"S_M":1.0,"wealth_loss_T":0.9851449999999998,"dc1_b":31.524639999999998,"dc_direct_b":31.524639999999998,"di1_b":11.164284713049954,"di1_vc_b":8.767620326953177,"di1_hc_b":2.396664386096777,"vc_loss_b":11.164284713049954,"gdp_c1_b":47.28695999999999,"gdp_ch1_b":47.28695999999999,"gdp_i1_b":16.74642706957493,"bank_cap_loss_b":4.11046875,"cap_direct_b":2.765,"cap_lending_b":0.395,"cap_funding_b":0.9504687500000001,"credit_contraction_b":30.828515624999998,"dc2_b":3.1217416689762145,"di2_b":5.139778381777729,"gdp_c2_b":4.682612503464322,"gdp_i2_b":7.709667572666594,"gdp_ch2a_b":12.392280076130916,"direct_shock_b":50.950444763803894,"gdp_ch3_wedge_b":25.47522238190195,"gdp_total_b":76.42566714570584,"gdp_total_pct":0.24764481755518564,"us_gdp_b":30861.0,"t1":false,"t2":false},"low":{"gdp_total_b":29.69117090514465,"gdp_total_pct":0.09620936102247059},"high":{"gdp_total_b":184.86997649278717,"gdp_total_pct":0.5990407844619007},"fed":{"gdp_total_b":73.56018496593984,"gdp_total_pct":0.23835969335387652},"crossings":{"baseline":[17.058357501029967,33.44664766788482],"fed":[17.91114661693573,35.31688349246978],"het":[14.503306174278258,28.556660199165336],"mass":[9.899868655204775,19.629931759834285]},"crossing_cols":[{"id":"baseline","label":"Baseline","phi":0.5,"mpc":0.032},{"id":"fed","label":"Fed Supp.","phi":0.0,"mpc":0.032},{"id":"het","label":"Het. MPC","phi":0.5,"mpc":0.04150170000000001},{"id":"mass","label":"Mass Diff.","phi":0.5,"mpc":0.0707685414091471}]},"share":{"site":"https://derappoport.github.io/crypto-winter/","paper":"https://drive.google.com/file/d/1ZNSzbz6vh37FuteVG_s_y07t_lC5OxU8/view?usp=drive_link","title":"The Macroeconomic Effects of a Crypto Winter","authors":"Francesco Bianchi, Guillermo Ordoñez and David E. Rappoport","disclaimer":"The views expressed are the authors' and do not necessarily represent those of the Federal Reserve Board or the Federal Reserve System.","description":"A 70% fall in crypto prices from the October 2025 peak would cost US output $76bn per year, 0.25% of GDP. The loss reaches 1% of GDP if the ecosystem grows to about $17T, 4x the peak, and 2% at about $33T. Try your own assumptions.","image":"https://derappoport.github.io/crypto-winter/og.png","image_w":1200,"image_h":630,"image_alt":"The Macroeconomic Effects of a Crypto Winter, by Francesco Bianchi, Guillermo Ordoñez and David E. Rappoport. A 70% fall in crypto prices from the October 2025 peak costs US output $76bn per year, 0.25% of GDP. A chart of the loss against the size of the crypto ecosystem shows it reaching 1% of GDP at about $17T and 2% at about $33T."}}</script>
 <script>// Preliminary and Confidential — For co-author discussion only — Not for citation
 //
 // model.js — the crypto-winter assembly for the calibration dashboard.
@@ -477,13 +498,21 @@ const fM=v=>'$'+(v>=10?v.toFixed(1):v.toFixed(2))+'T';
 const GT={scenario:'Crypto winter scenario',consumption:'Direct consumption effects',investment:'Direct investment effects',banks:'Financial spillovers: bank exposures and losses',credit:'Financial spillovers: credit and scaling',multiplier:'Macroeconomic multiplier'};
 const CH=[['Household consumption','ΔC₁','dc1_b'],['Firm investment','ΔI₁','di1_b'],['Credit-driven consumption','ΔC₂','dc2_b'],['Credit-driven investment','ΔI₂','di2_b'],['Added by the multiplier','μ','gdp_ch3_wedge_b']];
 const DS=['Wealth → consumption','Wealth → investment','Credit → consumption','Credit → investment','Multiplier'];
-const lmin=Math.log(MS.min),lmax=Math.log(MS.max);
-const toT=M=>Math.round(1000*(Math.log(M)-lmin)/(lmax-lmin)),fromT=t=>Math.exp(lmin+t/1000*(lmax-lmin));
+// The size axis (chart and slider) is linear since 2026-12-05: the chart from 0 and the
+// slider from MS.min to MS.axis (Figure 2's range), or, when M is above that, to a nice
+// ceiling above M. During a drag on the chart or the slider the axis holds still.
+const niceStep=x=>{const e=Math.pow(10,Math.floor(Math.log10(x))),f=x/e;return (f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*e};
+const AX=MS.axis||MS.max;
+const axFor=M=>{if(M<=AX)return AX;const s=niceStep(M/8);return Math.ceil(M/s-1e-9)*s};
+let axLock=0;
+const axNow=()=>axLock||axFor(st.M);
+const toT=M=>{const a=axNow();return Math.round(1000*clamp((M-MS.min)/(a-MS.min),0,1))},fromT=t=>MS.min+t/1000*(axNow()-MS.min);
 const at=p=>`calc(var(--r) + (100% - 2*var(--r))*${p.toFixed(4)})`;
 const pos=(c,v)=>clamp((v-c.min)/(c.max-c.min),0,1);
 
-let st={p:{...BASE},M:MS.base,own:false,top:OW?OW.base:0,view:'chan'};
-try{const s=JSON.parse(localStorage.getItem('cw-dash')||'null');if(s&&s.v===spec.vintage&&s.p){for(const k in s.p)if(k in K)st.p[k]=s.p[k];st.M=clamp(+s.M||MS.base,MS.min,MS.max);st.own=!!s.own&&!!OW;if(OW&&s.top!=null)st.top=clamp(+s.top,OW.min,OW.max)}}catch(e){}
+// The state starts at the paper's baseline and is then read from the URL hash (below,
+// after the presets). Since 2026-12-05 the hash, not localStorage, carries the state.
+let st={p:{...BASE},M:MS.base,own:false,top:OW?OW.base:0,view:'chan',preset:null};
 
 // Marks named on the track rather than as buttons (2026-12-05, David).
 const LBL=new Set(['delta','mpc','top','phi']);
@@ -492,12 +521,18 @@ const TBL=(c,m)=>LBL.has(c.key)&&/^Table/.test(m.label);
 // Labels come in groups (values, then named marks), each group on its own row(s).
 // Within a group, each label is centred under its tick, else left- or right-aligned
 // to it; if it still collides, the label before it is right-aligned; else it takes
-// the next row. The track grows to fit the rows used.
+// the next row. The track grows to fit the rows used. A label below the first row
+// hangs from a leader, its tick drawn down to it, so that it is read as its own
+// tick's label and not as that of a tick in the row above; if that leader would cross
+// a label of its group in the row above, the two labels swap rows when both still
+// fit, the one moving up centred on or aligned to its tick so that it clears the
+// other's leader (2026-12-05).
 function layML(t){
  const L=[...t.querySelectorAll('.ml')],W=t.clientWidth;if(!L.length||!W)return;
  L.forEach(s=>{s.style.transform='none'});
- const all=L.map(s=>({s,x:s.offsetLeft,w:s.offsetWidth,g:+(s.dataset.g||0)})),G=8;
- const put=(o,r,dx)=>{o.s.style.transform=`translateX(${dx}px)`;o.s.style.top=(40+r*15)+'px'};
+ t.querySelectorAll('.ld').forEach(e=>e.remove());
+ const all=L.map(s=>({s,x:s.offsetLeft,w:s.offsetWidth,g:+(s.dataset.g||0),row:0})),G=8;
+ const put=(o,r,dx)=>{o.s.style.transform=`translateX(${dx}px)`;o.s.style.top=(40+r*15)+'px';o.row=r;o.dx=dx};
  const fit=(o,end)=>[-o.w/2,-2,2-o.w].find(dx=>{const l=o.x+dx;return l>=0&&l+o.w<=W&&l>=end+G});
  let base=0;
  for(const g of [...new Set(all.map(o=>o.g))].sort()){
@@ -507,8 +542,17 @@ function layML(t){
     if(dx==null&&R.last){const p=R.last,pl=p.x+2-p.w;
      if(pl>=0&&pl>=p.before+G){const d2=fit(o,p.x+2);if(d2!=null){put(p,base+r,2-p.w);R.end=p.x+2;dx=d2}}}
     if(dx!=null){o.before=R.end;put(o,base+r,dx);R.end=o.x+dx+o.w;R.last=o;rows=Math.max(rows,r+1);ok=true}}
-   if(!ok){o.s.style.transform='translateX(-50%)';o.s.style.top=(40+(base+1)*15)+'px';rows=2}}
+   if(!ok){o.s.style.transform='translateX(-50%)';o.s.style.top=(40+(base+1)*15)+'px';o.row=base+1;o.dx=-o.w/2;rows=2}}
   base+=rows}
+ const lo=o=>o.x+o.dx,hi=o=>o.x+o.dx+o.w,under=(x,o)=>lo(o)-1<=x&&x<=hi(o)+1;
+ const free=(a,r,skip)=>all.every(q=>q===a||q===skip||q.row!==r||hi(q)+G<=lo(a)||hi(a)+G<=lo(q));
+ for(const o of all){if(!o.row)continue;
+  const p=all.find(q=>q!==o&&q.g===o.g&&q.row<o.row&&under(o.x,q));if(!p)continue;
+  const r0=p.row,r1=o.row,keep=o.dx;let done=false;
+  for(const dx of [-o.w/2,-2,2-o.w].filter(d=>o.x+d>=0&&o.x+d+o.w<=W)){o.dx=dx;o.row=r0;p.row=r1;
+   if(free(o,r0,p)&&free(p,r1,o)&&!under(p.x,o)){put(o,r0,dx);put(p,r1,p.dx);done=true;break}}
+  if(!done){o.dx=keep;o.row=r1;p.row=r0}}
+ t.insertAdjacentHTML('beforeend',all.filter(o=>o.row>0).map(o=>`<i class="ld" style="left:${o.x}px;height:${o.row*15+2}px"></i>`).join(''));
  t.style.height=(44+base*15+3)+'px';
 }
 function track(c){
@@ -536,11 +580,54 @@ document.querySelectorAll('#controls .track').forEach(t=>{if(t.querySelector('.m
 
 const PRESETS=[['baseline','Paper baseline'],['low','All low'],['high','All high'],['fed','Fed support'],['het','Heterogeneous MPC'],['mass','Mass diffusion']].filter(([k])=>k==='baseline'||PR[k]);
 $('#presets').innerHTML=PRESETS.map(([k,l])=>`<button type="button" class="pbtn" data-p="${k}">${esc(l)}</button>`).join('')+`<button type="button" class="pbtn q" id="resetAll">Reset everything</button>`;
-function preset(k){
- st.own=false;st.p={...BASE,...(k==='baseline'?{}:PR[k])};
- if(TOP&&(k==='het'||k==='mass')){st.own=true;const mm=(TOP.marks.find(m=>/mass/i.test(m.label))||{v:.5}).v;st.top=k==='het'?TOP.base:mm}
- st.preset=k;go();
+function applyPreset(s,k){
+ s.own=false;s.p={...BASE,...(k==='baseline'?{}:PR[k])};
+ if(TOP&&(k==='het'||k==='mass')){s.own=true;const mm=(TOP.marks.find(m=>/mass/i.test(m.label))||{v:.5}).v;s.top=k==='het'?TOP.base:mm}
+ s.preset=k;
 }
+function preset(k){applyPreset(st,k);go()}
+
+// The scenario in the URL hash, e.g. #preset=mass&M=17.06&view=size: the preset if one
+// is active, else every parameter that differs from the paper's baseline (and own=1&top=
+// when the MPC is derived from ownership); then M and the chart view if not the default.
+// An empty hash is the paper's baseline. Unknown keys, malformed values and presets
+// that do not exist are ignored; a value outside a control's domain is clamped, as the
+// number boxes clamp it. Written with history.replaceState, 250 ms after the last change.
+const PKEYS=new Set(PRESETS.map(([k])=>k));
+const near=(a,b)=>Math.abs(a-b)<=1e-9*Math.max(1,Math.abs(b));
+const enc=v=>String(+v.toPrecision(10));
+const num=s=>{if(typeof s!=='string'||!/^\s*[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?\s*$/i.test(s))return null;const x=Number(s);return isFinite(x)?x:null};
+function toHash(){
+ const q=[];
+ if(st.preset&&st.preset!=='baseline')q.push(['preset',st.preset]);
+ else{
+  C.forEach(c=>{if(!(st.own&&TOP&&c.key==='mpc')&&!near(st.p[c.key],c.base))q.push([c.key,enc(st.p[c.key])])});
+  if(st.own&&TOP)q.push(['own','1'],['top',enc(st.top)]);
+ }
+ if(!near(st.M,MS.base))q.push(['M',enc(st.M)]);
+ if(st.view!=='chan')q.push(['view',st.view]);
+ return q.map(([k,v])=>k+'='+v).join('&');
+}
+function fromHash(h){
+ const s={p:{...BASE},M:MS.base,own:false,top:TOP?TOP.base:0,view:'chan',preset:null};
+ let q;try{q=new URLSearchParams(String(h||'').replace(/^#/,''))}catch(e){return s}
+ const pk=q.get('preset');if(pk&&PKEYS.has(pk))applyPreset(s,pk);
+ let man=false;
+ for(const [k,v] of q){if(Object.prototype.hasOwnProperty.call(K,k)){const x=num(v);if(x!=null){s.p[k]=clamp(x,K[k].min,K[k].max);man=true}}}
+ if(TOP){const o=q.get('own'),t=num(q.get('top'));if(o==='1'||o==='0'){s.own=o==='1';man=true}if(t!=null){s.top=clamp(t,TOP.min,TOP.max);man=true}}
+ if(man)s.preset=null;
+ const M=num(q.get('M'));if(M!=null&&M>0)s.M=clamp(M,MS.min,MS.max);
+ const v=q.get('view');if(v==='chan'||v==='size')s.view=v;
+ return s;
+}
+let hashT=0;
+function writeHash(){
+ clearTimeout(hashT);hashT=0;const h=toHash();if(h===location.hash.replace(/^#/,''))return;
+ try{history.replaceState(history.state,'',h?'#'+h:location.pathname+location.search)}catch(e){}
+}
+const schedHash=()=>{clearTimeout(hashT);hashT=setTimeout(writeHash,250)};
+st=fromHash(location.hash);
+addEventListener('hashchange',()=>{if(location.hash.replace(/^#/,'')===toHash())return;st=fromHash(location.hash);go()});
 function setV(k,v){
  if(k==='top'){st.top=clamp(v,TOP.min,TOP.max)}else{const c=K[k];st.p[k]=clamp(v,c.min,c.max)}
  st.preset=null;go();
@@ -555,34 +642,44 @@ ctlEl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)retu
 $('#presets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='resetAll'){st.M=MS.base;preset('baseline')}else if(b.dataset.p)preset(b.dataset.p)});
 document.querySelector('.seg').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.v){st.view=b.dataset.v;go()}});
 
-const mr=$('#r-M'),mn=$('#n-M'),mc={key:'M',min:lmin,max:lmax};
+const mr=$('#r-M'),mn=$('#n-M');
 const WM=(MS.marks||[]).filter(m=>Math.abs(m.v-MS.base)>1e-6);
-$('#t-M').insertAdjacentHTML('afterbegin',WM.map(m=>`<i class="mk" style="left:${at(pos(mc,Math.log(m.v)))}"></i><span class="ml" style="left:${at(pos(mc,Math.log(m.v)))}" title="${esc(m.label)}: ${esc(fM(m.v))}">${esc(m.label.replace(/(\d{4})-(\d{2})/,'$1–$2'))}</span>`).join('')+`<i class="bt" style="left:${at(pos(mc,Math.log(MS.base)))}"></i>`);
+// The marks of the size slider, on the axis [MS.min, ax]; rebuilt when the axis changes.
+function mMarks(ax){
+ const t=$('#t-M'),mc={min:MS.min,max:ax};t.querySelectorAll('.mk,.ml,.bt,.ld').forEach(e=>e.remove());
+ t.insertAdjacentHTML('afterbegin',WM.filter(m=>m.v<=ax).map(m=>`<i class="mk" style="left:${at(pos(mc,m.v))}"></i><span class="ml" style="left:${at(pos(mc,m.v))}" title="${esc(m.label)}: ${esc(fM(m.v))}">${esc(m.label.replace(/(\d{4})-(\d{2})/,'$1–$2'))}</span>`).join('')+`<i class="bt" style="left:${at(pos(mc,MS.base))}"></i>`);
+ requestAnimationFrame(()=>layML(t));
+}
 tro.observe($('#t-M'));
 mr.addEventListener('input',()=>{st.M=fromT(+mr.value);go()});
+const unlock=()=>{if(axLock){axLock=0;go()}};
+mr.addEventListener('pointerdown',()=>{axLock=axNow()});
+mr.addEventListener('change',unlock);
+addEventListener('pointerup',unlock);addEventListener('pointercancel',unlock);
 mn.addEventListener('change',()=>{const v=parseFloat(mn.value);if(isFinite(v)&&v>0)st.M=clamp(v,MS.min,MS.max);go()});
 $('#rst-M').addEventListener('click',()=>{st.M=MS.base;go()});
 
 const svg=$('#svg'),tip=$('#tip');
-let L={p:BASE,r:null,rb:null,cr:[null,null],CY:[],CP:[]},geo=null,raf=0,drag=false;
+let L={p:BASE,r:null,rb:null,cr:[null,null],CY:[],CP:[],ax:0},geo=null,raf=0,drag=false;
 const go=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;render()})};
-const curve=p=>{const a=[];for(let i=0;i<=160;i++){const M=Math.exp(lmin+(lmax-lmin)*i/160);a.push([M,CWModel.compute(p,M,fx).gdp_total_pct])}return a};
-const niceStep=x=>{const e=Math.pow(10,Math.floor(Math.log10(x))),f=x/e;return (f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*e};
+const curve=(p,ax)=>{const a=[];for(let i=0;i<=160;i++){const M=MS.min+(ax-MS.min)*i/160;a.push([M,CWModel.compute(p,M,fx).gdp_total_pct])}return a};
 
 function render(){
  const p={...st.p};if(st.own&&TOP)p.mpc=CWModel.aggregateMpc(st.top,fx);st.p.mpc=p.mpc;
  const r=CWModel.compute(p,st.M,fx),rb=CWModel.compute(BASE,st.M,fx);
  const cr=TIER.map(t=>CWModel.crossing(p,t,fx,MS.max));
  const crP=(PAPER.crossings&&PAPER.crossings.baseline)||TIER.map(t=>CWModel.crossing(BASE,t,fx,MS.max));
- L={p,r,rb,cr,CY:curve(p),CP:L.CP.length?L.CP:curve(BASE)};
+ const ax=axNow();if(ax!==L.ax)mMarks(ax);
+ L={p,r,rb,cr,ax,CY:curve(p,ax),CP:L.ax===ax&&L.CP.length?L.CP:curve(BASE,ax)};
  const atM0=Math.abs(st.M-fx.M0)<0.005;
  $('#sScen').textContent=`${+(p.delta*100).toFixed(1)}% fall`;
  $('#sScen2').textContent=`in crypto prices, at ${fM(st.M)}`;
- $('#mini').innerHTML=`${esc(+(p.delta*100).toFixed(1)+'% fall at '+fM(st.M))}: <b>${esc(fB(r.gdp_total_b))}</b> a year, ${esc(fP(r.gdp_total_pct))} of GDP. T1 at ${esc(fT(cr[0]))}, T2 at ${esc(fT(cr[1]))}.`;
+ const at=v=>(v==null?'':'at ')+fT(v);
+ $('#mini').innerHTML=`${esc(+(p.delta*100).toFixed(1)+'% fall at '+fM(st.M))}: <b>${esc(fB(r.gdp_total_b))}</b> per year, ${esc(fP(r.gdp_total_pct))} of GDP. ${TIER[0]}% of GDP ${esc(at(cr[0]))}, ${TIER[1]}% ${esc(at(cr[1]))}.`;
  $('#lossB').textContent=fB(r.gdp_total_b);
- $('#lossPct').textContent=`a year, ${fP(r.gdp_total_pct)} of US GDP`;
- TIER.forEach((t,i)=>{$('#cxL'+(i+1)).textContent=`Reaches ${t}% of GDP at`;$('#cx'+(i+1)).textContent=fT(cr[i]);$('#cxP'+(i+1)).textContent=`Paper: ${fT(crP[i])}`});
- $('#decLab').textContent=`Where the loss comes from at ${fM(st.M)}, $B a year`;
+ $('#lossPct').textContent=`${fP(r.gdp_total_pct)} of US GDP`;
+ TIER.forEach((t,i)=>{$('#cxL'+(i+1)).textContent=`${t}% of GDP at`;$('#cx'+(i+1)).textContent=fT(cr[i]);$('#cxP'+(i+1)).textContent=`Paper: ${fT(crP[i])}`});
+ $('#decLab').textContent=`Where the loss comes from at ${fM(st.M)}, $B per year`;
  const vals=CH.map(d=>[r[d[2]],rb[d[2]]]),mx=Math.max(...vals.flat(),1e-9);
  $('#dec').innerHTML=CH.map((d,i)=>`<span title="${esc(d[0])}"><span class="sym">${d[1]}</span> ${DS[i]}</span><span class="bar" title="Yours ${esc(fB(vals[i][0]))}; paper ${esc(fB(vals[i][1]))}"><i style="width:${(100*Math.max(0,vals[i][0])/mx).toFixed(2)}%"></i><b style="left:${(100*Math.max(0,vals[i][1])/mx).toFixed(2)}%"></b></span><span class="v">${esc(fB(vals[i][0]))}</span>`).join('')+`<span class="t">Total</span><span></span><span class="v t">${esc(fB(r.gdp_total_b))}</span>`;
  const size=st.view==='size';
@@ -590,10 +687,9 @@ function render(){
  $('#decw').hidden=!size;
  $('#legend').innerHTML=size?'<li><span class="key"></span>Your calibration</li><li><span class="key p"></span>Paper baseline</li><li><span class="key t"></span>Tiers, 1% and 2% of GDP</li>'
   :CH.map((d,i)=>`<li title="${esc(d[0])}"><span class="sw" style="background:var(--c${i+1})"></span>${DS[i]}</li>`).join('');
- $('#xlab').textContent=size?'Total crypto market cap at the peak, before the fall ($ trillions, log scale). Drag on the chart to move M.':'Annual loss at the ecosystem size set below. Paper rows as in Table 4: Low and High move every parameter with a range to its end together; the MPC, βK and δ stay at baseline.';
+ $('#xlab').textContent=size?'Total crypto market cap at the peak, before the fall ($ trillions). Drag on the chart to move M.':'Annual loss at the ecosystem size set below. Paper rows as in Table 4: Low and High move every parameter with a range to its end together; the MPC, βK and δ stay at baseline.';
  svg.setAttribute('aria-label',size?'Annual output loss as a share of GDP against total crypto market capitalization, for your calibration and the paper\'s baseline':'Annual output loss by channel for your calibration and the paper\'s Low, Baseline and High scenarios');
- sync();draw();table();
- try{localStorage.setItem('cw-dash',JSON.stringify({v:spec.vintage,p:st.p,M:st.M,own:st.own,top:st.top,view:st.view}))}catch(e){}
+ sync();draw();table();schedHash();
 }
 
 function sync(){
@@ -611,39 +707,85 @@ function sync(){
 
 function draw(){const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H||!L.r)return;(st.view==='size'?drawSize:drawChan)(W,H)}
 function drawSize(W,H){
- const nar=W<520,m={l:nar?38:48,r:14,t:10,b:28},X=M=>m.l+(Math.log(M)-lmin)/(lmax-lmin)*(W-m.l-m.r);
+ const ax=L.ax,nar=W<520,m={l:nar?38:48,r:14,t:10,b:28},X=M=>m.l+M/ax*(W-m.l-m.r);
  const top=Math.max(TIER[1]*1.75,1.25*Math.max(L.r.gdp_total_pct,L.rb.gdp_total_pct));
  const step=niceStep(top/5),ymax=Math.ceil(top/step)*step;
  const Y=v=>H-m.b-(v/ymax)*(H-m.t-m.b),dg=step<1?(step<.1?2:1):0;
  let s=`<defs><clipPath id="pc"><rect x="${m.l}" y="${m.t-3}" width="${W-m.l-m.r}" height="${H-m.t-m.b+6}"/></clipPath></defs>`;
  for(let i=0;i*step<=ymax+1e-9;i++){const v=i*step;s+=`<line class="gl" x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}"/><text class="yt" x="${m.l-6}" y="${Y(v)+4}">${v.toFixed(dg)}%</text>`}
  s+=`<line class="ax" x1="${m.l}" x2="${W-m.r}" y1="${H-m.b}" y2="${H-m.b}"/>`;
- (nar?[1,10,100]:[0.5,1,2,5,10,20,50,100]).filter(v=>v>=MS.min&&v<=MS.max).forEach(v=>{s+=`<line class="ax" x1="${X(v)}" x2="${X(v)}" y1="${H-m.b}" y2="${H-m.b+4}"/><text class="xt" x="${X(v)}" y="${H-m.b+19}"${X(v)>W-m.r-14?' style="text-anchor:end"':''}>$${v}T</text>`});
- TIER.forEach((t,i)=>{s+=`<line class="tier" x1="${m.l}" x2="${W-m.r}" y1="${Y(t)}" y2="${Y(t)}"/><text class="tl" x="${m.l+6}" y="${Y(t)-6}">T${i+1}, ${t}% of GDP</text>`});
+ const xs=niceStep(ax/(nar?4:5));
+ for(let i=0;i*xs<=ax+1e-9;i++){const v=+(i*xs).toFixed(6);s+=`<line class="ax" x1="${X(v)}" x2="${X(v)}" y1="${H-m.b}" y2="${H-m.b+4}"/><text class="xt" x="${X(v)}" y="${H-m.b+19}"${X(v)>W-m.r-14?' style="text-anchor:end"':''}>${v?'$'+v+'T':'$0'}</text>`}
+ TIER.forEach(t=>{s+=`<line class="tier" x1="${m.l}" x2="${W-m.r}" y1="${Y(t)}" y2="${Y(t)}"/>`});
  s+=`<text class="tl" x="${m.l+6}" y="${m.t+14}">Annual output loss, % of US GDP</text>`;
  const path=a=>a.map((d,i)=>(i?'L':'M')+X(d[0]).toFixed(1)+','+Y(Math.min(d[1],ymax*3)).toFixed(1)).join('');
  s+=`<g clip-path="url(#pc)"><path class="cp" d="${path(L.CP)}"/><path class="cy" d="${path(L.CY)}"/></g>`;
- L.cr.forEach((c,i)=>{if(c!=null){const x=X(c),y=Y(TIER[i]),rt=x>W-90;s+=`<circle class="cd" cx="${x}" cy="${y}" r="4.5"/><text class="cl" x="${rt?x-8:x+8}" y="${rt?y-8:y+17}" text-anchor="${rt?'end':'start'}">$${c.toFixed(2)}T</text>`}});
- const xm=X(st.M);
- s+=`<line class="sel" x1="${xm}" x2="${xm}" y1="${m.t}" y2="${H-m.b}"/><circle class="dp" cx="${xm}" cy="${Y(Math.min(L.rb.gdp_total_pct,ymax))}" r="4"/><circle class="dy" cx="${xm}" cy="${Y(Math.min(L.r.gdp_total_pct,ymax))}" r="5.5"/>`;
+ // a crossing past the axis is named at the right end of its tier line
+ const xm=X(st.M),ym=Y(Math.min(L.r.gdp_total_pct,ymax)),yb=Y(Math.min(L.rb.gdp_total_pct,ymax)),dots=[];
+ L.cr.forEach((c,i)=>{if(c==null)return;const y=Y(TIER[i]);if(c>ax){s+=`<text class="cl" x="${W-m.r-2}" y="${y-8}" text-anchor="end">$${c.toFixed(2)}T →</text>`;return}
+  const x=X(c);dots.push({x,y,i,c});s+=`<circle class="cd" cx="${x}" cy="${y}" r="4.5"/><text class="cl" id="cl${i}">$${c.toFixed(2)}T</text>`});
+ s+=`<circle class="dp" cx="${xm}" cy="${yb}" r="4"/><circle class="dy" cx="${xm}" cy="${ym}" r="5.5"/>`;
+ // M's dot carries its value, unless it sits on a crossing's dot, whose label then serves for both
+ const onCr=dots.some(d=>Math.hypot(d.x-xm,d.y-ym)<10);
+ if(!onCr)s+=`<text class="mv">${esc(fM(st.M))}</text>`;
  s+=`<rect class="hit" x="${m.l}" y="${m.t}" width="${W-m.l-m.r}" height="${H-m.t-m.b}"/>`;
- svg.innerHTML=s;geo={view:'size',m,W,H};
+ svg.innerHTML=s;geo={view:'size',m,W,H,ax};
+ // Label placement. Boxes are glyph boxes (cap height to just below the baseline). A label
+ // stays inside the chart, off every tier line, tick label, dot and other label, and off
+ // both curves (read as drawn, from L.CY and L.CP); 2 px apart, 1 px from tick labels.
+ const gb=(t,fs)=>{const b=t.getBBox(),y=+t.getAttribute('y');return {x:b.x,y:y-.76*fs,width:b.width,height:.86*fs}};
+ const fsz=t=>parseFloat(getComputedStyle(t).fontSize);
+ const box=(x,y,r)=>({x:x-r,y:y-r,width:2*r,height:2*r,p:1});
+ const near=(a,b,p)=>a.x<b.x+b.width+p&&b.x<a.x+a.width+p&&a.y<b.y+b.height+p&&b.y<a.y+a.height+p;
+ const cY=(a,px)=>{const u=clamp((px-m.l)/(W-m.l-m.r)*ax,MS.min,ax),k=(u-MS.min)/(ax-MS.min)*(a.length-1),i=Math.min(a.length-2,Math.floor(k)),f=k-i;return Y(Math.min(a[i][1]+f*(a[i+1][1]-a[i][1]),ymax*3))};
+ const ticks=[...svg.querySelectorAll('text.xt,text.yt')].map(t=>gb(t,fsz(t)));
+ const obs=[...svg.querySelectorAll('text.tl,text.cl:not([id])')].map(t=>gb(t,fsz(t))).concat(TIER.map(t=>({x:m.l,y:Y(t)-.5,width:W-m.l-m.r,height:1})),
+  dots.map(d=>box(d.x,d.y,4.5)),[box(xm,yb,4),box(xm,ym,5.5)]);
+ const clear=b=>b.x>=m.l+1&&b.x+b.width<=W-2&&b.y>=1&&b.y+b.height<=H-1&&!ticks.some(o=>near(b,o,1))&&!obs.some(o=>near(b,o,o.p||2))
+  &&![L.CY,L.CP].some(a=>{for(let k=0;k<=8;k++){const v=cY(a,b.x+b.width*k/8);if(v>=m.t-3&&v>=b.y-2&&v<=b.y+b.height+2)return true}return false});
+ // tries [x, baseline, anchor] in order; keeps the first clear one, else the fallback (or none)
+ const put=(t,cands,keep)=>{const fs=fsz(t),w=t.getBBox().width;
+  for(const f of cands){const [x,y,an]=f(fs,w,fs*.86);t.setAttribute('x',x);t.setAttribute('y',y);t.setAttribute('text-anchor',an);const b=gb(t,fs);if(clear(b)){obs.push(b);return true}}
+  if(keep){const [x,y,an]=cands[0](fs,w);t.setAttribute('x',x);t.setAttribute('y',y);t.setAttribute('text-anchor',an);obs.push(gb(t,fs));return true}
+  return false};
+ // A crossing's label sits below right of its dot, or above left of it when the paper's
+ // curve passes below yours there, so that it stays off the grey curve and its dot.
+ dots.forEach(d=>{const t=svg.querySelector('#cl'+d.i),gy=Y(Math.min(CWModel.compute(BASE,d.c,fx).gdp_total_pct,ymax));
+  const BR=()=>[d.x+8,d.y+17,'start'],AL=()=>[d.x-8,d.y-8,'end'],BL=()=>[d.x-8,d.y+17,'end'],AR=()=>[d.x+8,d.y-8,'start'];
+  put(t,gy>d.y+1?[AL,AR,BR,BL]:gy<d.y-1?[BR,BL,AL,AR]:[BR,AL,BL,AR],true)});
+ // M's label sits right next to its dot: below right, just under your curve; else above
+ // left, just over it; else straight above or below the dot; then the same up to one label
+ // height further out. Where none is clear it is left out (as on a crossing, where the
+ // crossing's label serves).
+ const tm=svg.querySelector('text.mv');
+ // lowest and highest point (on screen) of your curve between two x
+ const lo=(a,b)=>{let c=-Infinity;for(let k=0;k<=8;k++)c=Math.max(c,cY(L.CY,a+(b-a)*k/8));return c};
+ const hi=(a,b)=>{let c=Infinity;for(let k=0;k<=8;k++)c=Math.min(c,cY(L.CY,a+(b-a)*k/8));return c};
+ if(tm&&!put(tm,[
+...[0,.5,1].flatMap(k=>[
+  // below right and above left, k label heights further from the curve than the closest fit
+  (fs,w,h)=>[xm+8,Math.max(ym-h,lo(xm+8,xm+8+w)+2.5)+k*h+.76*fs,'start'],
+  (fs,w,h)=>[xm-8,Math.min(ym+h,hi(xm-8-w,xm-8)-2.5)-k*h-.1*fs,'end'],
+  // straight above and below the dot
+  (fs,w,h)=>[xm,Math.min(ym-7,hi(xm-w/2,xm+w/2)-2.5)-k*h-.1*fs,'middle'],
+  (fs,w,h)=>[xm,Math.max(ym+7,lo(xm-w/2,xm+w/2)+2.5)+k*h+.76*fs,'middle']])],false))tm.remove();
 }
 let BARS=[];
 function drawChan(W,H){
  const nar=W<520;
  const rows=[[nar?'Yours':'Your calibration',L.r,1]];
  [['high','High'],['baseline','Baseline'],['low','Low']].forEach(([k,lab])=>{const p=k==='baseline'?BASE:(PR[k]?{...BASE,...PR[k]}:null);if(p)rows.push([nar?lab:'Paper, '+lab,CWModel.compute(p,st.M,fx),0])});
- const m={l:nar?72:124,r:nar?70:96,t:8,b:28};
  const tot=rows.map(r=>CH.reduce((a,d)=>a+Math.max(0,r[1][d[2]]),0));
  const step=niceStep(Math.max(...tot)*1.05/5),xmax=Math.ceil(Math.max(...tot)*1.05/step)*step;
+ // a band above the bars for the tier labels, when a tier line is on the chart
+ const tv=TIER.some(t=>t/100*fx.gdp_T*1000<=xmax),m={l:nar?72:124,r:nar?70:96,t:tv?24:8,b:28};
  const X=v=>m.l+v/xmax*(W-m.l-m.r);
  const gapY=14,band=(H-m.t-m.b-gapY)/rows.length,bh=Math.min(24,band*.55);
  const yc=i=>m.t+band*(i+.5)+(i>0?gapY:0);
  let s='';
  for(let v=0;v<=xmax+1e-9;v+=step){s+=`<line class="gl" x1="${X(v)}" x2="${X(v)}" y1="${m.t}" y2="${H-m.b}"/><text class="xt" x="${X(v)}" y="${H-m.b+19}">${fB(v).replace('.0B','B')}</text>`}
  s+=`<line class="ax" x1="${m.l}" x2="${m.l}" y1="${m.t}" y2="${H-m.b}"/>`;
- TIER.forEach((t,i)=>{const v=t/100*fx.gdp_T*1000;if(v<=xmax){s+=`<line class="tier" x1="${X(v)}" x2="${X(v)}" y1="${m.t}" y2="${H-m.b}"/><text class="tl" x="${X(v)-4}" y="${m.t+12}" text-anchor="end">T${i+1}</text>`}});
+ TIER.forEach((t,i)=>{const v=t/100*fx.gdp_T*1000;if(v<=xmax){s+=`<line class="tier" x1="${X(v)}" x2="${X(v)}" y1="${m.t}" y2="${H-m.b}"/><text class="tl tc" x="${i?X(v)+4:X(v)-4}" y="${m.t-8}" text-anchor="${i?'start':'end'}">${t}% of GDP</text>`}});
  BARS=[];
  rows.forEach((row,i)=>{
   const y=yc(i)-bh/2;let x0=0;
@@ -655,8 +797,13 @@ function drawChan(W,H){
   s+=`<text class="tot" x="${X(tot[i])+6}" y="${yc(i)+4}">${esc(fB(row[1].gdp_total_b))}</text><text class="tl" x="${X(tot[i])+6}" y="${yc(i)+19}">${fP(row[1].gdp_total_pct)}</text>`;
  });
  svg.innerHTML=s;geo={view:'chan',m,W,H};
+ // the 1% label sits left of its line, the 2% label right of its line, unless that runs
+ // past the chart; then left of it, and a line lower if it would meet the 1% label
+ const tc=[...svg.querySelectorAll('text.tc')];
+ if(tc.length===2){const t=tc[1],b=t.getBBox();if(b.x+b.width>W-2){t.setAttribute('x',+t.getAttribute('x')-8);t.setAttribute('text-anchor','end');
+  const a=tc[0].getBBox(),c=t.getBBox();if(c.x<a.x+a.width+4&&a.x<c.x+c.width+4)t.setAttribute('y',m.t+7)}}
 }
-const mAt=x=>Math.exp(lmin+clamp((x-geo.m.l)/(geo.W-geo.m.l-geo.m.r),0,1)*(lmax-lmin));
+const mAt=x=>clamp(geo.ax*clamp((x-geo.m.l)/(geo.W-geo.m.l-geo.m.r),0,1),MS.min,MS.max);
 const trow=(k,t,v)=>{const d=document.createElement('div');if(k){const s=document.createElement('span');s.className='k'+(k==='p'?' p':'');d.append(s)}const bb=document.createElement('b');bb.textContent=v;d.append(bb,document.createTextNode(' '+t));return d};
 function tipAt(e){
  if(!geo)return;const bx=svg.getBoundingClientRect(),x=e.clientX-bx.left,y=e.clientY-bx.top;
@@ -670,9 +817,9 @@ function tipAt(e){
  }
  tip.hidden=false;const tw=tip.offsetWidth;tip.style.left=(x+14+tw>geo.W?x-14-tw:x+14)+'px';tip.style.top=Math.max(0,y-60)+'px';
 }
-svg.addEventListener('pointerdown',e=>{if(!geo||geo.view!=='size')return;drag=true;svg.setPointerCapture(e.pointerId);st.M=mAt(e.clientX-svg.getBoundingClientRect().left);go()});
+svg.addEventListener('pointerdown',e=>{if(!geo||geo.view!=='size')return;drag=true;axLock=geo.ax;svg.setPointerCapture(e.pointerId);st.M=mAt(e.clientX-svg.getBoundingClientRect().left);go()});
 svg.addEventListener('pointermove',e=>{tipAt(e);if(drag){st.M=mAt(e.clientX-svg.getBoundingClientRect().left);go()}});
-svg.addEventListener('pointerup',()=>{drag=false});
+svg.addEventListener('pointerup',()=>{drag=false;unlock()});
 svg.addEventListener('pointerleave',()=>{tip.hidden=true});
 
 function table(){
@@ -686,13 +833,30 @@ $('#vint').textContent=spec.vintage||'';
 
 $('#copy').addEventListener('click',async()=>{
  const p=L.p,r=L.r;
- const t=[`Crypto winter calibrator, model vintage ${spec.vintage}`,`Ecosystem size M: ${fM(st.M)}`,...C.map(c=>`${plain(c.sym)}, ${c.label}: ${fv(c,p[c.key])} (paper ${fv(c,c.base)})`),st.own&&TOP?`MPC derived from ownership: wealthiest 10 percent hold ${fv(TOP,st.top)}`:'',`Output loss: ${fB(r.gdp_total_b)} a year, ${fP(r.gdp_total_pct)} of GDP`,...TIER.map((x,i)=>`T${i+1} (${x}% of GDP) reached at: ${fT(L.cr[i])}`)].filter(Boolean).join('\n');
+ const t=[`Crypto winter calibrator, model vintage ${spec.vintage}`,`Ecosystem size M: ${fM(st.M)}`,...C.map(c=>`${plain(c.sym)}, ${c.label}: ${fv(c,p[c.key])} (paper ${fv(c,c.base)})`),st.own&&TOP?`MPC derived from ownership: wealthiest 10 percent hold ${fv(TOP,st.top)}`:'',`Output loss: ${fB(r.gdp_total_b)} per year, ${fP(r.gdp_total_pct)} of GDP`,...TIER.map((x,i)=>`${x}% of GDP reached at: ${fT(L.cr[i])}`)].filter(Boolean).join('\n');
  const msg=$('#copymsg');
  try{await navigator.clipboard.writeText(t);msg.textContent='Copied.';$('#copyout').hidden=true}catch(e){$('#copyout pre').textContent=t;$('#copyout').hidden=false;msg.textContent='Copying was blocked; the text is below.'}
+});
+// The link always points at the public page (spec.share.site), wherever this copy runs.
+const shareUrl=()=>{writeHash();const h=toHash();return ((spec.share&&spec.share.site)||location.href.split('#')[0])+(h?'#'+h:'')};
+$('#copylink').addEventListener('click',async()=>{
+ const u=shareUrl(),msg=$('#copymsg');
+ try{await navigator.clipboard.writeText(u);msg.textContent='Link copied.';$('#copyout').hidden=true}catch(e){$('#copyout pre').textContent=u;$('#copyout').hidden=false;msg.textContent='Copying was blocked; the link is below.'}
 });
 
 const ro=new ResizeObserver(()=>draw());ro.observe(svg);
 render();
+// Track labels and the chart's M label are measured in px: lay them out again once the web fonts are in.
+if(document.fonts)document.fonts.ready.then(()=>{document.querySelectorAll('.track').forEach(t=>{if(t.querySelector('.ml'))layML(t)});draw()});
+// Read-only view of the state and a synchronous setter of M and the view, for
+// dashboard/check_dashboard.py and dashboard/make_video.py.
+window.CWPage=Object.freeze({
+ state:()=>JSON.parse(JSON.stringify({p:st.p,M:st.M,own:st.own,top:st.top,view:st.view,preset:st.preset||null})),
+ hash:()=>toHash(),
+ url:()=>shareUrl(),
+ axis:()=>axNow(),
+ set:o=>{o=o||{};if(typeof o.M==='number'&&isFinite(o.M)&&o.M>0)st.M=clamp(o.M,MS.min,MS.max);if(o.view==='chan'||o.view==='size')st.view=o.view;if(o.preset&&PKEYS.has(o.preset))applyPreset(st,o.preset);render()}
+});
 }
 </script>
 </body>
