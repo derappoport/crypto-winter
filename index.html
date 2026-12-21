@@ -9,7 +9,7 @@
 <meta property="og:url" content="https://derappoport.github.io/crypto-winter/">
 <meta property="og:title" content="The Macroeconomic Effects of a Crypto Winter">
 <meta property="og:description" content="A 70% fall in crypto prices from the October 2025 peak would cost US output $76bn per year, 0.25% of GDP. The loss reaches 1% of GDP if the ecosystem grows to about $17T, 4x the peak, and 2% at about $33T. Try your own assumptions.">
-<meta property="og:image" content="https://derappoport.github.io/crypto-winter/og.png?v=d75632a4">
+<meta property="og:image" content="https://derappoport.github.io/crypto-winter/og.png?v=c0450023">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="The Macroeconomic Effects of a Crypto Winter">
 <meta name="twitter:description" content="A 70% fall in crypto prices from the October 2025 peak would cost US output $76bn per year, 0.25% of GDP. The loss reaches 1% of GDP if the ecosystem grows to about $17T, 4x the peak, and 2% at about $33T. Try your own assumptions.">
-<meta name="twitter:image" content="https://derappoport.github.io/crypto-winter/og.png?v=d75632a4">
+<meta name="twitter:image" content="https://derappoport.github.io/crypto-winter/og.png?v=c0450023">
 <meta name="twitter:image:alt" content="The Macroeconomic Effects of a Crypto Winter, by Francesco Bianchi, Guillermo Ordoñez and David E. Rappoport. A 70% fall in crypto prices from the October 2025 peak costs US output $76bn per year, 0.25% of GDP. A chart of the loss against the size of the crypto ecosystem shows it reaching 1% of GDP at about $17T and 2% at about $33T.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,7 +27,9 @@
    IDEA: a stress-test workbench: the result pinned on the left, the calibration sheet scrolling on the right.
    PICTURE: the reverse stress test (loss against ecosystem size) or the paper's Figure 3 (loss by channel), toggled.
    COLOUR and TYPE: white and ink, deep teal for "yours", grey for "paper", brick only for "outside range"; channel hues from a validated categorical order; Libre Caslon Text titles, Inter text.
-   LAYOUT: paper title and authors; then two columns, the left sticky (chart, M, summary), the right the dials in ruled groups; notes last. */
+   LAYOUT: paper title and authors; then two columns, the left sticky (chart, M, summary), the right the dials in ruled groups; notes last.
+   PHONE (v2, 2026-12-20): a short header (title, authors, disclaimer); pinned at the top the view buttons with the changed count and Reset all, the summary line, a legend row, the chart and a tree of chips in two rows: the topics (Scenario, Presets, then the other groups), and the chips of the selected topic; under it one editor, the control of the open chip.
+   DESKTOP (v2): the calibration panel in collapsible groups (header buttons with the count of changed parameters; Scenario open at first; Expand all), a dot before the symbol of a changed row. */
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e6ebed);--ink2:light-dark(#575e65,#9ba8ae);
 --rule:light-dark(#d6dadd,#2a383e);--grid:light-dark(#eceff1,#18242a);--soft:light-dark(#f4f6f6,#111b1f);
@@ -92,6 +94,48 @@ h2{font-size:22px}h3{font-size:20px}
 .val{display:block;font-size:26px;font-weight:600;line-height:1.15;margin-top:2px}
 .val.big{font-size:clamp(28px,2.6vw,36px)}
 .mini{display:none;margin:8px 0 0;font-size:16px;line-height:1.4}.mini b{font-weight:600}
+.nchg{margin-left:auto;font-size:13px;font-weight:600;color:var(--teal);white-space:nowrap}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* Share (David, 2026-12-21): one button at the right end of the pinned row; a menu under it on
+   a wide screen, a bottom sheet on the phone. */
+.shw{position:relative;flex:none;margin-left:auto}
+.shbtn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 14px;border:1.5px solid var(--teal);border-radius:10px;background:var(--bg);color:var(--teal);font-size:15px;font-weight:600;white-space:nowrap}
+.shbtn:hover,.shbtn[aria-expanded=true]{background:var(--tealw)}
+.shic{flex:none;width:18px;height:18px}
+.shb{display:none}
+.shp{position:absolute;right:0;top:calc(100% + 6px);z-index:30;width:270px;padding:6px;background:var(--bg);border:1px solid var(--rule);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.sho{display:flex;align-items:center;width:100%;min-height:40px;padding:8px 12px;border:0;border-radius:6px;background:none;font-size:15px;text-align:left;color:var(--ink)}
+.sho:hover,.sho:focus-visible{background:var(--tealw);outline:none}
+.sho[hidden]{display:none}
+#copymsg{margin:6px 12px 4px}#copymsg:empty{display:none}
+#copyout pre{max-height:40vh;overflow:auto;margin:6px 0 0}
+/* The chips' row never swipes (David, 2026-12-21): every chip of the selected topic is on screen. */
+.chiprail{padding:6px 0 2px}
+.topics{display:flex;flex-wrap:wrap;gap:0 4px;margin-top:6px}
+.tbr{flex-basis:100%;height:6px}
+.tc{display:inline-flex;align-items:center;gap:2px;min-height:32px;padding:3px 6px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);font-size:12px;line-height:1.2;font-weight:500;color:var(--ink);white-space:nowrap}
+.tc[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.tn{color:var(--teal);font-weight:600}.tc[aria-pressed=true] .tn{color:inherit}
+.rgp{display:none;flex-wrap:wrap;gap:6px 4px}.rgp.sel{display:flex}
+.rgp.brk{row-gap:0}
+#rail .rc{min-height:32px;padding:3px 8px;gap:3px;font-size:12px}
+#rail .rc .sym{font-size:14px}
+.rgp.sym .cv,.rgp.sym .tag{display:none}
+.rc{flex:none;display:inline-flex;align-items:center;gap:5px;min-height:40px;padding:4px 11px;border:1px solid var(--rule);border-radius:999px;background:var(--bg);font-size:13px;line-height:1.2;color:var(--ink);white-space:nowrap}
+.rc .sym{font-size:15px;margin:0}
+.rc sub,.rc sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}.rc sup{top:-.5em}.rc sub{bottom:-.25em}
+.rc.chg{border-color:var(--teal);background:var(--tealw)}
+/* the changed dot is a corner badge, so that a chip never changes width when it appears */
+.rc{position:relative}
+.rc.chg::before{content:"";position:absolute;top:-2px;right:2px;width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 2px var(--bg)}
+.rc.out{border-color:var(--warn);background:var(--warnw)}.rc.out::before{background:var(--warn)}
+.rc[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:var(--t1)}
+.rc.out[aria-pressed=true]{background:var(--warn);border-color:var(--warn)}
+.rc .tag{font-size:11px;opacity:.85}
+.chip[aria-pressed=true]{border-color:var(--teal);color:var(--ink);box-shadow:inset 0 0 0 1px var(--teal)}
+.chip:disabled{opacity:.45;cursor:not-allowed}
+.edx{position:absolute;top:2px;right:-8px;width:44px;height:44px;border:0;background:none;font-size:24px;line-height:1;color:var(--ink2)}
+@media (min-width:901px){.ph{display:none!important}}
 .s2{display:block;font-size:14px;line-height:1.4}.s2.g{color:var(--ink2);font-size:13px}
 .tierb{display:inline-block;margin-top:6px;font-size:13px;font-weight:500;padding:2px 9px;border:1px solid var(--teal);border-radius:999px}
 table{border-collapse:collapse;width:100%}
@@ -115,6 +159,19 @@ button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
 .grp{padding:18px 0 4px}
 .grp h3{padding-bottom:4px;border-bottom:1px solid var(--ink)}
+.gh{display:flex;align-items:baseline;gap:10px;width:100%;min-height:40px;padding:4px 0;border:0;background:none;font:inherit;text-align:left;color:var(--ink)}
+.gh::before{content:"";flex:none;width:7px;height:7px;border-right:2px solid var(--ink2);border-bottom:2px solid var(--ink2);transform:translateY(-3px) rotate(-45deg);transition:transform .12s}
+.gh[aria-expanded=true]::before{transform:translateY(-5px) rotate(45deg)}
+.gh:hover .gt{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.gt{flex:1 1 0}
+.gn{flex:none;margin-left:auto;font-family:Inter,system-ui,sans-serif;font-size:13px;color:var(--teal);font-weight:600;white-space:nowrap}
+.gn:not(:empty)::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--teal);margin-right:6px;vertical-align:middle}
+.gtools{display:flex;justify-content:flex-end;margin-top:6px}
+@media (min-width:901px){
+ .grp{padding:10px 0 2px}
+ .grp:not(.exp) .gb{display:none}
+ .ctl.off .ctop .sym::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--teal);margin-right:6px;vertical-align:middle}
+}
 .ctl{padding:12px 0 10px;border-bottom:1px solid var(--rule)}
 .ctop{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .ctop label{font-size:15px;line-height:1.35}
@@ -164,12 +221,40 @@ pre{white-space:pre-wrap;font-size:13px;background:var(--soft);padding:12px;bord
 @media (max-width:900px){
  .app{grid-template-columns:minmax(0,1fr)}
  .viz{height:auto;max-height:64vh;max-height:64dvh;z-index:5;border-bottom:1px solid var(--rule);padding-top:8px;box-shadow:0 6px 12px -10px rgba(0,0,0,.35)}
- .viz{max-height:none}
- .fig{flex:none;height:26vh;min-height:170px}
- .decw,#chips-M,.xlab,.legend,.res,.long{display:none}
- .mini{display:block}
+ .viz{max-height:none;overflow:visible;padding:6px 0 4px}
+ .dk{display:none!important}
+ .head{padding-top:10px;padding-bottom:8px}.head h1{font-size:21px}.by{font-size:13px;line-height:1.4}.lede{display:none}.disc{font-size:11.5px;line-height:1.4;margin-top:4px}
+ /* the pinned row on one line at 360 px, every parameter changed (David, 2026-12-21): the count as
+    "•N" (read as "N changed"), Reset all as "Reset", 6 px apart */
+ .vhead{flex-wrap:nowrap;gap:6px}
+ .seg{padding:2px;gap:2px;border-radius:8px}.seg button{min-height:32px;padding:3px 10px;font-size:13px;border-radius:6px}
+ #resetAllP{min-height:32px;padding:4px 2px;font-size:13px}
+ .shw{margin-left:0}
+ .shbtn{min-height:32px;padding:3px 6px;gap:3px;border-radius:8px;font-size:13px}.shic{width:15px;height:15px}
+ .shb{display:block;position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.4)}
+ .shp{position:fixed;left:0;right:0;top:auto;bottom:0;z-index:41;width:auto;max-height:85vh;max-height:85dvh;overflow-y:auto;padding:6px 16px calc(14px + env(safe-area-inset-bottom));border:0;border-radius:16px 16px 0 0;box-shadow:0 -10px 30px rgba(0,0,0,.2)}
+ .shh{display:flex;align-items:center;justify-content:space-between;padding:4px 0 6px;border-bottom:1px solid var(--rule)}
+ .shh h2{font-size:20px}
+ .shx{width:44px;height:44px;margin-right:-10px;border:0;background:none;font-size:26px;line-height:1;color:var(--ink2)}
+ .sho{min-height:50px;padding:10px 4px;border-bottom:1px solid var(--grid);border-radius:0;font-size:16px}
+ #copymsg{margin:8px 4px 0}
+ html.shlock{overflow:hidden}
+ .mini{display:block;margin:6px 0 0;font-size:14px;line-height:1.35}
+ .legend{display:flex;flex-wrap:nowrap;overflow:hidden;white-space:nowrap;gap:2px 10px;font-size:12px;line-height:16px;margin-top:4px}
+ .fig{flex:none;height:max(170px,23vh);height:max(170px,23svh);min-height:0;margin-top:2px}
+ .decw,.xlab,.res,.long{display:none}
+ #controls .long{display:inline}
  .mrow .track{height:36px}
- .cal{border-left:0;padding-left:0}
+ .cal{border-left:0;padding:0 0 24px;display:flex;flex-direction:column}
+ #controls{order:-1}
+ #controls .grp{padding:0}#controls .grp h3{display:none}
+ #controls .ctl{display:none;position:relative;padding:10px 0 12px}
+ #controls .ctl.open{display:block}
+ #controls .ctop{padding-right:34px;align-items:flex-start}
+ .ctl .rst{display:none}
+ .chip{min-height:36px}
+ .calhead{border-bottom:0;padding:10px 0 0;border-top:1px solid var(--rule)}.calhead h2,#presets{display:none}
+ .hint{margin:0;font-size:14px;color:var(--ink2)}
  .ncols{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:600px){.head .by{white-space:normal;display:block;margin-top:4px}.pbtn{min-height:40px}.num{width:5em}.seg button{padding:6px 10px;font-size:14px}}
@@ -187,7 +272,26 @@ pre{white-space:pre-wrap;font-size:13px;background:var(--soft);padding:12px;bord
 <div class="wrap app">
  <section class="viz" aria-label="Results">
   <div class="vhead">
-   <div class="seg" role="group" aria-label="Chart view"><button type="button" data-v="chan" aria-pressed="true">Loss by channel</button><button type="button" data-v="size" aria-pressed="false">Loss by ecosystem size</button></div>
+   <div class="seg" role="group" aria-label="Chart view"><button type="button" data-v="chan" aria-pressed="true"><span class="dk">Loss by channel</span><span class="ph">By channel</span></button><button type="button" data-v="size" aria-pressed="false"><span class="dk">Loss by ecosystem size</span><span class="ph">By size</span></button></div>
+   <span class="nchg ph" id="nchg"><span class="nv" aria-hidden="true"></span><span class="vh"></span></span><button type="button" class="pbtn q ph" id="resetAllP" aria-label="Reset all">Reset</button>
+   <div class="shw">
+    <button type="button" class="shbtn" id="share" aria-haspopup="menu" aria-expanded="false" aria-controls="shl"><svg class="shic" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 12.5V2.8M6.6 6.2 10 2.8l3.4 3.4M7 9H5.2v8.2h9.6V9H13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Share</button>
+    <div class="shm" id="shm" hidden>
+     <div class="shb" id="shb"></div>
+     <div class="shp" id="shp">
+      <div class="shh ph"><h2 id="sht">Share this scenario</h2><button type="button" class="shx" id="shx" aria-label="Close">×</button></div>
+      <div class="shl" id="shl">
+       <button type="button" class="sho" id="shlink" hidden>Share link…</button>
+       <button type="button" class="sho" id="postx">Post on X</button>
+       <button type="button" class="sho" id="dlimg">Save image</button>
+       <button type="button" class="sho" id="copylink">Copy link</button>
+       <button type="button" class="sho" id="copy">Copy settings and results</button>
+      </div>
+      <p class="small" id="copymsg" role="status"></p>
+      <div id="copyout" hidden><pre></pre></div>
+     </div>
+    </div>
+   </div>
   </div>
   <p class="mini" id="mini" aria-live="polite"></p>
   <div class="res">
@@ -205,18 +309,23 @@ pre{white-space:pre-wrap;font-size:13px;background:var(--soft);padding:12px;bord
    <div class="ctop"><label for="r-M"><span class="sym">M</span> Ecosystem size<span class="long">, total crypto market cap at the peak</span></label>
     <span class="inp"><span class="unit">$</span><input class="num" id="n-M" type="number" step="any" min="0" aria-label="Ecosystem size in trillions of dollars"><span class="unit">T</span><button type="button" class="rst" id="rst-M">Reset</button></span></div>
    <div class="track" id="t-M"><i class="rail"></i><input type="range" id="r-M" min="0" max="1000" step="1"></div>
+   <div class="chips ph" id="chips-M"></div><button type="button" class="edx ph" aria-label="Close the editor">×</button>
   </div>
   <div class="decw" id="decw"><span class="lab" id="decLab"></span><div class="dec" id="dec"></div></div>
+  <div class="tree ph" id="tree">
+   <div class="topics" id="topics" role="toolbar" aria-label="Topics"></div>
+   <div class="chiprail" id="rail" role="toolbar" aria-label="Chips of the selected topic" aria-orientation="horizontal"></div>
+  </div>
  </section>
 
  <section class="cal" aria-label="Calibration">
   <div class="calhead">
    <h2>Calibration</h2>
    <div class="prow" id="presets"></div>
+   <p class="hint ph" id="hint">Pick a topic under the chart, then tap a parameter to change it.</p>
    <p class="status" id="status"></p>
-   <div class="prow"><button type="button" class="pbtn q" id="copy">Copy settings and results</button><button type="button" class="pbtn q" id="copylink">Copy link to this scenario</button><span class="small" id="copymsg" role="status"></span></div>
-   <div id="copyout" hidden><pre></pre></div>
   </div>
+  <div class="gtools dk"><button type="button" class="pbtn q" id="expall" aria-controls="controls">Expand all</button></div>
   <div id="controls"></div>
  </section>
 </div>
@@ -226,10 +335,11 @@ pre{white-space:pre-wrap;font-size:13px;background:var(--soft);padding:12px;bord
   <div>
    <h2>How to read the page</h2>
    <ul>
+    <li class="ph">An interactive companion to <a href="https://drive.google.com/file/d/1ZNSzbz6vh37FuteVG_s_y07t_lC5OxU8/view?usp=drive_link" target="_blank" rel="noopener">the paper</a>. The chart and its summary stay at the top of the screen. Under the chart, the first row of chips holds the topics: Scenario (M, the size of the crypto ecosystem, and δ, the fall in crypto prices), the paper's Presets, and the parameters by channel. The second row holds the chips of the topic you pick, all on screen; where a topic has many parameters its chips show the symbol alone, and the value is in the editor. Tap a parameter to set its value, and tap it again to close it. A dot marks a value that differs from the paper's baseline, and the number beside a topic counts its changed parameters.</li>
     <li><b>Loss by ecosystem size</b> is the paper's reverse stress test. For every ecosystem size it shows the annual output loss from a fall in crypto prices of δ, with all other parameters at the values in the Calibration panel. The grey curve keeps them at the paper's baseline.</li>
     <li>Under the size chart, the bars split the loss at the chosen size into the four impulses before the multiplier and what the multiplier adds; grey ticks mark the paper's baseline.</li>
     <li><b>Loss by channel</b> follows the paper's Figure 3. At the chosen size it splits the loss into the four direct impulses and what the multiplier adds, for your calibration and for the paper's Low, Baseline and High.</li>
-    <li>On each slider the dark tick is the paper's baseline and the shaded band its range. Values past the band are allowed and flagged. Chips under a slider jump to values the paper uses.</li>
+    <li>On each slider the dark tick is the paper's baseline and the shaded band its range. Values past the band are allowed and flagged. Chips under a slider set the paper's low, baseline and high values and the other values the paper uses.</li>
     <li>All low and All high move every parameter with a range to its end together, as in the paper's Table 4; the MPC, β<sub>K</sub> and δ stay at baseline. Fed support sets φ = 0. Heterogeneous MPC and Mass diffusion derive the MPC from who owns crypto, as in the paper's reverse stress test table.</li>
    </ul>
    <h2 style="margin-top:22px">The model</h2>
@@ -244,9 +354,8 @@ pre{white-space:pre-wrap;font-size:13px;background:var(--soft);padding:12px;bord
  </div>
 </div></section>
 
-<script id="spec" type="application/json">{"vintage":"2026-12-05","fixed":{"M0":4.312,"sc_factor":0.9325139146567718,"gdp_T":30.861,"tau":0.21,"s_hh":0.3422,"s_biz":0.4362,"delta_22":0.773,"M22":3.029,"M18":0.831,"hc_to_25":0.9786821705426356,"t1_pct":1.0,"t2_pct":2.0,"mpc_bins":[0.233,0.068,0.037,0.0275],"share_bins":[0.0542,0.0594,0.0482,0.8382],"lambda":0.06,"u25":0.4512008431195423},"controls":[{"key":"delta","group":"scenario","sym":"δ","label":"Crypto price decline","note":"Drawdowns of past winters","base":0.7,"lo":null,"hi":null,"min":0.1,"max":0.99,"step":0.01,"fmt":{"scale":100,"pre":"","suf":"%","dec":0},"marks":[{"v":0.5,"label":"Table F.1"},{"v":0.773,"label":"2021-22 drawdown"},{"v":0.841,"label":"2017-18 drawdown"},{"v":0.9,"label":"Table F.1"}]},{"key":"mpc","group":"consumption","sym":"MPC","label":"MPC out of crypto wealth","note":"Estimates in the literature","base":0.032,"lo":0.02,"hi":0.12,"min":0.0,"max":0.25,"step":0.001,"fmt":{"scale":100,"pre":"","suf":"¢","dec":1},"marks":[{"v":0.04150170000000001,"label":"Het. MPC"},{"v":0.0707685414091471,"label":"Mass diffusion"}]},{"key":"s_us","group":"consumption","sym":"s<sub>US<\/sub>","label":"US household share of crypto","note":"Industry estimates of US holdings","base":0.35,"lo":0.25,"hi":0.45,"min":0.05,"max":0.8,"step":0.01,"fmt":{"scale":100,"pre":"","suf":"%","dec":0},"marks":[]},{"key":"di_vc22","group":"investment","sym":"ΔI<sub>VC,22<\/sub>","label":"US share of global VC decline ($B)","note":"Global VC fall, 2021–22, scaled to US firms net of mining","base":7.425392422381209,"lo":3.7126962111906043,"hi":8.66295782611141,"min":0.0,"max":20.0,"step":0.01,"fmt":{"scale":1,"pre":"$","suf":"B","dec":2},"marks":[]},{"key":"beta_vc","group":"investment","sym":"β<sub>VC<\/sub>","label":"Venture-funding elasticity","note":"Regression of venture funding on market cap and VC funding decline in last two winters","base":0.8,"lo":0.68,"hi":1.2,"min":0.2,"max":2.0,"step":0.01,"fmt":{"scale":1,"pre":"","suf":"","dec":2},"marks":[]},{"key":"di_hc22","group":"investment","sym":"ΔI<sub>HC,22<\/sub>","label":"Holding-firm decline ($B)","note":"Miners' 10-K capital spending, scaled to the US industry","base":1.781,"lo":1.6,"hi":2.0,"min":0.0,"max":5.0,"step":0.01,"fmt":{"scale":1,"pre":"$","suf":"B","dec":2},"marks":[]},{"key":"beta_hc","group":"investment","sym":"β<sub>HC<\/sub>","label":"Holding-firm elasticity","note":"Miners' capex decline in last two winters and Regression of miners' capex on market cap","base":1.15,"lo":1.0,"hi":1.3,"min":0.2,"max":2.0,"step":0.01,"fmt":{"scale":1,"pre":"","suf":"","dec":2},"marks":[]},{"key":"a_direct","group":"banks","sym":"a<sup>direct<\/sup>","label":"Direct bank crypto exposure","note":"Bank filings and Basel Committee data","base":5.0,"lo":1.0,"hi":15.0,"min":0.0,"max":40.0,"step":0.1,"fmt":{"scale":1,"pre":"$","suf":"B","dec":1},"marks":[]},{"key":"a_lending","group":"banks","sym":"a<sup>lending<\/sup>","label":"Crypto-exposed bank lending","note":"Bank filings and Basel Committee data","base":5.0,"lo":1.0,"hi":12.0,"min":0.0,"max":40.0,"step":0.1,"fmt":{"scale":1,"pre":"$","suf":"B","dec":1},"marks":[]},{"key":"a_deposits","group":"banks","sym":"a<sup>deposits<\/sup>","label":"Crypto-firm bank deposits","note":"Bank disclosures, 2021, scaled to 2025","base":62.5,"lo":45.0,"hi":80.0,"min":0.0,"max":200.0,"step":0.5,"fmt":{"scale":1,"pre":"$","suf":"B","dec":1},"marks":[]},{"key":"el","group":"banks","sym":"ΔEL","label":"Expected-loss rise","note":"Loss rates on oil loans, 2014–16","base":0.1,"lo":0.05,"hi":0.2,"min":0.0,"max":0.5,"step":0.005,"fmt":{"scale":100,"pre":"","suf":"%","dec":1},"marks":[]},{"key":"dr","group":"banks","sym":"Δr","label":"Replacement funding spread","note":"Market funding rates","base":0.0385,"lo":0.0325,"hi":0.044,"min":0.0,"max":0.08,"step":0.0005,"fmt":{"scale":100,"pre":"","suf":"%","dec":2},"marks":[]},{"key":"phi","group":"banks","sym":"φ","label":"Deposit-loss passthrough","note":"Deposit outflows of 2022","base":0.5,"lo":0.3,"hi":0.7,"min":0.0,"max":1.0,"step":0.01,"fmt":{"scale":1,"pre":"","suf":"","dec":2},"marks":[{"v":0.0,"label":"Fed support"}]},{"key":"m","group":"credit","sym":"m","label":"Bank lending multiplier","note":"Reciprocal of bank capital ratio","base":7.5,"lo":6.0,"hi":9.0,"min":1.0,"max":20.0,"step":0.1,"fmt":{"scale":1,"pre":"","suf":"×","dec":1},"marks":[]},{"key":"eps_il","group":"credit","sym":"ε<sub>I,L<\/sub>","label":"Marginal propensity to invest out of bank loans","note":"Estimates in the literature","base":0.38221358397355765,"lo":0.21000000000000002,"hi":0.5047114566410578,"min":0.0,"max":1.0,"step":0.01,"fmt":{"scale":1,"pre":"","suf":"","dec":2},"marks":[]},{"key":"eps_cl","group":"credit","sym":"ε<sub>C,L<\/sub>","label":"Marginal propensity to consume out of bank loans","note":"Estimates in the literature, aggregate bank data and Survey of Consumer Finances, 2022","base":0.2959132023951505,"lo":0.25120024212413117,"hi":0.34293279306792834,"min":0.0,"max":1.0,"step":0.01,"fmt":{"scale":1,"pre":"","suf":"","dec":2},"marks":[]},{"key":"beta_k","group":"credit","sym":"β<sub>K<\/sub>","label":"Exposure elasticity to M","note":"Estimated on exposure panels","base":1.2,"lo":1.0,"hi":1.6,"min":0.5,"max":2.5,"step":0.01,"fmt":{"scale":1,"pre":"","suf":"","dec":2},"marks":[]},{"key":"mu","group":"multiplier","sym":"μ","label":"Multiplier, no policy response","note":"Estimates in the literature","base":1.5,"lo":1.0,"hi":2.0,"min":0.5,"max":3.0,"step":0.01,"fmt":{"scale":1,"pre":"","suf":"","dec":2},"marks":[]}],"M":{"base":4.312,"min":0.5,"max":100.0,"axis":40.0,"marks":[{"v":0.831,"label":"2017-18 peak"},{"v":3.029,"label":"2021-22 peak"},{"v":4.312,"label":"October 2025 peak"}]},"ownership":{"base":0.8382,"min":0.3,"max":1.0,"step":0.01,"marks":[{"v":0.5,"label":"Mass diffusion"}]},"presets":{"baseline":{"delta":0.7,"mpc":0.032,"s_us":0.35,"di_vc22":7.425392422381209,"beta_vc":0.8,"di_hc22":1.781,"beta_hc":1.15,"a_direct":5.0,"a_lending":5.0,"a_deposits":62.5,"el":0.1,"dr":0.0385,"phi":0.5,"m":7.5,"eps_il":0.38221358397355765,"eps_cl":0.2959132023951505,"beta_k":1.2,"mu":1.5},"low":{"delta":0.7,"mpc":0.032,"s_us":0.25,"di_vc22":3.7126962111906043,"beta_vc":0.68,"di_hc22":1.6,"beta_hc":1.0,"a_direct":1.0,"a_lending":1.0,"a_deposits":45.0,"el":0.05,"dr":0.0325,"phi":0.3,"m":6.0,"eps_il":0.21000000000000002,"eps_cl":0.25120024212413117,"beta_k":1.2,"mu":1.0},"high":{"delta":0.7,"mpc":0.032,"s_us":0.45,"di_vc22":8.66295782611141,"beta_vc":1.2,"di_hc22":2.0,"beta_hc":1.3,"a_direct":15.0,"a_lending":12.0,"a_deposits":80.0,"el":0.2,"dr":0.044,"phi":0.7,"m":9.0,"eps_il":0.5047114566410578,"eps_cl":0.34293279306792834,"beta_k":1.2,"mu":2.0},"fed":{"phi":0.0},"het":{"mpc":0.04150170000000001},"mass":{"mpc":0.0707685414091471}},"paper":{"base":{"market_cap_T":4.312,"wealth_base_T":4.021,"scale":1.0,"phi":0.5,"scenario":"baseline","mpc":0.032,"m":7.5,"S_M":1.0,"wealth_loss_T":0.9851449999999998,"dc1_b":31.524639999999998,"dc_direct_b":31.524639999999998,"di1_b":11.164284713049954,"di1_vc_b":8.767620326953177,"di1_hc_b":2.396664386096777,"vc_loss_b":11.164284713049954,"gdp_c1_b":47.28695999999999,"gdp_ch1_b":47.28695999999999,"gdp_i1_b":16.74642706957493,"bank_cap_loss_b":4.11046875,"cap_direct_b":2.765,"cap_lending_b":0.395,"cap_funding_b":0.9504687500000001,"credit_contraction_b":30.828515624999998,"dc2_b":3.1217416689762145,"di2_b":5.139778381777729,"gdp_c2_b":4.682612503464322,"gdp_i2_b":7.709667572666594,"gdp_ch2a_b":12.392280076130916,"direct_shock_b":50.950444763803894,"gdp_ch3_wedge_b":25.47522238190195,"gdp_total_b":76.42566714570584,"gdp_total_pct":0.24764481755518564,"us_gdp_b":30861.0,"t1":false,"t2":false},"low":{"gdp_total_b":29.69117090514465,"gdp_total_pct":0.09620936102247059},"high":{"gdp_total_b":184.86997649278717,"gdp_total_pct":0.5990407844619007},"fed":{"gdp_total_b":73.56018496593984,"gdp_total_pct":0.23835969335387652},"crossings":{"baseline":[17.058357501029967,33.44664766788482],"fed":[17.91114661693573,35.31688349246978],"het":[14.503306174278258,28.556660199165336],"mass":[9.899868655204775,19.629931759834285]},"crossing_cols":[{"id":"baseline","label":"Baseline","phi":0.5,"mpc":0.032},{"id":"fed","label":"Fed Supp.","phi":0.0,"mpc":0.032},{"id":"het","label":"Het. MPC","phi":0.5,"mpc":0.04150170000000001},{"id":"mass","label":"Mass Diff.","phi":0.5,"mpc":0.0707685414091471}]},"share":{"site":"https://derappoport.github.io/crypto-winter/","paper":"https://drive.google.com/file/d/1ZNSzbz6vh37FuteVG_s_y07t_lC5OxU8/view?usp=drive_link","title":"The Macroeconomic Effects of a Crypto Winter","authors":"Francesco Bianchi, Guillermo Ordoñez and David E. Rappoport","disclaimer":"The views expressed are the authors' and do not necessarily represent those of the Federal Reserve Board or the Federal Reserve System.","description":"A 70% fall in crypto prices from the October 2025 peak would cost US output $76bn per year, 0.25% of GDP. The loss reaches 1% of GDP if the ecosystem grows to about $17T, 4x the peak, and 2% at about $33T. Try your own assumptions.","image":"https://derappoport.github.io/crypto-winter/og.png","image_w":1200,"image_h":630,"image_alt":"The Macroeconomic Effects of a Crypto Winter, by Francesco Bianchi, Guillermo Ordoñez and David E. Rappoport. A 70% fall in crypto prices from the October 2025 peak costs US output $76bn per year, 0.25% of GDP. A chart of the loss against the size of the crypto ecosystem shows it reaching 1% of GDP at about $17T and 2% at about $33T."}}</script>
-<script>// Preliminary and Confidential — For co-author discussion only — Not for citation
-//
+<script id="spec" type="application/json">{"vintage":"2026-12-21","fixed":{"M0":4.312,"sc_factor":0.9325139146567718,"gdp_T":30.861,"tau":0.21,"s_hh":0.3422,"s_biz":0.4362,"delta_22":0.773,"M22":3.029,"M18":0.831,"hc_to_25":0.9786821705426356,"t1_pct":1.0,"t2_pct":2.0,"mpc_bins":[0.233,0.068,0.037,0.0275],"share_bins":[0.0542,0.0594,0.0482,0.8382],"lambda":0.06,"u25":0.4512008431195423},"controls":[{"key":"delta","group":"scenario","sym":"δ","label":"Crypto price decline","note":"Drawdowns of past winters","base":0.7,"lo":null,"hi":null,"min":0.1,"max":0.99,"step":0.01,"fmt":{"scale":100,"pre":"","suf":"%","dec":0},"marks":[{"v":0.5,"label":"Table F.1"},{"v":0.773,"label":"2021-22 drawdown"},{"v":0.841,"label":"2017-18 drawdown"},{"v":0.9,"label":"Table F.1"}]},{"key":"mpc","group":"consumption","sym":"MPC","label":"MPC out of crypto wealth","note":"Estimates in the literature","base":0.032,"lo":0.02,"hi":0.12,"min":0.0,"max":0.25,"step":0.001,"fmt":{"scale":100,"pre":"","suf":"¢","dec":1},"marks":[{"v":0.04150170000000001,"label":"Het. MPC"},{"v":0.0707685414091471,"label":"Mass diffusion"}]},{"key":"s_us","group":"consumption","sym":"s<sub>US<\/sub>","label":"US household share of crypto","note":"Industry estimates of US holdings","base":0.35,"lo":0.25,"hi":0.45,"min":0.05,"max":0.8,"step":0.01,"fmt":{"scale":100,"pre":"","suf":"%","dec":0},"marks":[]},{"key":"di_vc22","group":"investment","sym":"ΔI<sub>VC,22<\/sub>","label":"US share of global VC decline ($B)","note":"Global VC fall, 2021–22, scaled to US firms net of mining","base":7.425392422381209,"lo":3.7126962111906043,"hi":8.66295782611141,"min":0.0,"max":20.0,"step":0.01,"fmt":{"scale":1,"pre":"$","suf":"B","dec":2},"marks":[]},{"key":"beta_vc","group":"investment","sym":"β<sub>VC<\/sub>","label":"Venture-funding elasticity","note":"Regression of venture funding on market cap and VC funding decline in last two winters","base":0.8,"lo":0.68,"hi":1.2,"min":0.2,"max":2.0,"step":0.01,"fmt":{"scale":1,"pre":"","suf":"","dec":2},"marks":[]},{"key":"di_hc22","group":"investment","sym":"ΔI<sub>HC,22<\/sub>","label":"Holding-firm decline ($B)","note":"Miners' 10-K capital spending, scaled to the US industry","base":1.781,"lo":1.6,"hi":2.0,"min":0.0,"max":5.0,"step":0.01,"fmt":{"scale":1,"pre":"$","suf":"B","dec":2},"marks":[]},{"key":"beta_hc","group":"investment","sym":"β<sub>HC<\/sub>","label":"Holding-firm elasticity","note":"Miners' capex decline in last two winters and Regression of miners' capex on market cap","base":1.15,"lo":1.0,"hi":1.3,"min":0.2,"max":2.0,"step":0.01,"fmt":{"scale":1,"pre":"","suf":"","dec":2},"marks":[]},{"key":"a_direct","group":"banks","sym":"a<sup>direct<\/sup>","label":"Direct bank crypto exposure","note":"Bank filings and Basel Committee data","base":5.0,"lo":1.0,"hi":15.0,"min":0.0,"max":40.0,"step":0.1,"fmt":{"scale":1,"pre":"$","suf":"B","dec":1},"marks":[]},{"key":"a_lending","group":"banks","sym":"a<sup>lending<\/sup>","label":"Crypto-exposed bank lending","note":"Bank filings and Basel Committee data","base":5.0,"lo":1.0,"hi":12.0,"min":0.0,"max":40.0,"step":0.1,"fmt":{"scale":1,"pre":"$","suf":"B","dec":1},"marks":[]},{"key":"a_deposits","group":"banks","sym":"a<sup>deposits<\/sup>","label":"Crypto-firm bank deposits","note":"Bank disclosures, 2021, scaled to 2025","base":62.5,"lo":45.0,"hi":80.0,"min":0.0,"max":200.0,"step":0.5,"fmt":{"scale":1,"pre":"$","suf":"B","dec":1},"marks":[]},{"key":"el","group":"banks","sym":"ΔEL","label":"Expected-loss rise","note":"Loss rates on oil loans, 2014–16","base":0.1,"lo":0.05,"hi":0.2,"min":0.0,"max":0.5,"step":0.005,"fmt":{"scale":100,"pre":"","suf":"%","dec":1},"marks":[]},{"key":"dr","group":"banks","sym":"Δr","label":"Replacement funding spread","note":"Market funding rates","base":0.0385,"lo":0.0325,"hi":0.044,"min":0.0,"max":0.08,"step":0.0005,"fmt":{"scale":100,"pre":"","suf":"%","dec":2},"marks":[]},{"key":"phi","group":"banks","sym":"φ","label":"Deposit-loss passthrough","note":"Deposit outflows of 2022","base":0.5,"lo":0.3,"hi":0.7,"min":0.0,"max":1.0,"step":0.01,"fmt":{"scale":1,"pre":"","suf":"","dec":2},"marks":[{"v":0.0,"label":"Fed support"}]},{"key":"m","group":"credit","sym":"m","label":"Bank lending multiplier","note":"Reciprocal of bank capital ratio","base":7.5,"lo":6.0,"hi":9.0,"min":1.0,"max":20.0,"step":0.1,"fmt":{"scale":1,"pre":"","suf":"×","dec":1},"marks":[]},{"key":"eps_il","group":"credit","sym":"ε<sub>I,L<\/sub>","label":"Marginal propensity to invest out of bank loans","note":"Estimates in the literature","base":0.38221358397355765,"lo":0.21000000000000002,"hi":0.5047114566410578,"min":0.0,"max":1.0,"step":0.01,"fmt":{"scale":1,"pre":"","suf":"","dec":2},"marks":[]},{"key":"eps_cl","group":"credit","sym":"ε<sub>C,L<\/sub>","label":"Marginal propensity to consume out of bank loans","note":"Estimates in the literature, aggregate bank data and Survey of Consumer Finances, 2022","base":0.2959132023951505,"lo":0.25120024212413117,"hi":0.34293279306792834,"min":0.0,"max":1.0,"step":0.01,"fmt":{"scale":1,"pre":"","suf":"","dec":2},"marks":[]},{"key":"beta_k","group":"credit","sym":"β<sub>K<\/sub>","label":"Exposure elasticity to M","note":"Estimated on exposure panels","base":1.2,"lo":1.0,"hi":1.6,"min":0.5,"max":2.5,"step":0.01,"fmt":{"scale":1,"pre":"","suf":"","dec":2},"marks":[]},{"key":"mu","group":"multiplier","sym":"μ","label":"Multiplier, no policy response","note":"Estimates in the literature","base":1.5,"lo":1.0,"hi":2.0,"min":0.5,"max":3.0,"step":0.01,"fmt":{"scale":1,"pre":"","suf":"","dec":2},"marks":[]}],"M":{"base":4.312,"min":0.5,"max":100.0,"axis":40.0,"marks":[{"v":0.831,"label":"2017-18 peak"},{"v":3.029,"label":"2021-22 peak"},{"v":4.312,"label":"October 2025 peak"}]},"ownership":{"base":0.8382,"min":0.3,"max":1.0,"step":0.01,"marks":[{"v":0.5,"label":"Mass diffusion"}]},"presets":{"baseline":{"delta":0.7,"mpc":0.032,"s_us":0.35,"di_vc22":7.425392422381209,"beta_vc":0.8,"di_hc22":1.781,"beta_hc":1.15,"a_direct":5.0,"a_lending":5.0,"a_deposits":62.5,"el":0.1,"dr":0.0385,"phi":0.5,"m":7.5,"eps_il":0.38221358397355765,"eps_cl":0.2959132023951505,"beta_k":1.2,"mu":1.5},"low":{"delta":0.7,"mpc":0.032,"s_us":0.25,"di_vc22":3.7126962111906043,"beta_vc":0.68,"di_hc22":1.6,"beta_hc":1.0,"a_direct":1.0,"a_lending":1.0,"a_deposits":45.0,"el":0.05,"dr":0.0325,"phi":0.3,"m":6.0,"eps_il":0.21000000000000002,"eps_cl":0.25120024212413117,"beta_k":1.2,"mu":1.0},"high":{"delta":0.7,"mpc":0.032,"s_us":0.45,"di_vc22":8.66295782611141,"beta_vc":1.2,"di_hc22":2.0,"beta_hc":1.3,"a_direct":15.0,"a_lending":12.0,"a_deposits":80.0,"el":0.2,"dr":0.044,"phi":0.7,"m":9.0,"eps_il":0.5047114566410578,"eps_cl":0.34293279306792834,"beta_k":1.2,"mu":2.0},"fed":{"phi":0.0},"het":{"mpc":0.04150170000000001},"mass":{"mpc":0.0707685414091471}},"paper":{"base":{"market_cap_T":4.312,"wealth_base_T":4.021,"scale":1.0,"phi":0.5,"scenario":"baseline","mpc":0.032,"m":7.5,"S_M":1.0,"wealth_loss_T":0.9851449999999998,"dc1_b":31.524639999999998,"dc_direct_b":31.524639999999998,"di1_b":11.164284713049954,"di1_vc_b":8.767620326953177,"di1_hc_b":2.396664386096777,"vc_loss_b":11.164284713049954,"gdp_c1_b":47.28695999999999,"gdp_ch1_b":47.28695999999999,"gdp_i1_b":16.74642706957493,"bank_cap_loss_b":4.11046875,"cap_direct_b":2.765,"cap_lending_b":0.395,"cap_funding_b":0.9504687500000001,"credit_contraction_b":30.828515624999998,"dc2_b":3.1217416689762145,"di2_b":5.139778381777729,"gdp_c2_b":4.682612503464322,"gdp_i2_b":7.709667572666594,"gdp_ch2a_b":12.392280076130916,"direct_shock_b":50.950444763803894,"gdp_ch3_wedge_b":25.47522238190195,"gdp_total_b":76.42566714570584,"gdp_total_pct":0.24764481755518564,"us_gdp_b":30861.0,"t1":false,"t2":false},"low":{"gdp_total_b":29.69117090514465,"gdp_total_pct":0.09620936102247059},"high":{"gdp_total_b":184.86997649278717,"gdp_total_pct":0.5990407844619007},"fed":{"gdp_total_b":73.56018496593984,"gdp_total_pct":0.23835969335387652},"crossings":{"baseline":[17.058357501029967,33.44664766788482],"fed":[17.91114661693573,35.31688349246978],"het":[14.503306174278258,28.556660199165336],"mass":[9.899868655204775,19.629931759834285]},"crossing_cols":[{"id":"baseline","label":"Baseline","phi":0.5,"mpc":0.032},{"id":"fed","label":"Fed Supp.","phi":0.0,"mpc":0.032},{"id":"het","label":"Het. MPC","phi":0.5,"mpc":0.04150170000000001},{"id":"mass","label":"Mass Diff.","phi":0.5,"mpc":0.0707685414091471}]},"share":{"site":"https://derappoport.github.io/crypto-winter/","paper":"https://drive.google.com/file/d/1ZNSzbz6vh37FuteVG_s_y07t_lC5OxU8/view?usp=drive_link","title":"The Macroeconomic Effects of a Crypto Winter","authors":"Francesco Bianchi, Guillermo Ordoñez and David E. Rappoport","disclaimer":"The views expressed are the authors' and do not necessarily represent those of the Federal Reserve Board or the Federal Reserve System.","description":"A 70% fall in crypto prices from the October 2025 peak would cost US output $76bn per year, 0.25% of GDP. The loss reaches 1% of GDP if the ecosystem grows to about $17T, 4x the peak, and 2% at about $33T. Try your own assumptions.","image":"https://derappoport.github.io/crypto-winter/og.png","image_w":1200,"image_h":630,"image_alt":"The Macroeconomic Effects of a Crypto Winter, by Francesco Bianchi, Guillermo Ordoñez and David E. Rappoport. A 70% fall in crypto prices from the October 2025 peak costs US output $76bn per year, 0.25% of GDP. A chart of the loss against the size of the crypto ecosystem shows it reaching 1% of GDP at about $17T and 2% at about $33T."}}</script>
+<script>//
 // model.js — the crypto-winter assembly for the calibration dashboard.
 //
 // A term-by-term mirror of programs/gdp_assembly.py:compute_impact (equation eq:gdp,
@@ -509,6 +618,7 @@ const axNow=()=>axLock||axFor(st.M);
 const toT=M=>{const a=axNow();return Math.round(1000*clamp((M-MS.min)/(a-MS.min),0,1))},fromT=t=>MS.min+t/1000*(axNow()-MS.min);
 const at=p=>`calc(var(--r) + (100% - 2*var(--r))*${p.toFixed(4)})`;
 const pos=(c,v)=>clamp((v-c.min)/(c.max-c.min),0,1);
+const near=(a,b)=>Math.abs(a-b)<=1e-9*Math.max(1,Math.abs(b));
 
 // The state starts at the paper's baseline and is then read from the URL hash (below,
 // after the presets). Since 2026-12-05 the hash, not localStorage, carries the state.
@@ -561,7 +671,14 @@ function track(c){
  const mks=(c.marks||[]).map(m=>`<i class="mk" style="left:${at(pos(c,m.v))}"></i>`+(LBL.has(c.key)?`<span class="ml" data-g="${TBL(c,m)?0:1}" style="left:${at(pos(c,m.v))}">${esc(TBL(c,m)?fv(c,m.v):m.label.replace(/(\d{4})-(\d{2})/,'$1–$2').replace(/ drawdown$/,''))}</span>`:'')).join('');
  return `<div class="track"><i class="rail"></i>${band}${mks}<i class="bt" style="left:${at(pos(c,c.base))}"></i><input type="range" id="r-${c.key}" min="${c.min}" max="${c.max}" step="${c.step}"></div>`;
 }
-const chips=c=>(c.marks||[]).length&&!LBL.has(c.key)?`<div class="chips">${c.marks.map((m,i)=>`<button type="button" class="chip" data-k="${c.key}" data-i="${i}">${esc(m.label)}: ${esc(fv(c,m.v))}</button>`).join('')}</div>`:'';
+// Value chips (v2): the paper's Low, Baseline and High (lo, base, hi) and the spec's
+// marks, in order of value; a mark at a value already listed is left out.
+const DASH=s=>String(s).replace(/(\d{4})-(\d{2})/,'$1–$2');
+function vlist(c){const a=[];const add=(v,l)=>{if(v==null||a.some(x=>near(x.v,v)))return;a.push({v,l})};
+ add(c.lo,'Low');add(c.base,'Baseline');add(c.hi,'High');(c.marks||[]).forEach(m=>add(m.v,DASH(m.label)));return a.sort((x,y)=>x.v-y.v)}
+const VL={};
+const chipRow=(k,list,f)=>{VL[k]=list;return list.map((x,i)=>`<button type="button" class="chip vc" data-k="${k}" data-i="${i}" aria-pressed="false">${esc(x.l)} ${esc(f(x.v))}</button>`).join('')};
+const chips=c=>`<div class="chips">${chipRow(c.key,vlist(c),v=>fv(c,v))}</div>`;
 const numBox=(c,lab)=>{const f=c.fmt||{};return `<span class="inp">${f.pre?`<span class="unit">${esc(f.pre)}</span>`:''}<input class="num" id="n-${c.key}" type="number" step="any" aria-label="${esc(lab)}">${f.suf?`<span class="unit">${esc(f.suf)}</span>`:''}<button type="button" class="rst" data-k="${c.key}" aria-label="Reset ${esc(lab)} to the paper's baseline">Reset</button></span>`};
 const TOP=OW?{key:'top',min:OW.min,max:OW.max,step:OW.step||0.01,base:OW.base,lo:null,hi:null,marks:OW.marks||[],fmt:{scale:100,suf:'%',dec:1}}:null;
 function ctl(c){
@@ -571,15 +688,50 @@ function ctl(c){
   <div class="ctop"><label for="r-top">Share of US household crypto held by the wealthiest 10 percent</label>${numBox(TOP,'Share held by the wealthiest 10 percent')}</div>${track(TOP)}
   <div class="cfoot"><span>Paper: ${fv(TOP,TOP.base)}, Survey of Consumer Finances 2022</span></div>${chips(TOP)}</div></div>`:'';
  return `<div class="ctl" id="c-${c.key}"><div class="ctop"><label for="r-${c.key}"><span class="sym">${symH(c.sym)}</span> ${esc(c.label)}</label>${numBox(c,plain(c.label))}</div>
- ${track(c)}<div class="cfoot"><span>${esc(paper)}</span><span class="flag">Outside the paper's range</span></div>${c.note?`<p class="note">${esc(c.note)}</p>`:''}${chips(c)}${own}</div>`;
+ ${track(c)}<div class="cfoot"><span>${esc(paper)}</span><span class="flag">Outside the paper's range</span></div>${c.note?`<p class="note">${esc(c.note)}</p>`:''}${chips(c)}${own}<button type="button" class="edx ph" aria-label="Close the editor">×</button></div>`;
 }
 const groups=[...new Set(C.map(c=>c.group))];
-$('#controls').innerHTML=groups.map(g=>`<section class="grp"><h3>${esc(GT[g]||g)}</h3>${C.filter(c=>c.group===g).map(ctl).join('')}</section>`).join('');
+// Desktop (v2): each group is a section whose header button opens and closes it, with the
+// count of its parameters that differ from the baseline; Scenario starts open. On the
+// phone the headers are hidden and the open chip's control shows whatever its group's state.
+$('#controls').innerHTML=groups.map((g,i)=>`<section class="grp${i?'':' exp'}" id="g-${g}"><h3><button type="button" class="gh" aria-expanded="${!i}" aria-controls="gb-${g}"><span class="gt">${esc(GT[g]||g)}</span><span class="gn" id="gn-${g}"></span></button></h3><div class="gb" id="gb-${g}">${C.filter(c=>c.group===g).map(ctl).join('')}</div></section>`).join('');
+const GH=[...document.querySelectorAll('#controls .gh')];
+const setGrp=(b,on)=>{b.setAttribute('aria-expanded',String(on));b.closest('.grp').classList.toggle('exp',on)};
+const expSync=()=>{const all=GH.every(b=>b.getAttribute('aria-expanded')==='true');$('#expall').textContent=all?'Collapse all':'Expand all'};
+$('#controls').addEventListener('click',e=>{const b=e.target.closest('.gh');if(b){setGrp(b,b.getAttribute('aria-expanded')!=='true');expSync()}});
+$('#expall').addEventListener('click',()=>{const all=GH.every(b=>b.getAttribute('aria-expanded')==='true');GH.forEach(b=>setGrp(b,!all));expSync()});
+expSync();
 const tro=new ResizeObserver(es=>es.forEach(e=>requestAnimationFrame(()=>layML(e.target))));
 document.querySelectorAll('#controls .track').forEach(t=>{if(t.querySelector('.ml'))tro.observe(t)});
 
 const PRESETS=[['baseline','Paper baseline'],['low','All low'],['high','All high'],['fed','Fed support'],['het','Heterogeneous MPC'],['mass','Mass diffusion']].filter(([k])=>k==='baseline'||PR[k]);
 $('#presets').innerHTML=PRESETS.map(([k,l])=>`<button type="button" class="pbtn" data-p="${k}">${esc(l)}</button>`).join('')+`<button type="button" class="pbtn q" id="resetAll">Reset everything</button>`;
+// The phone's rail (v2): the presets, then M and one chip per parameter, by group, each
+// group's short label above its chips. A parameter chip opens its control as the editor
+// under the pinned block; one is open at a time.
+const SG={scenario:'Scenario',consumption:'Consumption',investment:'Investment',banks:'Banks',credit:'Credit',multiplier:'Multiplier'};
+const PSHORT={baseline:'Baseline',low:'All low',high:'All high',fed:'Fed support',het:'Het. MPC',mass:'Mass diffusion'};
+const rchip=(k,sym,lab)=>`<button type="button" class="rc" id="rc-${k}" data-o="${k}" data-lab="${esc(lab)}" aria-pressed="false" aria-controls="c-${k}" tabindex="-1"><span class="sym">${sym}</span><span class="cv"></span><span class="tag"></span></button>`;
+// A tree of chips in two rows (David, 2026-12-20): the topics (Scenario with M and delta,
+// the Presets, then the other groups in GROUPS order), one selected at a time, Scenario
+// at first; and the chips of the selected topic, which swipe when wider than the screen.
+const TOPICS=['scenario','presets',...groups.filter(g=>g!=='scenario')];
+const TN={...SG,presets:'Presets'};
+// Each topic's chips fit the width of a 360 px phone without swiping, in a form fixed per
+// topic (David, 2026-12-21), chosen for the widest value each control can show, with every
+// changed dot and the MPC's "from ownership" tag: compact chips with their values where
+// that fits, the symbol alone where it does not (Investment, Banks; the value is in the
+// editor and the chip's aria-label), and the presets on two lines, Table 4's rows and then
+// the reverse stress test's variants. dashboard/make_social.py --v2 phone prints the fit.
+const RAILFORM={investment:'sym',banks:'sym'};
+const railGrp=g=>`<div class="rgp${RAILFORM[g]?' '+RAILFORM[g]:''}" id="rg-${g}" role="group" aria-label="${esc(GT[g]||g)}">${g==='scenario'?rchip('M','M','Ecosystem size'):''}${C.filter(c=>c.group===g).map(c=>rchip(c.key,symH(c.sym),plain(c.label))).join('')}</div>`;
+// two fixed lines, Scenario, Presets and Consumption, then the rest, so that a count
+// appearing never pushes a chip onto a third line (two lines hold at 360 px, every count shown)
+$('#topics').innerHTML=TOPICS.map((t,i)=>`<button type="button" class="tc" id="tc-${t}" data-t="${t}" aria-pressed="${!i}" aria-controls="rg-${t}" tabindex="${i?-1:0}">${esc(TN[t]||t)}<span class="tn"></span></button>`+(i===2?'<span class="tbr" aria-hidden="true"></span>':'')).join('');
+$('#rail').innerHTML=TOPICS.map(t=>t==='presets'?`<div class="rgp brk" id="rg-presets" role="group" aria-label="Presets">${PRESETS.map(([k,l],i)=>(i===3?'<span class="tbr" aria-hidden="true"></span>':'')+`<button type="button" class="rc" data-rp="${k}" aria-pressed="false" tabindex="-1" title="${esc(l)}">${esc(PSHORT[k]||l)}</button>`).join('')}</div>`:railGrp(t)).join('');
+const TC=[...document.querySelectorAll('#topics .tc')];
+let topic=null,RC=[];
+const topicOf=k=>k==='M'?'scenario':K[k].group;
 function applyPreset(s,k){
  s.own=false;s.p={...BASE,...(k==='baseline'?{}:PR[k])};
  if(TOP&&(k==='het'||k==='mass')){s.own=true;const mm=(TOP.marks.find(m=>/mass/i.test(m.label))||{v:.5}).v;s.top=k==='het'?TOP.base:mm}
@@ -594,7 +746,6 @@ function preset(k){applyPreset(st,k);go()}
 // that do not exist are ignored; a value outside a control's domain is clamped, as the
 // number boxes clamp it. Written with history.replaceState, 250 ms after the last change.
 const PKEYS=new Set(PRESETS.map(([k])=>k));
-const near=(a,b)=>Math.abs(a-b)<=1e-9*Math.max(1,Math.abs(b));
 const enc=v=>String(+v.toPrecision(10));
 const num=s=>{if(typeof s!=='string'||!/^\s*[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?\s*$/i.test(s))return null;const x=Number(s);return isFinite(x)?x:null};
 function toHash(){
@@ -638,7 +789,7 @@ ctlEl.addEventListener('change',e=>{const t=e.target;
  if(t.id==='own'){st.own=t.checked;st.preset=null;go();return}
  if(t.classList.contains('num')){const k=t.id.slice(2),c=k==='top'?TOP:K[k],x=parseFloat(t.value);if(isFinite(x))setV(k,x/((c.fmt||{}).scale??1));else go()}});
 ctlEl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;const c=k==='top'?TOP:K[k];if(!c)return;
- if(b.classList.contains('rst'))setV(k,c.base);else if(b.classList.contains('chip'))setV(k,c.marks[+b.dataset.i].v)});
+ if(b.classList.contains('rst'))setV(k,c.base);else if(b.classList.contains('vc'))setV(k,VL[k][+b.dataset.i].v)});
 $('#presets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='resetAll'){st.M=MS.base;preset('baseline')}else if(b.dataset.p)preset(b.dataset.p)});
 document.querySelector('.seg').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.v){st.view=b.dataset.v;go()}});
 
@@ -658,6 +809,59 @@ mr.addEventListener('change',unlock);
 addEventListener('pointerup',unlock);addEventListener('pointercancel',unlock);
 mn.addEventListener('change',()=>{const v=parseFloat(mn.value);if(isFinite(v)&&v>0)st.M=clamp(v,MS.min,MS.max);go()});
 $('#rst-M').addEventListener('click',()=>{st.M=MS.base;go()});
+$('#chips-M').innerHTML=chipRow('M',[{v:MS.base,l:'Baseline'},...WM.map(m=>({v:m.v,l:DASH(m.label)}))].sort((x,y)=>x.v-y.v),fM);
+$('#chips-M').addEventListener('click',e=>{const b=e.target.closest('.vc');if(b){st.M=clamp(VL.M[+b.dataset.i].v,MS.min,MS.max);go()}});
+
+// The editor (phone). Opening a chip shows its control under the pinned block, scrolls
+// the page so that the block is at the top, and moves focus to the control's slider (to
+// the ownership box when the MPC comes from ownership); closing it (the chip again, the
+// close button or Escape) returns focus to the chip. On the phone M's control moves from
+// under the chart into the editor's place, and back on a wide screen.
+const PH=matchMedia('(max-width:900px)');
+let openK=null;
+const edEl=k=>$('#c-'+k);
+function openEd(k){
+ if(openK===k){closeEd(true);return}
+ if(openK)edEl(openK).classList.remove('open');
+ openK=k;edEl(k).classList.add('open');$('#hint').hidden=true;railOpen();
+ const top=$('.app').getBoundingClientRect().top+scrollY;if(Math.abs(scrollY-top)>1)scrollTo(0,top);
+ const f=k==='mpc'&&st.own?$('#own'):$('#r-'+k);if(f)f.focus({preventScroll:true});
+}
+function closeEd(back){
+ if(!openK)return;const k=openK;edEl(k).classList.remove('open');openK=null;$('#hint').hidden=false;railOpen();
+ if(back){const b=$('#rc-'+k);if(b){RC.forEach(x=>x.tabIndex=x===b?0:-1);b.focus({preventScroll:true})}}
+}
+// every topic's chips, not only the shown ones: a topic switch closes the editor after RC has moved on
+function railOpen(){document.querySelectorAll('#rail .rc[data-o]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.o===openK)))}
+$('#rail').addEventListener('click',e=>{const b=e.target.closest('.rc');if(!b)return;RC.forEach(x=>x.tabIndex=x===b?0:-1);
+ if(b.dataset.rp)preset(b.dataset.rp);else if(b.dataset.o)openEd(b.dataset.o)});
+// Picking a topic shows its chips and closes the editor unless the open parameter is one of them.
+function setTopic(t){
+ topic=t;TC.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.t===t)));
+ document.querySelectorAll('#rail .rgp').forEach(g=>g.classList.toggle('sel',g.id==='rg-'+t));
+ RC=[...$('#rg-'+t).querySelectorAll('.rc')];const cur=RC.find(b=>b.dataset.o&&b.dataset.o===openK)||RC[0];
+ RC.forEach(b=>b.tabIndex=b===cur?0:-1);$('#rail').scrollLeft=0;
+ if(openK&&topicOf(openK)!==t)closeEd(false);
+}
+setTopic('scenario');
+$('#topics').addEventListener('click',e=>{const b=e.target.closest('.tc');if(!b)return;TC.forEach(x=>x.tabIndex=x===b?0:-1);setTopic(b.dataset.t)});
+// Arrow keys, Home and End move along a row (one chip of each row is in the Tab order);
+// Tab from the chips' row goes into the open editor, Shift+Tab from there comes back.
+const rove=(el,list)=>el.addEventListener('keydown',e=>{const L=list(),i=L.indexOf(document.activeElement);if(i<0)return;
+ if(e.key==='Tab'&&!e.shiftKey&&el.id==='rail'&&openK){const f=edFirst();if(f){e.preventDefault();f.focus()}return}
+ const j=e.key==='ArrowRight'?Math.min(L.length-1,i+1):e.key==='ArrowLeft'?Math.max(0,i-1):e.key==='Home'?0:e.key==='End'?L.length-1:-1;
+ if(j<0)return;e.preventDefault();L.forEach((x,n)=>x.tabIndex=n===j?0:-1);L[j].focus()});
+rove($('#topics'),()=>TC);rove($('#rail'),()=>RC);
+const edFirst=()=>openK?[...edEl(openK).querySelectorAll('input,button')].find(x=>!x.disabled&&x.offsetParent!==null):null;
+document.addEventListener('keydown',e=>{if(e.key==='Tab'&&e.shiftKey&&openK&&PH.matches&&document.activeElement===edFirst()){const b=$('#rc-'+openK);if(b){e.preventDefault();b.focus()}}});
+document.addEventListener('click',e=>{if(e.target.closest('.edx'))closeEd(true)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&openK&&PH.matches){e.preventDefault();closeEd(true)}});
+$('#resetAllP').addEventListener('click',()=>{st.M=MS.base;preset('baseline')});
+const mHome=$('#c-M').parentNode,mNext=$('#c-M').nextElementSibling;
+function placeM(){const m=$('#c-M');
+ if(PH.matches){if(m.parentNode!==$('#controls'))$('#controls').prepend(m)}
+ else{if(openK)closeEd(false);if(m.parentNode!==mHome)mHome.insertBefore(m,mNext)}}
+PH.addEventListener('change',placeM);placeM();
 
 const svg=$('#svg'),tip=$('#tip');
 let L={p:BASE,r:null,rb:null,cr:[null,null],CY:[],CP:[],ax:0},geo=null,raf=0,drag=false;
@@ -685,8 +889,8 @@ function render(){
  const size=st.view==='size';
  document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===st.view)));
  $('#decw').hidden=!size;
- $('#legend').innerHTML=size?'<li><span class="key"></span>Your calibration</li><li><span class="key p"></span>Paper baseline</li><li><span class="key t"></span>Tiers, 1% and 2% of GDP</li>'
-  :CH.map((d,i)=>`<li title="${esc(d[0])}"><span class="sw" style="background:var(--c${i+1})"></span>${DS[i]}</li>`).join('');
+ $('#legend').innerHTML=size?'<li><span class="key"></span><span class="dk">Your calibration</span><span class="ph">Yours</span></li><li><span class="key p"></span><span class="dk">Paper baseline</span><span class="ph">Paper</span></li><li><span class="key t"></span><span class="dk">Tiers, 1% and 2% of GDP</span><span class="ph">1% and 2% of GDP</span></li>'
+  :CH.map((d,i)=>`<li title="${esc(d[0])}"><span class="sw" style="background:var(--c${i+1})"></span><span class="dk">${DS[i]}</span><span class="ph">${i===CH.length-1?'Multiplier':d[1]}</span></li>`).join('');
  $('#xlab').textContent=size?'Total crypto market cap at the peak, before the fall ($ trillions). Drag on the chart to move M.':'Annual loss at the ecosystem size set below. Paper rows as in Table 4: Low and High move every parameter with a range to its end together; the MPC, βK and δ stay at baseline.';
  svg.setAttribute('aria-label',size?'Annual output loss as a share of GDP against total crypto market capitalization, for your calibration and the paper\'s baseline':'Annual output loss by channel for your calibration and the paper\'s Low, Baseline and High scenarios');
  sync();draw();table();schedHash();
@@ -702,6 +906,17 @@ function sync(){
  mr.value=toT(st.M);if(document.activeElement!==mn)mn.value=st.M>=10?st.M.toFixed(1):st.M.toFixed(2);
  $('#c-M').classList.toggle('off',Math.abs(st.M-MS.base)>1e-6);
  document.querySelectorAll('[data-p]').forEach(b=>b.classList.toggle('on',b.dataset.p===st.preset));
+ // the rail: each chip's value, a dot where it differs from the baseline, brick past the range
+ const rc=(k,txt,isOff,isOut,tag)=>{const b=$('#rc-'+k);if(!b)return;b.querySelector('.cv').textContent=txt;b.querySelector('.tag').textContent=tag||'';
+  b.classList.toggle('chg',isOff);b.classList.toggle('out',isOut);b.setAttribute('aria-label',`${b.dataset.lab}, ${txt}${tag?', '+tag:''}${isOut?', outside the paper\'s range':isOff?', changed from the paper\'s baseline':''}`)};
+ C.forEach(c=>{const el=$('#c-'+c.key);rc(c.key,fv(c,st.p[c.key]),el.classList.contains('off'),el.classList.contains('out'),c.key==='mpc'&&st.own&&TOP?'from ownership':'')});
+ const mOff=Math.abs(st.M-MS.base)>1e-6;rc('M',fM(st.M),mOff,false,'');
+ const n=off+mOff;$('#nchg .nv').textContent=n?'•'+n:'';$('#nchg .vh').textContent=n?`${n} changed`:'All at baseline';
+ groups.forEach(g=>{const k=C.filter(c=>c.group===g&&$('#c-'+c.key).classList.contains('off')).length;$('#gn-'+g).textContent=k?`${k} changed`:'';
+  const kt=k+(g==='scenario'&&mOff?1:0),tb=$('#tc-'+g);if(tb){tb.querySelector('.tn').textContent=kt?'•'+kt:'';tb.setAttribute('aria-label',TN[g]+(kt?`, ${kt} changed`:''))}});
+ document.querySelectorAll('[data-rp]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.rp===st.preset||(b.dataset.rp==='baseline'&&!st.preset&&!off&&!st.own))));
+ // value chips: pressed at the current value; the MPC's are off while it comes from ownership
+ document.querySelectorAll('.vc').forEach(b=>{const k=b.dataset.k,cur=k==='M'?st.M:k==='top'?st.top:st.p[k];b.setAttribute('aria-pressed',String(near(cur,VL[k][+b.dataset.i].v)));if(k==='mpc')b.disabled=!!(st.own&&TOP)});
  $('#status').textContent=(off?`${off} of ${C.length} parameters differ from the paper's baseline${out?`; ${out} ${out>1?'are':'is'} outside the paper's range`:''}.`:`All ${C.length} parameters are at the paper's baseline.`)+(Math.abs(st.M-fx.M0)>0.005?` Ecosystem size set to ${fM(st.M)}; the paper's headline is at ${fM(fx.M0)}.`:'');
 }
 
@@ -844,6 +1059,177 @@ $('#copylink').addEventListener('click',async()=>{
  try{await navigator.clipboard.writeText(u);msg.textContent='Link copied.';$('#copyout').hidden=true}catch(e){$('#copyout pre').textContent=u;$('#copyout').hidden=false;msg.textContent='Copying was blocked; the link is below.'}
 });
 
+// Sharing a scenario (v2, 2026-12-21). The page is static, so a shared link shows X's
+// card for the paper's baseline whatever its hash; Post on X and Save image, in the Share
+// menu, carry the reader's numbers instead. Every number is formatted here from the state (L, after render) and the
+// spec, with the page's own formatters, so it reads as the tiles do; the paper's figures
+// come from spec.paper. Nothing is fetched: the image is drawn on a canvas in the page's fonts.
+const PRN=Object.fromEntries(PRESETS);
+const PEAK=((MS.marks||[]).find(m=>Math.abs(m.v-fx.M0)<1e-9)||{label:''}).label;
+const SITE=((spec.share&&spec.share.site)||location.href.split('#')[0]);
+function scen(){
+ render();const p=L.p;
+ const dOff=!near(p.delta,K.delta.base),mOff=Math.abs(st.M-MS.base)>1e-6;
+ const pOff=st.own||C.some(c=>c.key!=='delta'&&!near(st.p[c.key],c.base));
+ const pre=st.preset&&st.preset!=='baseline'&&PRN[st.preset]?st.preset:null;
+ return {p,r:L.r,cr:L.cr,base:!dOff&&!mOff&&!pOff,d:+(p.delta*100).toFixed(1)+'%',M:fM(st.M),
+  how:pre?`the paper's ${PRN[pre]} assumptions`:pOff?'own':''};
+}
+// The post: the paper's estimate when nothing differs from its baseline, else "My crypto
+// winter", with what the reader changed beyond the fall and the size.
+function postText(){
+ const s=scen(),loss=fB(s.r.gdp_total_b),pct=fP(s.r.gdp_total_pct);
+ if(s.base)return `The paper's estimate: a ${s.d} crash in crypto prices at the ${PEAK} (${s.M}) costs US output ${loss} per year, ${pct} of GDP. Try your own:`;
+ const how=s.how==='own'?', with my own calibration':s.how?`, with ${s.how}`:'';
+ return `My crypto winter${how}: a ${s.d} crash at ${s.M} costs ${loss} per year, ${pct} of GDP (the paper's baseline: ${fB(PAPER.base.gdp_total_b)} at ${fM(fx.M0)}). Try your own:`;
+}
+const postUrl=()=>'https://x.com/intent/post?text='+encodeURIComponent(postText())+'&url='+encodeURIComponent(shareUrl());
+$('#postx').addEventListener('click',()=>{window.open(postUrl(),'_blank','noopener');closeSh()});
+
+// The image: 1200 x 675 (16:9, shown uncropped for a single image in the X and LinkedIn
+// feeds), everything inside the link card's safe area (make_dashboard.CARD_SAFE_X and _Y:
+// 150 px from the sides, 50 from the top and bottom), so that X's 2:1 and 1.56:1 crops
+// keep it all. Labelled "Reader's scenario", with the paper's baseline beside the reader's numbers.
+// The block (head, numbers, chart, address) is drawn on a scratch canvas, then centred
+// vertically in the safe area, a whole number of pixels, so nothing is resampled.
+const IMG={w:1200,h:675,sx:150,sy:50};
+const lightCol=v=>{const e=document.createElement('span');e.style.cssText=`color:var(${v});color-scheme:light`;document.body.append(e);const c=getComputedStyle(e).color;e.remove();return c};
+async function shareImage(){
+ const s=scen(),W=IMG.w,H=IMG.h,X0=IMG.sx,X1=W-IMG.sx,Y0=IMG.sy,Y1=H-IMG.sy;
+ const SANS='Inter, system-ui, sans-serif',SERIF='"Libre Caslon Text", Georgia, serif';
+ if(document.fonts){await Promise.all(['400 24px Inter','600 24px Inter','400 24px "Libre Caslon Text"'].map(f=>document.fonts.load(f).catch(()=>null)));await document.fonts.ready}
+ const sc=document.createElement('canvas');sc.width=W;sc.height=H;const g=sc.getContext('2d');
+ const COL={ink:lightCol('--ink'),ink2:lightCol('--ink2'),teal:lightCol('--teal'),grey:lightCol('--grey'),rule:lightCol('--rule'),grid:lightCol('--grid'),bg:'#ffffff',c:[1,2,3,4,5].map(i=>lightCol('--c'+i))};
+ g.fillStyle=COL.bg;g.fillRect(0,0,W,H);
+ const boxes=[],texts=[];
+ // text at (x, baseline y), shrunk to fit maxw; its glyph box is recorded for the safe-area check
+ const T=(t,x,y,size,o={})=>{const fam=o.serif?SERIF:SANS;let sz=size;
+  do{g.font=`${o.wt||400} ${sz}px ${fam}`;if(!o.max||g.measureText(t).width<=o.max)break;sz-=1}while(sz>12);
+  g.fillStyle=o.col||COL.ink;g.textAlign=o.al||'left';g.textBaseline='alphabetic';if(o.ls)g.letterSpacing=o.ls+'px';
+  // a glyph that overhangs its origin (a serif A) is moved in, a pixel past its box, so that
+  // its antialiased edge too starts at x
+  const pad=v=>v>0?Math.ceil(v)+1:0;
+  let m=g.measureText(t);if((o.al||'left')==='left')x+=pad(m.actualBoundingBoxLeft);else if(o.al==='right')x-=pad(m.actualBoundingBoxRight);
+  g.fillText(t,x,y);m=g.measureText(t);boxes.push({t,x0:x-m.actualBoundingBoxLeft,x1:x+m.actualBoundingBoxRight,y0:y-m.actualBoundingBoxAscent,y1:y+m.actualBoundingBoxDescent});
+  if(o.ls)g.letterSpacing='0px';texts.push(t);return m.width};
+ const R=(x,y,w,h)=>boxes.push({t:'[shape]',x0:x,x1:x+w,y0:y,y1:y+h});
+ // head: the label and the paper's title
+ T("READER'S SCENARIO",X0,Y0+22,20,{wt:600,col:COL.teal,ls:1.5});
+ T(spec.share.title,X1,Y0+22,20,{serif:true,col:COL.ink2,al:'right',max:520});
+ const sum=s.base?`The paper's baseline: a ${s.d} fall in crypto prices at the ${PEAK}, ${s.M}`
+  :`A ${s.d} fall in crypto prices at ${s.M}, `+(s.how==='own'?"with the reader's own calibration":s.how?`with ${s.how}`:"other parameters at the paper's baseline");
+ T(sum,X0,Y0+68,30,{serif:true,max:X1-X0});
+ // the reader's numbers, the paper's beside them
+ const loss=fB(s.r.gdp_total_b),pct=`${fP(s.r.gdp_total_pct)} of US GDP`,LX1=660;
+ T('Output loss',X0,Y0+124,24,{col:COL.ink2});
+ T(`${loss} per year`,X0,Y0+180,52,{wt:600,col:COL.teal,max:LX1-X0});
+ T(pct,X0,Y0+222,30,{max:LX1-X0});
+ const pl=`Paper's baseline: ${fB(PAPER.base.gdp_total_b)} per year, ${fP(PAPER.base.gdp_total_pct)} of GDP, at ${fM(fx.M0)}`;
+ T(pl,X0,Y0+258,22,{col:COL.ink2,max:LX1-X0});
+ const crP=(PAPER.crossings&&PAPER.crossings.baseline)||TIER.map(t=>CWModel.crossing(BASE,t,fx,MS.max));
+ const ty=Y0+306,CY1=520;
+ T('Loss reaches',X0,ty,22,{col:COL.ink2});T('Yours',CY1,ty,22,{wt:600,col:COL.teal,al:'right'});T('Paper',LX1,ty,22,{col:COL.ink2,al:'right'});
+ g.fillStyle=COL.rule;g.fillRect(X0,ty+12,LX1-X0,1);R(X0,ty+12,LX1-X0,1);
+ TIER.forEach((t,i)=>{const y=ty+52+i*42;T(`${t}% of GDP at`,X0,y,24,{max:CY1-X0-170});T(fT(s.cr[i]),CY1,y,30,{wt:600,col:COL.teal,al:'right',max:200});T(fT(crP[i]),LX1,y,24,{col:COL.ink2,al:'right',max:130})});
+ // the chart of the open view, small
+ const cx0=700,cx1=X1,cy0=Y0+110,cy1=Y0+380;R(cx0,cy0,cx1-cx0,cy1-cy0);
+ g.save();
+ if(st.view==='size'){
+  const ax=L.ax,top=Math.max(TIER[1]*1.75,1.25*Math.max(L.r.gdp_total_pct,L.rb.gdp_total_pct)),stp=niceStep(top/4),ymax=Math.ceil(top/stp)*stp;
+  // the plot ends a dot's radius short of the safe area, so that M's dot at the axis's end stays inside
+  const l=cx0+44,b=cy1-30,Xs=M=>l+M/ax*(cx1-8-l),Ys=v=>b-Math.min(v,ymax)/ymax*(b-cy0);
+  g.strokeStyle=COL.rule;g.lineWidth=1;g.beginPath();g.moveTo(l,b+.5);g.lineTo(cx1,b+.5);g.stroke();
+  TIER.forEach(t=>{if(t<=ymax){g.strokeStyle=COL.ink2;g.beginPath();g.moveTo(l,Ys(t)+.5);g.lineTo(cx1,Ys(t)+.5);g.stroke();T(`${t}%`,l-8,Ys(t)+7,18,{col:COL.ink2,al:'right'})}});
+  [0,ax/2,ax].forEach(v=>T(v?'$'+(+v.toFixed(1))+'T':'$0',Math.min(Xs(v),cx1-2),b+24,18,{col:COL.ink2,al:v===ax?'right':v?'center':'left'}));
+  const path=(a,c,w)=>{g.strokeStyle=c;g.lineWidth=w;g.lineJoin='round';g.beginPath();a.forEach((d,i)=>{const x=Xs(d[0]),y=Ys(d[1]);i?g.lineTo(x,y):g.moveTo(x,y)});g.stroke()};
+  g.beginPath();g.rect(l,cy0,cx1-l,b-cy0);g.clip();path(L.CP,COL.grey,3);path(L.CY,COL.teal,4);g.restore();g.save();
+  const dot=(v,c,r)=>{g.fillStyle=c;g.beginPath();g.arc(Xs(st.M),Ys(v),r,0,7);g.fill()};dot(L.rb.gdp_total_pct,COL.grey,6);dot(L.r.gdp_total_pct,COL.teal,8);
+  T('Loss, % of US GDP, by ecosystem size',cx0,cy0-12,18,{col:COL.ink2,max:cx1-cx0});
+  // the legend; with every parameter at the paper's baseline the two curves are one, so "Yours" alone
+  const ly=cy1+34;g.fillStyle=COL.teal;g.fillRect(cx0,ly-7,26,4);T('Yours',cx0+34,ly,18);
+  if(!C.every(c=>near(L.p[c.key],c.base))){g.fillStyle=COL.grey;g.fillRect(cx0+110,ly-7,26,4);T("Paper's baseline",cx0+144,ly,18,{col:COL.ink2})}
+ }else{
+  const rows=[['Yours',L.r,1]];[['high','High'],['baseline','Base'],['low','Low']].forEach(([k,lab])=>{const pp=k==='baseline'?BASE:(PR[k]?{...BASE,...PR[k]}:null);if(pp)rows.push([lab,CWModel.compute(pp,st.M,fx),0])});
+  const tot=rows.map(r=>CH.reduce((a,d)=>a+Math.max(0,r[1][d[2]]),0)),xmax=Math.max(...tot)*1.02;
+  const l=cx0+62,rr=cx1-78,band=(cy1-cy0)/rows.length,bh=Math.min(30,band*.55);
+  rows.forEach((row,i)=>{const yc=cy0+band*(i+.5);let x=l;T(row[0],l-10,yc+7,19,{wt:row[2]?600:400,col:row[2]?COL.ink:COL.ink2,al:'right'});
+   CH.forEach((d,j)=>{const v=Math.max(0,row[1][d[2]]),w=v/xmax*(rr-l);if(w<=0)return;g.fillStyle=COL.c[j];g.fillRect(x,yc-bh/2,Math.max(0,w-1.5),bh);x+=w});
+   T(fB(row[1].gdp_total_b),x+8,yc+7,19,{wt:row[2]?600:400,col:row[2]?COL.ink:COL.ink2})});
+  T(`Loss by channel at ${s.M}, $ per year`,cx0,cy0-12,18,{col:COL.ink2,max:cx1-cx0});
+  let lx=cx0;const ly=cy1+34;CH.forEach((d,j)=>{g.fillStyle=COL.c[j];g.fillRect(lx,ly-13,14,14);lx+=20+T(j===CH.length-1?'Multiplier':d[1],lx+20,ly,18,{col:COL.ink2})+14});
+ }
+ g.restore();
+ // foot: the address, right under the block (the disclaimer stays on the page and in the
+ // link card, not on the reader's image: David, 2026-12-21)
+ T('Try your own: '+SITE.replace(/^https?:\/\//,'').replace(/\/$/,''),X0,Math.max(...boxes.map(b=>b.y1))+44,22,{wt:600,col:COL.teal,max:X1-X0});
+ // centre the block in the safe area
+ const dy=Math.round((Y0+Y1)/2-(Math.min(...boxes.map(b=>b.y0))+Math.max(...boxes.map(b=>b.y1)))/2);
+ const cv=document.createElement('canvas');cv.width=W;cv.height=H;const g2=cv.getContext('2d');
+ g2.fillStyle=COL.bg;g2.fillRect(0,0,W,H);g2.drawImage(sc,0,dy);boxes.forEach(b=>{b.y0+=dy;b.y1+=dy});
+ const blob=await new Promise(res=>cv.toBlob(res,'image/png'));
+ const name=s.base?'crypto-winter-paper-baseline.png':`crypto-winter-scenario-${String(s.d).replace('%','pct')}-at-${s.M.replace(/[$]/g,'')}`.replace(/[^A-Za-z0-9.-]+/g,'-')+'.png';
+ return {cv,blob,name,boxes,texts,nums:{loss,pct,cr:s.cr.map(fT),paper:[fB(PAPER.base.gdp_total_b),fP(PAPER.base.gdp_total_pct),fM(fx.M0),...crP.map(fT)]}};
+}
+// On a phone, the share sheet with the file (iOS: "Save Image"); else a download.
+$('#dlimg').addEventListener('click',async()=>{
+ const msg=$('#copymsg');
+ try{const {blob,name}=await shareImage();const f=new File([blob],name,{type:'image/png'});
+  if(matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.share&&navigator.canShare({files:[f]})){
+   try{await navigator.share({files:[f],title:spec.share.title});closeSh();return}catch(e){if(e&&e.name==='AbortError')return}}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),5000);msg.textContent='Image downloaded.'}
+ catch(e){msg.textContent='The image could not be made.'}
+});
+
+// The Share button (David, 2026-12-21). On the phone it opens a bottom sheet, a modal dialog
+// with a backdrop, a title and a close button, focus kept inside it; on a wide screen, a menu
+// under the button (arrow keys, Home, End; Escape, Tab or a click outside close it). Either way
+// focus goes back to the button on close. "Share link…" is the system's share sheet, shown
+// only where the browser has one; Post on X and Share link… close it, the copies and the
+// image confirm inside it.
+const SH={btn:$('#share'),m:$('#shm'),p:$('#shp'),l:$('#shl')};
+const shItems=()=>[...SH.l.querySelectorAll('.sho')].filter(b=>!b.hidden);
+if(typeof navigator.share==='function')$('#shlink').hidden=false;
+let shOpen=false;
+function shRoles(){
+ const ph=PH.matches,set=(e,a,v)=>v==null?e.removeAttribute(a):e.setAttribute(a,v);
+ set(SH.btn,'aria-haspopup',ph?'dialog':'menu');set(SH.btn,'aria-controls',ph?'shp':'shl');
+ set(SH.p,'role',ph?'dialog':null);set(SH.p,'aria-modal',ph?'true':null);set(SH.p,'aria-labelledby',ph?'sht':null);
+ set(SH.l,'role',ph?null:'menu');set(SH.l,'aria-label',ph?null:'Share this scenario');
+ SH.l.querySelectorAll('.sho').forEach(b=>{set(b,'role',ph?null:'menuitem');set(b,'tabindex',ph?null:'-1')});
+}
+function openSh(){
+ if(shOpen)return;shRoles();$('#copymsg').textContent='';$('#copyout').hidden=true;
+ SH.m.hidden=false;shOpen=true;SH.btn.setAttribute('aria-expanded','true');
+ if(PH.matches)document.documentElement.classList.add('shlock');
+ const f=shItems()[0];if(f)f.focus();
+}
+function closeSh(back=true){
+ if(!shOpen)return;SH.m.hidden=true;shOpen=false;SH.btn.setAttribute('aria-expanded','false');
+ document.documentElement.classList.remove('shlock');if(back)SH.btn.focus();
+}
+SH.btn.addEventListener('click',()=>{shOpen?closeSh():openSh()});
+$('#shb').addEventListener('click',()=>closeSh());
+$('#shx').addEventListener('click',()=>closeSh());
+document.addEventListener('pointerdown',e=>{if(shOpen&&!PH.matches&&!e.target.closest('.shw'))closeSh(false)});
+SH.p.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){e.preventDefault();e.stopPropagation();closeSh();return}
+ if(PH.matches){       // the sheet: Tab and Shift+Tab go round its controls
+  if(e.key!=='Tab')return;
+  const f=[...SH.p.querySelectorAll('button')].filter(x=>!x.hidden&&x.offsetParent!==null),i=f.indexOf(document.activeElement);
+  if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&(i<0||i===f.length-1)){e.preventDefault();f[0].focus()}
+  return}
+ const L=shItems(),i=L.indexOf(document.activeElement);
+ if(e.key==='Tab'){e.preventDefault();closeSh();return}
+ const j=e.key==='ArrowDown'?(i+1)%L.length:e.key==='ArrowUp'?(i-1+L.length)%L.length:e.key==='Home'?0:e.key==='End'?L.length-1:-1;
+ if(j>=0){e.preventDefault();L[j].focus()}
+});
+PH.addEventListener('change',()=>{closeSh(false);shRoles()});shRoles();
+$('#shlink').addEventListener('click',async()=>{
+ try{await navigator.share({title:spec.share.title,text:postText(),url:shareUrl()});closeSh()}
+ catch(e){if(!(e&&e.name==='AbortError'))$('#copymsg').textContent='Sharing did not work here; use Copy link.'}
+});
+
 const ro=new ResizeObserver(()=>draw());ro.observe(svg);
 render();
 // Track labels and the chart's M label are measured in px: lay them out again once the web fonts are in.
@@ -855,6 +1241,10 @@ window.CWPage=Object.freeze({
  hash:()=>toHash(),
  url:()=>shareUrl(),
  axis:()=>axNow(),
+ postText:()=>postText(),
+ postUrl:()=>postUrl(),
+ // the share image as a PNG data URL, with the text it carries and the glyph boxes drawn
+ shareImage:async()=>{const o=await shareImage();return {url:o.cv.toDataURL('image/png'),w:o.cv.width,h:o.cv.height,name:o.name,boxes:o.boxes,texts:o.texts,nums:o.nums}},
  set:o=>{o=o||{};if(typeof o.M==='number'&&isFinite(o.M)&&o.M>0)st.M=clamp(o.M,MS.min,MS.max);if(o.view==='chan'||o.view==='size')st.view=o.view;if(o.preset&&PKEYS.has(o.preset))applyPreset(st,o.preset);render()}
 });
 }
