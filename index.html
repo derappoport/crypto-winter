@@ -9,7 +9,7 @@
 <meta property="og:url" content="https://derappoport.github.io/crypto-winter/">
 <meta property="og:title" content="The Macroeconomic Effects of a Crypto Winter">
 <meta property="og:description" content="A 70% fall in crypto prices from the October 2025 peak would cost US output $76bn per year, 0.25% of GDP. The loss reaches 1% of GDP if the ecosystem grows to about $17T, 4x the peak, and 2% at about $33T. Try your own assumptions.">
-<meta property="og:image" content="https://derappoport.github.io/crypto-winter/og.png?v=c0450023">
+<meta property="og:image" content="https://derappoport.github.io/crypto-winter/og.png?v=4bec8843">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="The Macroeconomic Effects of a Crypto Winter">
 <meta name="twitter:description" content="A 70% fall in crypto prices from the October 2025 peak would cost US output $76bn per year, 0.25% of GDP. The loss reaches 1% of GDP if the ecosystem grows to about $17T, 4x the peak, and 2% at about $33T. Try your own assumptions.">
-<meta name="twitter:image" content="https://derappoport.github.io/crypto-winter/og.png?v=c0450023">
+<meta name="twitter:image" content="https://derappoport.github.io/crypto-winter/og.png?v=4bec8843">
 <meta name="twitter:image:alt" content="The Macroeconomic Effects of a Crypto Winter, by Francesco Bianchi, Guillermo Ordoñez and David E. Rappoport. A 70% fall in crypto prices from the October 2025 peak costs US output $76bn per year, 0.25% of GDP. A chart of the loss against the size of the crypto ecosystem shows it reaching 1% of GDP at about $17T and 2% at about $33T.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -65,12 +65,16 @@ h2{font-size:22px}h3{font-size:20px}
 .legend li{display:flex;align-items:center;gap:6px}
 .key{display:inline-block;width:18px;height:0;border-top:2.5px solid var(--teal);border-radius:2px}
 .key.p{border-color:var(--grey);border-top-width:2px}.key.t{border-color:var(--ink2);border-top-width:1px}
+.key.r{height:8px;border:0;background:var(--tealw);border-radius:3px}
 .sw{display:inline-block;width:11px;height:11px;border-radius:2px}
-.fig{position:relative;flex:none;height:max(300px,calc(100vh - 483px));height:max(300px,calc(100dvh - 483px));margin-top:4px;touch-action:pan-y}
+.fig{position:relative;flex:none;height:max(300px,calc(100vh - 509px));height:max(300px,calc(100dvh - 509px));margin-top:4px;touch-action:pan-y}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .gl{stroke:var(--grid);stroke-width:1}.ax{stroke:var(--rule);stroke-width:1}
 .yt,.xt,.tl,.rl{fill:var(--ink2);font-size:13px}.yt{text-anchor:end}.xt{text-anchor:middle}.rl{text-anchor:end;fill:var(--ink)}
-.rl.y{font-weight:600}
+.rl.y{font-weight:600}.rl .rs{font-weight:400}
+.pgl{fill:var(--ink2);font-size:12px;paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+/* the paper's range on a tier line, from the High crossing to the Low crossing, as the sliders' range bands */
+.prg{fill:var(--tealw)}
 .tier{stroke:var(--ink2);stroke-width:1}
 .cp,.cy{fill:none;stroke-linejoin:round;stroke-linecap:round}.cp{stroke:var(--grey);stroke-width:2}.cy{stroke:var(--teal);stroke-width:2.5}
 .cd,.dy{fill:var(--teal);stroke:var(--bg);stroke-width:2}.dp{fill:var(--grey);stroke:var(--bg);stroke-width:2}
@@ -94,6 +98,8 @@ h2{font-size:22px}h3{font-size:20px}
 .val{display:block;font-size:26px;font-weight:600;line-height:1.15;margin-top:2px}
 .val.big{font-size:clamp(28px,2.6vw,36px)}
 .mini{display:none;margin:8px 0 0;font-size:16px;line-height:1.4}.mini b{font-weight:600}
+/* one caption per view, the question it answers (David, 2026-12-22) */
+.cap{margin:0 0 6px;font-size:15px;font-weight:600;line-height:1.35}
 .nchg{margin-left:auto;font-size:13px;font-weight:600;color:var(--teal);white-space:nowrap}
 .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 /* Share (David, 2026-12-21): one button at the right end of the pinned row; a menu under it on
@@ -239,7 +245,10 @@ pre{white-space:pre-wrap;font-size:13px;background:var(--soft);padding:12px;bord
  .sho{min-height:50px;padding:10px 4px;border-bottom:1px solid var(--grid);border-radius:0;font-size:16px}
  #copymsg{margin:8px 4px 0}
  html.shlock{overflow:hidden}
- .mini{display:block;margin:6px 0 0;font-size:14px;line-height:1.35}
+ /* the caption takes the summary line's place (David, 2026-12-22): the line's numbers are on the
+    chart in each view, and it stays, read by screen readers only */
+ .mini{display:block;position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0;font-size:14px}
+ .cap{margin:6px 0 0;font-size:14px;font-weight:500;line-height:1.35}
  .legend{display:flex;flex-wrap:nowrap;overflow:hidden;white-space:nowrap;gap:2px 10px;font-size:12px;line-height:16px;margin-top:4px}
  .fig{flex:none;height:max(170px,23vh);height:max(170px,23svh);min-height:0;margin-top:2px}
  .decw,.xlab,.res,.long{display:none}
@@ -302,6 +311,7 @@ pre{white-space:pre-wrap;font-size:13px;background:var(--soft);padding:12px;bord
     <div><span class="lab" id="cxL2"></span><span class="val" id="cx2"></span><span class="s2" id="cxP2"></span></div>
    </div></div>
   </div>
+  <p class="cap" id="cap"></p>
   <ul class="legend" id="legend"></ul>
   <div class="fig" id="fig"><svg id="svg" role="img"></svg><div class="tip" id="tip" hidden></div></div>
   <p class="xlab" id="xlab"></p>
@@ -354,7 +364,7 @@ pre{white-space:pre-wrap;font-size:13px;background:var(--soft);padding:12px;bord
  </div>
 </div></section>
 
-<script id="spec" type="application/json">{"vintage":"2026-12-21","fixed":{"M0":4.312,"sc_factor":0.9325139146567718,"gdp_T":30.861,"tau":0.21,"s_hh":0.3422,"s_biz":0.4362,"delta_22":0.773,"M22":3.029,"M18":0.831,"hc_to_25":0.9786821705426356,"t1_pct":1.0,"t2_pct":2.0,"mpc_bins":[0.233,0.068,0.037,0.0275],"share_bins":[0.0542,0.0594,0.0482,0.8382],"lambda":0.06,"u25":0.4512008431195423},"controls":[{"key":"delta","group":"scenario","sym":"δ","label":"Crypto price decline","note":"Drawdowns of past winters","base":0.7,"lo":null,"hi":null,"min":0.1,"max":0.99,"step":0.01,"fmt":{"scale":100,"pre":"","suf":"%","dec":0},"marks":[{"v":0.5,"label":"Table F.1"},{"v":0.773,"label":"2021-22 drawdown"},{"v":0.841,"label":"2017-18 drawdown"},{"v":0.9,"label":"Table F.1"}]},{"key":"mpc","group":"consumption","sym":"MPC","label":"MPC out of crypto wealth","note":"Estimates in the literature","base":0.032,"lo":0.02,"hi":0.12,"min":0.0,"max":0.25,"step":0.001,"fmt":{"scale":100,"pre":"","suf":"¢","dec":1},"marks":[{"v":0.04150170000000001,"label":"Het. MPC"},{"v":0.0707685414091471,"label":"Mass diffusion"}]},{"key":"s_us","group":"consumption","sym":"s<sub>US<\/sub>","label":"US household share of crypto","note":"Industry estimates of US holdings","base":0.35,"lo":0.25,"hi":0.45,"min":0.05,"max":0.8,"step":0.01,"fmt":{"scale":100,"pre":"","suf":"%","dec":0},"marks":[]},{"key":"di_vc22","group":"investment","sym":"ΔI<sub>VC,22<\/sub>","label":"US share of global VC decline ($B)","note":"Global VC fall, 2021–22, scaled to US firms net of mining","base":7.425392422381209,"lo":3.7126962111906043,"hi":8.66295782611141,"min":0.0,"max":20.0,"step":0.01,"fmt":{"scale":1,"pre":"$","suf":"B","dec":2},"marks":[]},{"key":"beta_vc","group":"investment","sym":"β<sub>VC<\/sub>","label":"Venture-funding elasticity","note":"Regression of venture funding on market cap and VC funding decline in last two winters","base":0.8,"lo":0.68,"hi":1.2,"min":0.2,"max":2.0,"step":0.01,"fmt":{"scale":1,"pre":"","suf":"","dec":2},"marks":[]},{"key":"di_hc22","group":"investment","sym":"ΔI<sub>HC,22<\/sub>","label":"Holding-firm decline ($B)","note":"Miners' 10-K capital spending, scaled to the US industry","base":1.781,"lo":1.6,"hi":2.0,"min":0.0,"max":5.0,"step":0.01,"fmt":{"scale":1,"pre":"$","suf":"B","dec":2},"marks":[]},{"key":"beta_hc","group":"investment","sym":"β<sub>HC<\/sub>","label":"Holding-firm elasticity","note":"Miners' capex decline in last two winters and Regression of miners' capex on market cap","base":1.15,"lo":1.0,"hi":1.3,"min":0.2,"max":2.0,"step":0.01,"fmt":{"scale":1,"pre":"","suf":"","dec":2},"marks":[]},{"key":"a_direct","group":"banks","sym":"a<sup>direct<\/sup>","label":"Direct bank crypto exposure","note":"Bank filings and Basel Committee data","base":5.0,"lo":1.0,"hi":15.0,"min":0.0,"max":40.0,"step":0.1,"fmt":{"scale":1,"pre":"$","suf":"B","dec":1},"marks":[]},{"key":"a_lending","group":"banks","sym":"a<sup>lending<\/sup>","label":"Crypto-exposed bank lending","note":"Bank filings and Basel Committee data","base":5.0,"lo":1.0,"hi":12.0,"min":0.0,"max":40.0,"step":0.1,"fmt":{"scale":1,"pre":"$","suf":"B","dec":1},"marks":[]},{"key":"a_deposits","group":"banks","sym":"a<sup>deposits<\/sup>","label":"Crypto-firm bank deposits","note":"Bank disclosures, 2021, scaled to 2025","base":62.5,"lo":45.0,"hi":80.0,"min":0.0,"max":200.0,"step":0.5,"fmt":{"scale":1,"pre":"$","suf":"B","dec":1},"marks":[]},{"key":"el","group":"banks","sym":"ΔEL","label":"Expected-loss rise","note":"Loss rates on oil loans, 2014–16","base":0.1,"lo":0.05,"hi":0.2,"min":0.0,"max":0.5,"step":0.005,"fmt":{"scale":100,"pre":"","suf":"%","dec":1},"marks":[]},{"key":"dr","group":"banks","sym":"Δr","label":"Replacement funding spread","note":"Market funding rates","base":0.0385,"lo":0.0325,"hi":0.044,"min":0.0,"max":0.08,"step":0.0005,"fmt":{"scale":100,"pre":"","suf":"%","dec":2},"marks":[]},{"key":"phi","group":"banks","sym":"φ","label":"Deposit-loss passthrough","note":"Deposit outflows of 2022","base":0.5,"lo":0.3,"hi":0.7,"min":0.0,"max":1.0,"step":0.01,"fmt":{"scale":1,"pre":"","suf":"","dec":2},"marks":[{"v":0.0,"label":"Fed support"}]},{"key":"m","group":"credit","sym":"m","label":"Bank lending multiplier","note":"Reciprocal of bank capital ratio","base":7.5,"lo":6.0,"hi":9.0,"min":1.0,"max":20.0,"step":0.1,"fmt":{"scale":1,"pre":"","suf":"×","dec":1},"marks":[]},{"key":"eps_il","group":"credit","sym":"ε<sub>I,L<\/sub>","label":"Marginal propensity to invest out of bank loans","note":"Estimates in the literature","base":0.38221358397355765,"lo":0.21000000000000002,"hi":0.5047114566410578,"min":0.0,"max":1.0,"step":0.01,"fmt":{"scale":1,"pre":"","suf":"","dec":2},"marks":[]},{"key":"eps_cl","group":"credit","sym":"ε<sub>C,L<\/sub>","label":"Marginal propensity to consume out of bank loans","note":"Estimates in the literature, aggregate bank data and Survey of Consumer Finances, 2022","base":0.2959132023951505,"lo":0.25120024212413117,"hi":0.34293279306792834,"min":0.0,"max":1.0,"step":0.01,"fmt":{"scale":1,"pre":"","suf":"","dec":2},"marks":[]},{"key":"beta_k","group":"credit","sym":"β<sub>K<\/sub>","label":"Exposure elasticity to M","note":"Estimated on exposure panels","base":1.2,"lo":1.0,"hi":1.6,"min":0.5,"max":2.5,"step":0.01,"fmt":{"scale":1,"pre":"","suf":"","dec":2},"marks":[]},{"key":"mu","group":"multiplier","sym":"μ","label":"Multiplier, no policy response","note":"Estimates in the literature","base":1.5,"lo":1.0,"hi":2.0,"min":0.5,"max":3.0,"step":0.01,"fmt":{"scale":1,"pre":"","suf":"","dec":2},"marks":[]}],"M":{"base":4.312,"min":0.5,"max":100.0,"axis":40.0,"marks":[{"v":0.831,"label":"2017-18 peak"},{"v":3.029,"label":"2021-22 peak"},{"v":4.312,"label":"October 2025 peak"}]},"ownership":{"base":0.8382,"min":0.3,"max":1.0,"step":0.01,"marks":[{"v":0.5,"label":"Mass diffusion"}]},"presets":{"baseline":{"delta":0.7,"mpc":0.032,"s_us":0.35,"di_vc22":7.425392422381209,"beta_vc":0.8,"di_hc22":1.781,"beta_hc":1.15,"a_direct":5.0,"a_lending":5.0,"a_deposits":62.5,"el":0.1,"dr":0.0385,"phi":0.5,"m":7.5,"eps_il":0.38221358397355765,"eps_cl":0.2959132023951505,"beta_k":1.2,"mu":1.5},"low":{"delta":0.7,"mpc":0.032,"s_us":0.25,"di_vc22":3.7126962111906043,"beta_vc":0.68,"di_hc22":1.6,"beta_hc":1.0,"a_direct":1.0,"a_lending":1.0,"a_deposits":45.0,"el":0.05,"dr":0.0325,"phi":0.3,"m":6.0,"eps_il":0.21000000000000002,"eps_cl":0.25120024212413117,"beta_k":1.2,"mu":1.0},"high":{"delta":0.7,"mpc":0.032,"s_us":0.45,"di_vc22":8.66295782611141,"beta_vc":1.2,"di_hc22":2.0,"beta_hc":1.3,"a_direct":15.0,"a_lending":12.0,"a_deposits":80.0,"el":0.2,"dr":0.044,"phi":0.7,"m":9.0,"eps_il":0.5047114566410578,"eps_cl":0.34293279306792834,"beta_k":1.2,"mu":2.0},"fed":{"phi":0.0},"het":{"mpc":0.04150170000000001},"mass":{"mpc":0.0707685414091471}},"paper":{"base":{"market_cap_T":4.312,"wealth_base_T":4.021,"scale":1.0,"phi":0.5,"scenario":"baseline","mpc":0.032,"m":7.5,"S_M":1.0,"wealth_loss_T":0.9851449999999998,"dc1_b":31.524639999999998,"dc_direct_b":31.524639999999998,"di1_b":11.164284713049954,"di1_vc_b":8.767620326953177,"di1_hc_b":2.396664386096777,"vc_loss_b":11.164284713049954,"gdp_c1_b":47.28695999999999,"gdp_ch1_b":47.28695999999999,"gdp_i1_b":16.74642706957493,"bank_cap_loss_b":4.11046875,"cap_direct_b":2.765,"cap_lending_b":0.395,"cap_funding_b":0.9504687500000001,"credit_contraction_b":30.828515624999998,"dc2_b":3.1217416689762145,"di2_b":5.139778381777729,"gdp_c2_b":4.682612503464322,"gdp_i2_b":7.709667572666594,"gdp_ch2a_b":12.392280076130916,"direct_shock_b":50.950444763803894,"gdp_ch3_wedge_b":25.47522238190195,"gdp_total_b":76.42566714570584,"gdp_total_pct":0.24764481755518564,"us_gdp_b":30861.0,"t1":false,"t2":false},"low":{"gdp_total_b":29.69117090514465,"gdp_total_pct":0.09620936102247059},"high":{"gdp_total_b":184.86997649278717,"gdp_total_pct":0.5990407844619007},"fed":{"gdp_total_b":73.56018496593984,"gdp_total_pct":0.23835969335387652},"crossings":{"baseline":[17.058357501029967,33.44664766788482],"fed":[17.91114661693573,35.31688349246978],"het":[14.503306174278258,28.556660199165336],"mass":[9.899868655204775,19.629931759834285]},"crossing_cols":[{"id":"baseline","label":"Baseline","phi":0.5,"mpc":0.032},{"id":"fed","label":"Fed Supp.","phi":0.0,"mpc":0.032},{"id":"het","label":"Het. MPC","phi":0.5,"mpc":0.04150170000000001},{"id":"mass","label":"Mass Diff.","phi":0.5,"mpc":0.0707685414091471}]},"share":{"site":"https://derappoport.github.io/crypto-winter/","paper":"https://drive.google.com/file/d/1ZNSzbz6vh37FuteVG_s_y07t_lC5OxU8/view?usp=drive_link","title":"The Macroeconomic Effects of a Crypto Winter","authors":"Francesco Bianchi, Guillermo Ordoñez and David E. Rappoport","disclaimer":"The views expressed are the authors' and do not necessarily represent those of the Federal Reserve Board or the Federal Reserve System.","description":"A 70% fall in crypto prices from the October 2025 peak would cost US output $76bn per year, 0.25% of GDP. The loss reaches 1% of GDP if the ecosystem grows to about $17T, 4x the peak, and 2% at about $33T. Try your own assumptions.","image":"https://derappoport.github.io/crypto-winter/og.png","image_w":1200,"image_h":630,"image_alt":"The Macroeconomic Effects of a Crypto Winter, by Francesco Bianchi, Guillermo Ordoñez and David E. Rappoport. A 70% fall in crypto prices from the October 2025 peak costs US output $76bn per year, 0.25% of GDP. A chart of the loss against the size of the crypto ecosystem shows it reaching 1% of GDP at about $17T and 2% at about $33T."}}</script>
+<script id="spec" type="application/json">{"vintage":"2026-12-22","fixed":{"M0":4.312,"sc_factor":0.9325139146567718,"gdp_T":30.861,"tau":0.21,"s_hh":0.3422,"s_biz":0.4362,"delta_22":0.773,"M22":3.029,"M18":0.831,"hc_to_25":0.9786821705426356,"t1_pct":1.0,"t2_pct":2.0,"mpc_bins":[0.233,0.068,0.037,0.0275],"share_bins":[0.0542,0.0594,0.0482,0.8382],"lambda":0.06,"u25":0.4512008431195423},"controls":[{"key":"delta","group":"scenario","sym":"δ","label":"Crypto price decline","note":"Drawdowns of past winters","base":0.7,"lo":null,"hi":null,"min":0.1,"max":0.99,"step":0.01,"fmt":{"scale":100,"pre":"","suf":"%","dec":0},"marks":[{"v":0.5,"label":"Table F.1"},{"v":0.773,"label":"2021-22 drawdown"},{"v":0.841,"label":"2017-18 drawdown"},{"v":0.9,"label":"Table F.1"}]},{"key":"mpc","group":"consumption","sym":"MPC","label":"MPC out of crypto wealth","note":"Estimates in the literature","base":0.032,"lo":0.02,"hi":0.12,"min":0.0,"max":0.25,"step":0.001,"fmt":{"scale":100,"pre":"","suf":"¢","dec":1},"marks":[{"v":0.04150170000000001,"label":"Het. MPC"},{"v":0.0707685414091471,"label":"Mass diffusion"}]},{"key":"s_us","group":"consumption","sym":"s<sub>US<\/sub>","label":"US household share of crypto","note":"Industry estimates of US holdings","base":0.35,"lo":0.25,"hi":0.45,"min":0.05,"max":0.8,"step":0.01,"fmt":{"scale":100,"pre":"","suf":"%","dec":0},"marks":[]},{"key":"di_vc22","group":"investment","sym":"ΔI<sub>VC,22<\/sub>","label":"US share of global VC decline ($B)","note":"Global VC fall, 2021–22, scaled to US firms net of mining","base":7.425392422381209,"lo":3.7126962111906043,"hi":8.66295782611141,"min":0.0,"max":20.0,"step":0.01,"fmt":{"scale":1,"pre":"$","suf":"B","dec":2},"marks":[]},{"key":"beta_vc","group":"investment","sym":"β<sub>VC<\/sub>","label":"Venture-funding elasticity","note":"Regression of venture funding on market cap and VC funding decline in last two winters","base":0.8,"lo":0.68,"hi":1.2,"min":0.2,"max":2.0,"step":0.01,"fmt":{"scale":1,"pre":"","suf":"","dec":2},"marks":[]},{"key":"di_hc22","group":"investment","sym":"ΔI<sub>HC,22<\/sub>","label":"Holding-firm decline ($B)","note":"Miners' 10-K capital spending, scaled to the US industry","base":1.781,"lo":1.6,"hi":2.0,"min":0.0,"max":5.0,"step":0.01,"fmt":{"scale":1,"pre":"$","suf":"B","dec":2},"marks":[]},{"key":"beta_hc","group":"investment","sym":"β<sub>HC<\/sub>","label":"Holding-firm elasticity","note":"Miners' capex decline in last two winters and Regression of miners' capex on market cap","base":1.15,"lo":1.0,"hi":1.3,"min":0.2,"max":2.0,"step":0.01,"fmt":{"scale":1,"pre":"","suf":"","dec":2},"marks":[]},{"key":"a_direct","group":"banks","sym":"a<sup>direct<\/sup>","label":"Direct bank crypto exposure","note":"Bank filings and Basel Committee data","base":5.0,"lo":1.0,"hi":15.0,"min":0.0,"max":40.0,"step":0.1,"fmt":{"scale":1,"pre":"$","suf":"B","dec":1},"marks":[]},{"key":"a_lending","group":"banks","sym":"a<sup>lending<\/sup>","label":"Crypto-exposed bank lending","note":"Bank filings and Basel Committee data","base":5.0,"lo":1.0,"hi":12.0,"min":0.0,"max":40.0,"step":0.1,"fmt":{"scale":1,"pre":"$","suf":"B","dec":1},"marks":[]},{"key":"a_deposits","group":"banks","sym":"a<sup>deposits<\/sup>","label":"Crypto-firm bank deposits","note":"Bank disclosures, 2021, scaled to 2025","base":62.5,"lo":45.0,"hi":80.0,"min":0.0,"max":200.0,"step":0.5,"fmt":{"scale":1,"pre":"$","suf":"B","dec":1},"marks":[]},{"key":"el","group":"banks","sym":"ΔEL","label":"Expected-loss rise","note":"Loss rates on oil loans, 2014–16","base":0.1,"lo":0.05,"hi":0.2,"min":0.0,"max":0.5,"step":0.005,"fmt":{"scale":100,"pre":"","suf":"%","dec":1},"marks":[]},{"key":"dr","group":"banks","sym":"Δr","label":"Replacement funding spread","note":"Market funding rates","base":0.0385,"lo":0.0325,"hi":0.044,"min":0.0,"max":0.08,"step":0.0005,"fmt":{"scale":100,"pre":"","suf":"%","dec":2},"marks":[]},{"key":"phi","group":"banks","sym":"φ","label":"Deposit-loss passthrough","note":"Deposit outflows of 2022","base":0.5,"lo":0.3,"hi":0.7,"min":0.0,"max":1.0,"step":0.01,"fmt":{"scale":1,"pre":"","suf":"","dec":2},"marks":[{"v":0.0,"label":"Fed support"}]},{"key":"m","group":"credit","sym":"m","label":"Bank lending multiplier","note":"Reciprocal of bank capital ratio","base":7.5,"lo":6.0,"hi":9.0,"min":1.0,"max":20.0,"step":0.1,"fmt":{"scale":1,"pre":"","suf":"×","dec":1},"marks":[]},{"key":"eps_il","group":"credit","sym":"ε<sub>I,L<\/sub>","label":"Marginal propensity to invest out of bank loans","note":"Estimates in the literature","base":0.38221358397355765,"lo":0.21000000000000002,"hi":0.5047114566410578,"min":0.0,"max":1.0,"step":0.01,"fmt":{"scale":1,"pre":"","suf":"","dec":2},"marks":[]},{"key":"eps_cl","group":"credit","sym":"ε<sub>C,L<\/sub>","label":"Marginal propensity to consume out of bank loans","note":"Estimates in the literature, aggregate bank data and Survey of Consumer Finances, 2022","base":0.2959132023951505,"lo":0.25120024212413117,"hi":0.34293279306792834,"min":0.0,"max":1.0,"step":0.01,"fmt":{"scale":1,"pre":"","suf":"","dec":2},"marks":[]},{"key":"beta_k","group":"credit","sym":"β<sub>K<\/sub>","label":"Exposure elasticity to M","note":"Estimated on exposure panels","base":1.2,"lo":1.0,"hi":1.6,"min":0.5,"max":2.5,"step":0.01,"fmt":{"scale":1,"pre":"","suf":"","dec":2},"marks":[]},{"key":"mu","group":"multiplier","sym":"μ","label":"Multiplier, no policy response","note":"Estimates in the literature","base":1.5,"lo":1.0,"hi":2.0,"min":0.5,"max":3.0,"step":0.01,"fmt":{"scale":1,"pre":"","suf":"","dec":2},"marks":[]}],"M":{"base":4.312,"min":0.5,"max":100.0,"axis":40.0,"marks":[{"v":0.831,"label":"2017-18 peak"},{"v":3.029,"label":"2021-22 peak"},{"v":4.312,"label":"October 2025 peak"}]},"ownership":{"base":0.8382,"min":0.3,"max":1.0,"step":0.01,"marks":[{"v":0.5,"label":"Mass diffusion"}]},"presets":{"baseline":{"delta":0.7,"mpc":0.032,"s_us":0.35,"di_vc22":7.425392422381209,"beta_vc":0.8,"di_hc22":1.781,"beta_hc":1.15,"a_direct":5.0,"a_lending":5.0,"a_deposits":62.5,"el":0.1,"dr":0.0385,"phi":0.5,"m":7.5,"eps_il":0.38221358397355765,"eps_cl":0.2959132023951505,"beta_k":1.2,"mu":1.5},"low":{"delta":0.7,"mpc":0.032,"s_us":0.25,"di_vc22":3.7126962111906043,"beta_vc":0.68,"di_hc22":1.6,"beta_hc":1.0,"a_direct":1.0,"a_lending":1.0,"a_deposits":45.0,"el":0.05,"dr":0.0325,"phi":0.3,"m":6.0,"eps_il":0.21000000000000002,"eps_cl":0.25120024212413117,"beta_k":1.2,"mu":1.0},"high":{"delta":0.7,"mpc":0.032,"s_us":0.45,"di_vc22":8.66295782611141,"beta_vc":1.2,"di_hc22":2.0,"beta_hc":1.3,"a_direct":15.0,"a_lending":12.0,"a_deposits":80.0,"el":0.2,"dr":0.044,"phi":0.7,"m":9.0,"eps_il":0.5047114566410578,"eps_cl":0.34293279306792834,"beta_k":1.2,"mu":2.0},"fed":{"phi":0.0},"het":{"mpc":0.04150170000000001},"mass":{"mpc":0.0707685414091471}},"paper":{"base":{"market_cap_T":4.312,"wealth_base_T":4.021,"scale":1.0,"phi":0.5,"scenario":"baseline","mpc":0.032,"m":7.5,"S_M":1.0,"wealth_loss_T":0.9851449999999998,"dc1_b":31.524639999999998,"dc_direct_b":31.524639999999998,"di1_b":11.164284713049954,"di1_vc_b":8.767620326953177,"di1_hc_b":2.396664386096777,"vc_loss_b":11.164284713049954,"gdp_c1_b":47.28695999999999,"gdp_ch1_b":47.28695999999999,"gdp_i1_b":16.74642706957493,"bank_cap_loss_b":4.11046875,"cap_direct_b":2.765,"cap_lending_b":0.395,"cap_funding_b":0.9504687500000001,"credit_contraction_b":30.828515624999998,"dc2_b":3.1217416689762145,"di2_b":5.139778381777729,"gdp_c2_b":4.682612503464322,"gdp_i2_b":7.709667572666594,"gdp_ch2a_b":12.392280076130916,"direct_shock_b":50.950444763803894,"gdp_ch3_wedge_b":25.47522238190195,"gdp_total_b":76.42566714570584,"gdp_total_pct":0.24764481755518564,"us_gdp_b":30861.0,"t1":false,"t2":false},"low":{"gdp_total_b":29.69117090514465,"gdp_total_pct":0.09620936102247059},"high":{"gdp_total_b":184.86997649278717,"gdp_total_pct":0.5990407844619007},"fed":{"gdp_total_b":73.56018496593984,"gdp_total_pct":0.23835969335387652},"crossings":{"baseline":[17.058357501029967,33.44664766788482],"fed":[17.91114661693573,35.31688349246978],"het":[14.503306174278258,28.556660199165336],"mass":[9.899868655204775,19.629931759834285]},"crossing_cols":[{"id":"baseline","label":"Baseline","phi":0.5,"mpc":0.032},{"id":"fed","label":"Fed Supp.","phi":0.0,"mpc":0.032},{"id":"het","label":"Het. MPC","phi":0.5,"mpc":0.04150170000000001},{"id":"mass","label":"Mass Diff.","phi":0.5,"mpc":0.0707685414091471}]},"share":{"site":"https://derappoport.github.io/crypto-winter/","paper":"https://drive.google.com/file/d/1ZNSzbz6vh37FuteVG_s_y07t_lC5OxU8/view?usp=drive_link","title":"The Macroeconomic Effects of a Crypto Winter","authors":"Francesco Bianchi, Guillermo Ordoñez and David E. Rappoport","disclaimer":"The views expressed are the authors' and do not necessarily represent those of the Federal Reserve Board or the Federal Reserve System.","description":"A 70% fall in crypto prices from the October 2025 peak would cost US output $76bn per year, 0.25% of GDP. The loss reaches 1% of GDP if the ecosystem grows to about $17T, 4x the peak, and 2% at about $33T. Try your own assumptions.","image":"https://derappoport.github.io/crypto-winter/og.png","image_w":1200,"image_h":630,"image_alt":"The Macroeconomic Effects of a Crypto Winter, by Francesco Bianchi, Guillermo Ordoñez and David E. Rappoport. A 70% fall in crypto prices from the October 2025 peak costs US output $76bn per year, 0.25% of GDP. A chart of the loss against the size of the crypto ecosystem shows it reaching 1% of GDP at about $17T and 2% at about $33T."}}</script>
 <script>//
 // model.js — the crypto-winter assembly for the calibration dashboard.
 //
@@ -612,6 +622,12 @@ const DS=['Wealth → consumption','Wealth → investment','Credit → consumpti
 // ceiling above M. During a drag on the chart or the slider the axis holds still.
 const niceStep=x=>{const e=Math.pow(10,Math.floor(Math.log10(x))),f=x/e;return (f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*e};
 const AX=MS.axis||MS.max;
+const PEAK=((MS.marks||[]).find(m=>Math.abs(m.v-fx.M0)<1e-9)||{label:''}).label;
+// The paper's Low, Baseline and High (Table 4) always at M_0, whatever M is (David, 2026-12-22)
+const paperRows=()=>[['high','High'],['baseline','Baseline'],['low','Low']].map(([k,lab])=>{const p=k==='baseline'?BASE:(PR[k]?{...BASE,...PR[k]}:null);
+ return p?[lab,CWModel.compute(p,fx.M0,fx),0]:null}).filter(Boolean);
+// The paper's range on each tier line: where its High and its Low calibrations cross it, once
+const RANGE=TIER.map(t=>{const c=k=>PR[k]?CWModel.crossing({...BASE,...PR[k]},t,fx,MS.max):null;return {hi:c('high'),lo:c('low')}});
 const axFor=M=>{if(M<=AX)return AX;const s=niceStep(M/8);return Math.ceil(M/s-1e-9)*s};
 let axLock=0;
 const axNow=()=>axLock||axFor(st.M);
@@ -886,13 +902,16 @@ function render(){
  $('#decLab').textContent=`Where the loss comes from at ${fM(st.M)}, $B per year`;
  const vals=CH.map(d=>[r[d[2]],rb[d[2]]]),mx=Math.max(...vals.flat(),1e-9);
  $('#dec').innerHTML=CH.map((d,i)=>`<span title="${esc(d[0])}"><span class="sym">${d[1]}</span> ${DS[i]}</span><span class="bar" title="Yours ${esc(fB(vals[i][0]))}; paper ${esc(fB(vals[i][1]))}"><i style="width:${(100*Math.max(0,vals[i][0])/mx).toFixed(2)}%"></i><b style="left:${(100*Math.max(0,vals[i][1])/mx).toFixed(2)}%"></b></span><span class="v">${esc(fB(vals[i][0]))}</span>`).join('')+`<span class="t">Total</span><span></span><span class="v t">${esc(fB(r.gdp_total_b))}</span>`;
- const size=st.view==='size';
+ const size=st.view==='size',dl=+(p.delta*100).toFixed(1)+'%';
+ $('#cap').textContent=size?`How large crypto must grow before a ${dl} crash costs ${TIER[0]}% or ${TIER[1]}% of GDP.`
+  :`What a ${dl} crash costs at ${atM0?'the '+PEAK:fM(st.M)}, and where it comes from.`;
  document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===st.view)));
  $('#decw').hidden=!size;
- $('#legend').innerHTML=size?'<li><span class="key"></span><span class="dk">Your calibration</span><span class="ph">Yours</span></li><li><span class="key p"></span><span class="dk">Paper baseline</span><span class="ph">Paper</span></li><li><span class="key t"></span><span class="dk">Tiers, 1% and 2% of GDP</span><span class="ph">1% and 2% of GDP</span></li>'
+ $('#legend').innerHTML=size?'<li><span class="key"></span><span class="dk">Your calibration</span><span class="ph">Yours</span></li><li><span class="key p"></span><span class="dk">Paper baseline</span><span class="ph">Paper</span></li><li class="dk"><span class="key t"></span><span>Tiers, 1% and 2% of GDP</span></li><li><span class="key r"></span><span class="dk">Paper\'s range, Low to High</span><span class="ph">Paper\'s range</span></li>'
   :CH.map((d,i)=>`<li title="${esc(d[0])}"><span class="sw" style="background:var(--c${i+1})"></span><span class="dk">${DS[i]}</span><span class="ph">${i===CH.length-1?'Multiplier':d[1]}</span></li>`).join('');
- $('#xlab').textContent=size?'Total crypto market cap at the peak, before the fall ($ trillions). Drag on the chart to move M.':'Annual loss at the ecosystem size set below. Paper rows as in Table 4: Low and High move every parameter with a range to its end together; the MPC, βK and δ stay at baseline.';
- svg.setAttribute('aria-label',size?'Annual output loss as a share of GDP against total crypto market capitalization, for your calibration and the paper\'s baseline':'Annual output loss by channel for your calibration and the paper\'s Low, Baseline and High scenarios');
+ $('#xlab').textContent=size?`Total crypto market cap at the peak, before the fall ($ trillions). The pale bands on the ${TIER[0]}% and ${TIER[1]}% lines show the range of the paper's Low and High calibrations. Drag on the chart to move M.`:`Your calibration at the ecosystem size set below; the paper's rows as in Table 4, at the ${PEAK} (${fM(fx.M0)}): Low and High move every parameter with a range to its end together; the MPC, βK and δ stay at baseline.`;
+ svg.setAttribute('aria-label',size?`Annual output loss as a share of GDP against total crypto market capitalization, for your calibration and the paper's baseline; the paper's Low and High calibrations reach ${RANGE.map((g,i)=>`${TIER[i]}% of GDP between ${fT(g.hi)} and ${fT(g.lo)}`).join(', and ')}`
+  :`Annual output loss by channel for your calibration at ${fM(st.M)} and the paper's Low, Baseline and High scenarios, Table 4, at ${fM(fx.M0)}`);
  sync();draw();table();schedHash();
 }
 
@@ -931,13 +950,20 @@ function drawSize(W,H){
  s+=`<line class="ax" x1="${m.l}" x2="${W-m.r}" y1="${H-m.b}" y2="${H-m.b}"/>`;
  const xs=niceStep(ax/(nar?4:5));
  for(let i=0;i*xs<=ax+1e-9;i++){const v=+(i*xs).toFixed(6);s+=`<line class="ax" x1="${X(v)}" x2="${X(v)}" y1="${H-m.b}" y2="${H-m.b+4}"/><text class="xt" x="${X(v)}" y="${H-m.b+19}"${X(v)>W-m.r-14?' style="text-anchor:end"':''}>${v?'$'+v+'T':'$0'}</text>`}
+ // the paper's range on each tier line, High crossing to Low crossing; past the axis's end it runs
+ // to the edge and ends in an arrow. No number is drawn: the crossings are in the description.
+ const segs=[];
+ RANGE.forEach((g,i)=>{if(g.hi==null||g.hi>ax)return;const y=Y(TIER[i]),xa=X(g.hi),past=g.lo==null||g.lo>ax,xb=past?W-m.r:X(g.lo);
+  s+=past?`<path class="prg arw" data-t="${i}" d="M${xa+3},${y-4}H${xb-8}V${y-7}L${xb},${y}L${xb-8},${y+7}V${y+4}H${xa+3}a3,3 0 0 1 -3,-3v-2a3,3 0 0 1 3,-3z"/>`
+   :`<rect class="prg" data-t="${i}" x="${xa}" y="${y-4}" width="${Math.max(0,xb-xa)}" height="8" rx="3"/>`;
+  segs.push({x:xa,y:y-4,width:xb-xa,height:8,p:1});if(past)segs.push({x:xb-8,y:y-7,width:8,height:14,p:1})});
  TIER.forEach(t=>{s+=`<line class="tier" x1="${m.l}" x2="${W-m.r}" y1="${Y(t)}" y2="${Y(t)}"/>`});
  s+=`<text class="tl" x="${m.l+6}" y="${m.t+14}">Annual output loss, % of US GDP</text>`;
  const path=a=>a.map((d,i)=>(i?'L':'M')+X(d[0]).toFixed(1)+','+Y(Math.min(d[1],ymax*3)).toFixed(1)).join('');
  s+=`<g clip-path="url(#pc)"><path class="cp" d="${path(L.CP)}"/><path class="cy" d="${path(L.CY)}"/></g>`;
  // a crossing past the axis is named at the right end of its tier line
  const xm=X(st.M),ym=Y(Math.min(L.r.gdp_total_pct,ymax)),yb=Y(Math.min(L.rb.gdp_total_pct,ymax)),dots=[];
- L.cr.forEach((c,i)=>{if(c==null)return;const y=Y(TIER[i]);if(c>ax){s+=`<text class="cl" x="${W-m.r-2}" y="${y-8}" text-anchor="end">$${c.toFixed(2)}T →</text>`;return}
+ L.cr.forEach((c,i)=>{const y=Y(TIER[i]);if(c==null||c>ax){s+=`<text class="cl" x="${W-m.r-2}" y="${y-9}" text-anchor="end">${fT(c)} →</text>`;return}
   const x=X(c);dots.push({x,y,i,c});s+=`<circle class="cd" cx="${x}" cy="${y}" r="4.5"/><text class="cl" id="cl${i}">$${c.toFixed(2)}T</text>`});
  s+=`<circle class="dp" cx="${xm}" cy="${yb}" r="4"/><circle class="dy" cx="${xm}" cy="${ym}" r="5.5"/>`;
  // M's dot carries its value, unless it sits on a crossing's dot, whose label then serves for both
@@ -955,7 +981,7 @@ function drawSize(W,H){
  const cY=(a,px)=>{const u=clamp((px-m.l)/(W-m.l-m.r)*ax,MS.min,ax),k=(u-MS.min)/(ax-MS.min)*(a.length-1),i=Math.min(a.length-2,Math.floor(k)),f=k-i;return Y(Math.min(a[i][1]+f*(a[i+1][1]-a[i][1]),ymax*3))};
  const ticks=[...svg.querySelectorAll('text.xt,text.yt')].map(t=>gb(t,fsz(t)));
  const obs=[...svg.querySelectorAll('text.tl,text.cl:not([id])')].map(t=>gb(t,fsz(t))).concat(TIER.map(t=>({x:m.l,y:Y(t)-.5,width:W-m.l-m.r,height:1})),
-  dots.map(d=>box(d.x,d.y,4.5)),[box(xm,yb,4),box(xm,ym,5.5)]);
+  dots.map(d=>box(d.x,d.y,4.5)),[box(xm,yb,4),box(xm,ym,5.5)],segs);
  const clear=b=>b.x>=m.l+1&&b.x+b.width<=W-2&&b.y>=1&&b.y+b.height<=H-1&&!ticks.some(o=>near(b,o,1))&&!obs.some(o=>near(b,o,o.p||2))
   &&![L.CY,L.CP].some(a=>{for(let k=0;k<=8;k++){const v=cY(a,b.x+b.width*k/8);if(v>=m.t-3&&v>=b.y-2&&v<=b.y+b.height+2)return true}return false});
  // tries [x, baseline, anchor] in order; keeps the first clear one, else the fallback (or none)
@@ -988,12 +1014,11 @@ function drawSize(W,H){
 let BARS=[];
 function drawChan(W,H){
  const nar=W<520;
- const rows=[[nar?'Yours':'Your calibration',L.r,1]];
- [['high','High'],['baseline','Baseline'],['low','Low']].forEach(([k,lab])=>{const p=k==='baseline'?BASE:(PR[k]?{...BASE,...PR[k]}:null);if(p)rows.push([nar?lab:'Paper, '+lab,CWModel.compute(p,st.M,fx),0])});
+ const rows=[[nar?'Yours':'Your calibration',L.r,1],...paperRows()],m0=Math.abs(st.M-fx.M0)<0.005;
  const tot=rows.map(r=>CH.reduce((a,d)=>a+Math.max(0,r[1][d[2]]),0));
  const step=niceStep(Math.max(...tot)*1.05/5),xmax=Math.ceil(Math.max(...tot)*1.05/step)*step;
  // a band above the bars for the tier labels, when a tier line is on the chart
- const tv=TIER.some(t=>t/100*fx.gdp_T*1000<=xmax),m={l:nar?72:124,r:nar?70:96,t:tv?24:8,b:28};
+ const tv=TIER.some(t=>t/100*fx.gdp_T*1000<=xmax),m={l:nar?(m0?72:78):124,r:nar?70:96,t:tv?24:8,b:28};
  const X=v=>m.l+v/xmax*(W-m.l-m.r);
  const gapY=14,band=(H-m.t-m.b-gapY)/rows.length,bh=Math.min(24,band*.55);
  const yc=i=>m.t+band*(i+.5)+(i>0?gapY:0);
@@ -1004,7 +1029,10 @@ function drawChan(W,H){
  BARS=[];
  rows.forEach((row,i)=>{
   const y=yc(i)-bh/2;let x0=0;
-  s+=`<text class="rl${row[2]?' y':''}" x="${m.l-10}" y="${yc(i)+4}">${esc(row[0])}</text>`;
+  // yours carries its size when it is not M_0, on a second line
+  s+=row[2]&&!m0?`<text class="rl y" x="${m.l-10}" y="${yc(i)-3}"><tspan>${esc(row[0])},</tspan><tspan class="rs" x="${m.l-10}" dy="15">at ${esc(fM(st.M))}</tspan></text>`
+   :`<text class="rl${row[2]?' y':''}" x="${m.l-10}" y="${yc(i)+4}">${esc(row[0])}</text>`;
+  if(i===1)s+=`<text class="pgl" x="${m.l+2}" y="${y-6}">Paper, at ${esc(fM(fx.M0))}</text>`;
   CH.forEach((d,j)=>{const v=Math.max(0,row[1][d[2]]);if(v<=0)return;const xa=X(x0),xb=X(x0+v),w=Math.max(0,xb-xa-2);const last=j===CH.length-1||CH.slice(j+1).every(e=>row[1][e[2]]<=0);
    s+=last?`<path class="segr seg${j+1}" d="M${xa},${y}h${Math.max(0,w-4)}a4,4 0 0 1 4,4v${bh-8}a4,4 0 0 1 -4,4h${-Math.max(0,w-4)}z"/>`:`<rect class="segr seg${j+1}" x="${xa}" y="${y}" width="${w}" height="${bh}"/>`;
    if(w>40)s+=`<text class="sl${j===0?' w':''}" x="${xa+w/2}" y="${y+bh/2+4}">${Math.round(v)}</text>`;
@@ -1065,7 +1093,6 @@ $('#copylink').addEventListener('click',async()=>{
 // spec, with the page's own formatters, so it reads as the tiles do; the paper's figures
 // come from spec.paper. Nothing is fetched: the image is drawn on a canvas in the page's fonts.
 const PRN=Object.fromEntries(PRESETS);
-const PEAK=((MS.marks||[]).find(m=>Math.abs(m.v-fx.M0)<1e-9)||{label:''}).label;
 const SITE=((spec.share&&spec.share.site)||location.href.split('#')[0]);
 function scen(){
  render();const p=L.p;
@@ -1149,13 +1176,19 @@ async function shareImage(){
   const ly=cy1+34;g.fillStyle=COL.teal;g.fillRect(cx0,ly-7,26,4);T('Yours',cx0+34,ly,18);
   if(!C.every(c=>near(L.p[c.key],c.base))){g.fillStyle=COL.grey;g.fillRect(cx0+110,ly-7,26,4);T("Paper's baseline",cx0+144,ly,18,{col:COL.ink2})}
  }else{
-  const rows=[['Yours',L.r,1]];[['high','High'],['baseline','Base'],['low','Low']].forEach(([k,lab])=>{const pp=k==='baseline'?BASE:(PR[k]?{...BASE,...PR[k]}:null);if(pp)rows.push([lab,CWModel.compute(pp,st.M,fx),0])});
+  // as on the page: the paper's rows at M_0 under one label, yours with its size when it is not M_0
+  const m0=Math.abs(st.M-fx.M0)<0.005,rows=[['Yours',L.r,1],...paperRows().map(r=>[r[0]==='Baseline'?'Base':r[0],r[1],0])];
   const tot=rows.map(r=>CH.reduce((a,d)=>a+Math.max(0,r[1][d[2]]),0)),xmax=Math.max(...tot)*1.02;
-  const l=cx0+62,rr=cx1-78,band=(cy1-cy0)/rows.length,bh=Math.min(30,band*.55);
-  rows.forEach((row,i)=>{const yc=cy0+band*(i+.5);let x=l;T(row[0],l-10,yc+7,19,{wt:row[2]?600:400,col:row[2]?COL.ink:COL.ink2,al:'right'});
+  // the bars end where the widest total, written after its bar, still ends inside the safe area
+  const lw=Math.max(...rows.map(r=>{g.font=`${r[2]?600:400} 19px ${SANS}`;return g.measureText(fB(r[1].gdp_total_b)).width}));
+  const l=cx0+(m0?62:84),rr=cx1-Math.ceil(lw)-10,gap=18,band=(cy1-cy0-gap)/rows.length,bh=Math.min(30,band*.55);
+  rows.forEach((row,i)=>{const yc=cy0+band*(i+.5)+(i?gap:0);let x=l;
+   if(row[2]&&!m0){T(row[0]+',',l-10,yc-3,19,{wt:600,al:'right'});T('at '+s.M,l-10,yc+17,16,{al:'right'})}
+   else T(row[0],l-10,yc+7,19,{wt:row[2]?600:400,col:row[2]?COL.ink:COL.ink2,al:'right'});
+   if(i===1)T(`Paper, at ${fM(fx.M0)}`,l,yc-bh/2-7,16,{col:COL.ink2});
    CH.forEach((d,j)=>{const v=Math.max(0,row[1][d[2]]),w=v/xmax*(rr-l);if(w<=0)return;g.fillStyle=COL.c[j];g.fillRect(x,yc-bh/2,Math.max(0,w-1.5),bh);x+=w});
    T(fB(row[1].gdp_total_b),x+8,yc+7,19,{wt:row[2]?600:400,col:row[2]?COL.ink:COL.ink2})});
-  T(`Loss by channel at ${s.M}, $ per year`,cx0,cy0-12,18,{col:COL.ink2,max:cx1-cx0});
+  T('Loss by channel, $ per year',cx0,cy0-12,18,{col:COL.ink2,max:cx1-cx0});
   let lx=cx0;const ly=cy1+34;CH.forEach((d,j)=>{g.fillStyle=COL.c[j];g.fillRect(lx,ly-13,14,14);lx+=20+T(j===CH.length-1?'Multiplier':d[1],lx+20,ly,18,{col:COL.ink2})+14});
  }
  g.restore();
