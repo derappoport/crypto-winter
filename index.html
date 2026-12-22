@@ -1161,6 +1161,7 @@ async function shareImage(){
  // the chart of the open view, small
  const cx0=700,cx1=X1,cy0=Y0+110,cy1=Y0+380;R(cx0,cy0,cx1-cx0,cy1-cy0);
  g.save();
+ let plot=null;
  if(st.view==='size'){
   const ax=L.ax,top=Math.max(TIER[1]*1.75,1.25*Math.max(L.r.gdp_total_pct,L.rb.gdp_total_pct)),stp=niceStep(top/4),ymax=Math.ceil(top/stp)*stp;
   // the plot ends a dot's radius short of the safe area, so that M's dot at the axis's end stays inside
@@ -1168,7 +1169,10 @@ async function shareImage(){
   g.strokeStyle=COL.rule;g.lineWidth=1;g.beginPath();g.moveTo(l,b+.5);g.lineTo(cx1,b+.5);g.stroke();
   TIER.forEach(t=>{if(t<=ymax){g.strokeStyle=COL.ink2;g.beginPath();g.moveTo(l,Ys(t)+.5);g.lineTo(cx1,Ys(t)+.5);g.stroke();T(`${t}%`,l-8,Ys(t)+7,18,{col:COL.ink2,al:'right'})}});
   [0,ax/2,ax].forEach(v=>T(v?'$'+(+v.toFixed(1))+'T':'$0',Math.min(Xs(v),cx1-2),b+24,18,{col:COL.ink2,al:v===ax?'right':v?'center':'left'}));
-  const path=(a,c,w)=>{g.strokeStyle=c;g.lineWidth=w;g.lineJoin='round';g.beginPath();a.forEach((d,i)=>{const x=Xs(d[0]),y=Ys(d[1]);i?g.lineTo(x,y):g.moveTo(x,y)});g.stroke()};
+  // the curves are not clamped to the plot: past its top they run on and the clip cuts them where
+  // they leave it (clamped at the top, a curve ran flat along the top edge: David, 2026-12-22)
+  const path=(a,c,w)=>{g.strokeStyle=c;g.lineWidth=w;g.lineJoin='round';g.beginPath();a.forEach((d,i)=>{const x=Xs(d[0]),y=b-d[1]/ymax*(b-cy0);i?g.lineTo(x,y):g.moveTo(x,y)});g.stroke()};
+  plot={l,r:Xs(ax),t:cy0,b,ax,ymax};
   g.beginPath();g.rect(l,cy0,cx1-l,b-cy0);g.clip();path(L.CP,COL.grey,3);path(L.CY,COL.teal,4);g.restore();g.save();
   const dot=(v,c,r)=>{g.fillStyle=c;g.beginPath();g.arc(Xs(st.M),Ys(v),r,0,7);g.fill()};dot(L.rb.gdp_total_pct,COL.grey,6);dot(L.r.gdp_total_pct,COL.teal,8);
   T('Loss, % of US GDP, by ecosystem size',cx0,cy0-12,18,{col:COL.ink2,max:cx1-cx0});
@@ -1198,10 +1202,10 @@ async function shareImage(){
  // centre the block in the safe area
  const dy=Math.round((Y0+Y1)/2-(Math.min(...boxes.map(b=>b.y0))+Math.max(...boxes.map(b=>b.y1)))/2);
  const cv=document.createElement('canvas');cv.width=W;cv.height=H;const g2=cv.getContext('2d');
- g2.fillStyle=COL.bg;g2.fillRect(0,0,W,H);g2.drawImage(sc,0,dy);boxes.forEach(b=>{b.y0+=dy;b.y1+=dy});
+ g2.fillStyle=COL.bg;g2.fillRect(0,0,W,H);g2.drawImage(sc,0,dy);boxes.forEach(b=>{b.y0+=dy;b.y1+=dy});if(plot){plot.t+=dy;plot.b+=dy}
  const blob=await new Promise(res=>cv.toBlob(res,'image/png'));
  const name=s.base?'crypto-winter-paper-baseline.png':`crypto-winter-scenario-${String(s.d).replace('%','pct')}-at-${s.M.replace(/[$]/g,'')}`.replace(/[^A-Za-z0-9.-]+/g,'-')+'.png';
- return {cv,blob,name,boxes,texts,nums:{loss,pct,cr:s.cr.map(fT),paper:[fB(PAPER.base.gdp_total_b),fP(PAPER.base.gdp_total_pct),fM(fx.M0),...crP.map(fT)]}};
+ return {cv,blob,name,boxes,texts,plot,nums:{loss,pct,cr:s.cr.map(fT),paper:[fB(PAPER.base.gdp_total_b),fP(PAPER.base.gdp_total_pct),fM(fx.M0),...crP.map(fT)]}};
 }
 // On a phone, the share sheet with the file (iOS: "Save Image"); else a download.
 $('#dlimg').addEventListener('click',async()=>{
@@ -1277,7 +1281,7 @@ window.CWPage=Object.freeze({
  postText:()=>postText(),
  postUrl:()=>postUrl(),
  // the share image as a PNG data URL, with the text it carries and the glyph boxes drawn
- shareImage:async()=>{const o=await shareImage();return {url:o.cv.toDataURL('image/png'),w:o.cv.width,h:o.cv.height,name:o.name,boxes:o.boxes,texts:o.texts,nums:o.nums}},
+ shareImage:async()=>{const o=await shareImage();return {url:o.cv.toDataURL('image/png'),w:o.cv.width,h:o.cv.height,name:o.name,boxes:o.boxes,texts:o.texts,plot:o.plot,nums:o.nums}},
  set:o=>{o=o||{};if(typeof o.M==='number'&&isFinite(o.M)&&o.M>0)st.M=clamp(o.M,MS.min,MS.max);if(o.view==='chan'||o.view==='size')st.view=o.view;if(o.preset&&PKEYS.has(o.preset))applyPreset(st,o.preset);render()}
 });
 }
